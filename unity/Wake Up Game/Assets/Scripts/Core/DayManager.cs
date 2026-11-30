@@ -34,6 +34,10 @@ public class DayManager : MonoBehaviour
     /// set each morning by AnomalyManager
     [HideInInspector] public bool hasAnomaly;
 
+    [Header("Win")]
+    public string endCreditScene = "EndCredit";
+    public float winScreenDelay = 4f; 
+
     [Header("Front door messages")]
     [TextArea(3, 6)] public string wentToWorkMessage =
         "You went to work and had a long, stressful day.\n\nThat night you fell asleep the moment your head hit the pillow...\n\n...and woke up to your alarm again.";
@@ -142,7 +146,7 @@ public class DayManager : MonoBehaviour
     ///Gives one extra attempt in Story Mode when an anomaly is missed. Otherwise, triggers a loss.
     void MissedAnomaly()
     {
-        if (GameModeManager.Instance.currentMode == GameMode.Story && !SecondChanceUsed)
+        if (GameModeManager.Mode == GameMode.Story && !SecondChanceUsed)
         {
             SecondChanceUsed = true;
 
@@ -179,7 +183,7 @@ public class DayManager : MonoBehaviour
 
         SleepFader.ShowMessage(escapedDreamMessage);
 
-        if (GameModeManager.Instance.currentMode == GameMode.Story) {
+        if (GameModeManager.Mode == GameMode.Story) {
             AnomalyManager.Instance.FoundStoryAnomaly();
         }
 
@@ -196,7 +200,7 @@ public class DayManager : MonoBehaviour
         SecondChanceUsed = false;
 
         ///if in story mode, update checkpoint day to current day
-        if (GameModeManager.Instance.currentMode == GameMode.Story) {
+        if (GameModeManager.Mode == GameMode.Story) {
             CheckpointDay = CurrentDay;
             Debug.Log($"(Story Mode) Checkpoint updated to Day {CheckpointDay}");
         }
@@ -242,6 +246,24 @@ public class DayManager : MonoBehaviour
     {
         Debug.Log("You made it through the week!");
         Won?.Invoke();
+
+        changing = true;
+        if (GameClock.Instance != null) GameClock.Instance.EndMorning();
+
+        ResetWeek();
+        SecondChanceUsed = false;
+
+        Invoke(nameof(LoadEndCredits), winScreenDelay);
+    }
+
+    void LoadEndCredits()
+    {
+        SleepFader.FadeInAfterNextLoad();
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        SceneManager.LoadScene(endCreditScene);
     }
 
     ///Triggers the Lost Event; Story Mode checks for a second chance or returns to the checkpoint if used, Hardcore Mode resets the entire week
@@ -250,7 +272,7 @@ public class DayManager : MonoBehaviour
         Debug.Log($"Lost: {reason}");
         Lost?.Invoke();
 
-        if (GameModeManager.Instance.currentMode == GameMode.Story) {
+        if (GameModeManager.Mode == GameMode.Story) {
             if (!SecondChanceUsed)
             {
                 ///another attempt for player

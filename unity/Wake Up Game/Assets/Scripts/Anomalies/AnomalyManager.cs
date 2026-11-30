@@ -67,7 +67,7 @@ public class AnomalyManager : MonoBehaviour
     ///Updates Daymanager with the morning's anomaly status
     void Start()
     {
-        if (GameModeManager.Instance.currentMode == GameMode.Story) {
+        if (GameModeManager.Mode == GameMode.Story) {
             SelectStoryAnomaly();
         } else {
             hasAnomaly = RollAnomaly();
@@ -217,7 +217,7 @@ public class AnomalyManager : MonoBehaviour
     ///when player successfully finds anomaly
     public void FoundStoryAnomaly()
     {
-        if (GameModeManager.Instance.currentMode != GameMode.Story)
+        if (GameModeManager.Mode != GameMode.Story)
             return;
 
         storyAnomaliesRemaining--;
