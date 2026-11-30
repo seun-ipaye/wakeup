@@ -44,6 +44,49 @@ public class SleepFader : MonoBehaviour
         pendingStayBlack = stayBlack;
     }
 
+    /// removes the black screen and message right away (used when leaving the house, e.g. to the credits)
+    public static void Clear()
+    {
+        Busy = false;
+        pendingMessage = null;
+        pendingStayBlack = false;
+        if (instance == null) return;
+
+        instance.StopAllCoroutines();
+        instance.alpha = 0;
+        instance.open = 1;
+        instance.message = null;
+    }
+
+    /// keeps the screen black until the next scene has loaded, then fades into it (used for the credits)
+    public static void FadeInAfterNextLoad()
+    {
+        if (instance == null) return;
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded += instance.OnNextSceneLoaded;
+    }
+
+    void OnNextSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
+    {
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded -= OnNextSceneLoaded;
+        StopAllCoroutines();
+        StartCoroutine(FadeIntoScene());
+    }
+
+    IEnumerator FadeIntoScene()
+    {
+        pendingMessage = null;
+        pendingStayBlack = false;
+
+        //make sure it's fully black (no eyelid gap), fade the text, then reveal the new scene
+        alpha = 1;
+        open = 1;
+        if (message != null) yield return FadeText(textAlpha, 0, 0.4f);
+        message = null;
+        yield return FadeTo(0, 1f);
+
+        Busy = false;
+    }
+
     void Awake()
     {
         black = new Texture2D(1, 1);

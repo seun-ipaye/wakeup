@@ -114,6 +114,7 @@ public class ThoughtUI : MonoBehaviour
         }
 
         ///fade out and restore camera zoom
+        timer = 0f;
 
         while (timer < fadeDuration)
         {

@@ -31,6 +31,12 @@ public class GameModeManager : MonoBehaviour
     public GameMode currentMode = GameMode.Story;
 
     /// <summary>
+    /// safe way to read the mode from any scene.
+    /// if the game was started straight from HouseScene there is no GameModeManager, so default to Story
+    /// </summary>
+    public static GameMode Mode => Instance != null ? Instance.currentMode : GameMode.Story;
+
+    /// <summary>
     /// handle duplicate GameModeManager instances
     /// </summary>
     private void Awake()
