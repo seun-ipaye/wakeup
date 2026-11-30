@@ -985,6 +985,38 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 62400655}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &69173610
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 69173611}
+  m_Layer: 0
+  m_Name: LivingRoomFanMount
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &69173611
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 69173610}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -7.241, y: -1.486, z: -3.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1617492428}
+  m_Father: {fileID: 489568928}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &73196524
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7484,7 +7516,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1617492428}
+  - {fileID: 69173611}
   - {fileID: 5359134798820820956}
   - {fileID: 8749909022163357964}
   - {fileID: 3501558888026571831}
@@ -7662,6 +7694,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayManager
   hasAnomaly: 0
+  endCreditScene: EndCredit
+  winScreenDelay: 4
   wentToWorkMessage: 'You went to work and had a long, stressful day.
 
 
@@ -14672,6 +14706,7 @@ Transform:
   - {fileID: 585444370}
   - {fileID: 1576230798}
   - {fileID: 1821528516}
+  - {fileID: 1915248564}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &958430984
@@ -16229,6 +16264,7 @@ MonoBehaviour:
   - {fileID: 585444371}
   - {fileID: 1576230799}
   - {fileID: 1821528517}
+  - {fileID: 1915248565}
   selectedAnomaly: {fileID: 0}
   storyDayAnomalies:
   - dayName: Monday
@@ -17209,7 +17245,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 2031138203}
+    m_TransformParent: {fileID: 2092887558}
     m_Modifications:
     - target: {fileID: 445846418345141863, guid: d160f028ec297c9408991e6513bc6c6b, type: 3}
       propertyPath: m_CastShadows
@@ -17245,15 +17281,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5451816586980776350, guid: d160f028ec297c9408991e6513bc6c6b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.052
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5451816586980776350, guid: d160f028ec297c9408991e6513bc6c6b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.574
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5451816586980776350, guid: d160f028ec297c9408991e6513bc6c6b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.992
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5451816586980776350, guid: d160f028ec297c9408991e6513bc6c6b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -29006,6 +29042,61 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 674347875}
   m_SourcePrefab: {fileID: 100100000, guid: 115bda826cb014b46a41c8b3f9feabd3, type: 3}
+--- !u!1 &1915248563
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1915248564}
+  - component: {fileID: 1915248565}
+  m_Layer: 0
+  m_Name: FastFan
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1915248564
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915248563}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 955160080}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1915248565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915248563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79dd0e3d1d8654a058335defb165cb97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FastFan
+  anomalyName: Fast Fan
+  tier: 1
+  fans:
+  - {fileID: 1659617352}
+  - {fileID: 1617492430}
+  speedMultiplier: 9
+  shakeParts:
+  - {fileID: 2092887558}
+  - {fileID: 69173611}
+  shakeAngle: 5
+  shakeSpeed: 30
 --- !u!1 &1919867925
 GameObject:
   m_ObjectHideFlags: 0
@@ -30272,7 +30363,7 @@ Transform:
   - {fileID: 1831304020}
   - {fileID: 148307151}
   - {fileID: 1560725897}
-  - {fileID: 1139481778}
+  - {fileID: 2092887558}
   - {fileID: 813975359}
   m_Father: {fileID: 543450653080072944}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -30764,6 +30855,38 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
+--- !u!1 &2092887557
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2092887558}
+  m_Layer: 0
+  m_Name: BedroomFanMount
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2092887558
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2092887557}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.052, y: 1.574, z: -2.992}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1139481778}
+  m_Father: {fileID: 2031138203}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2093405813
 GameObject:
   m_ObjectHideFlags: 0
@@ -39134,19 +39257,19 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 489568928}
+    m_TransformParent: {fileID: 69173611}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: b3cbb809ef495304e988b04efa30a64b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.241
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b3cbb809ef495304e988b04efa30a64b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.4860001
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b3cbb809ef495304e988b04efa30a64b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.7000008
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b3cbb809ef495304e988b04efa30a64b, type: 3}
       propertyPath: m_LocalRotation.w
