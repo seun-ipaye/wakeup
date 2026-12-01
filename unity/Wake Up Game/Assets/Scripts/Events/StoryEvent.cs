@@ -23,7 +23,7 @@ public enum StoryTrigger
 public class StoryEvent : MonoBehaviour
 {
     [Header("When")]
-    [Tooltip("Days this event can happen on (1 = Monday). Leave empty for every day")]
+    [Tooltip("Days this event can happen on (0 = Sunday, 1 = Monday ... 5 = Friday). Leave empty for every day")]
     public List<int> days = new List<int>();
 
     public StoryTrigger trigger = StoryTrigger.DayStart;

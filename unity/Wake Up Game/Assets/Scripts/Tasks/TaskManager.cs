@@ -28,7 +28,7 @@ public class TaskManager : MonoBehaviour
     ///allows specific days to have different tasks instead of all available tasks
     public class DayOverride
     {   
-        [Min(1)] public int day = 1;
+        [Min(0)] public int day = 1; //0 = Sunday
         [Tooltip("Task names to use on this day, spelled like on the objects")]
         public List<string> taskNames = new List<string>();
     }
