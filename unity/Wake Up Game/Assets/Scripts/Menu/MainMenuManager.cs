@@ -13,6 +13,7 @@ public class MainMenuManager : MonoBehaviour
     public void StartStoryMode()
     {
         GameModeManager.Instance.currentMode = GameMode.Story;
+        DayManager.StartNewWeek(); //Story starts on Sunday
 
         SceneManager.LoadScene("HouseScene");
         Debug.Log("Story mode started");
@@ -24,6 +25,7 @@ public class MainMenuManager : MonoBehaviour
     public void StartHardcoreMode()
     {
         GameModeManager.Instance.currentMode = GameMode.Hardcore;
+        DayManager.StartNewWeek(); //Hardcore starts on Monday
 
         SceneManager.LoadScene("HouseScene");
         Debug.Log("Hardcore mode started");

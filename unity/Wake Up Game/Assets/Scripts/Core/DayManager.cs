@@ -11,6 +11,9 @@ public class DayManager : MonoBehaviour
 {
     public static DayManager Instance { get; private set; }
 
+    ///Sunday is the Story Mode prologue (day 0). Monday to Friday are days 1 to 5
+    public const int Prologue = 0;
+
     ///Max number of days needed to win the game
     public const int MaxDays = 5;
     public const int MaxRepeats = 5; //Mac number of times the player can repeat a day by going to bed
@@ -31,12 +34,29 @@ public class DayManager : MonoBehaviour
     /// blocks repeat calls once a new morning is loading
     static bool changing;
 
+    /// true once a week has been set up (from the main menu or the first time HouseScene loads)
+    static bool weekStarted;
+
+    /// true on Sunday, the Story Mode prologue
+    public static bool IsPrologue => CurrentDay == Prologue;
+
+    /// the day a new week starts on: Sunday in Story Mode, Monday in Hardcore
+    public static int FirstDay => GameModeManager.Mode == GameMode.Story ? Prologue : 1;
+
+    [Header("Testing")]
+    [Tooltip("Day to start on when pressing Play straight in HouseScene (0 = Sunday, 1 = Monday). Ignored when starting from the main menu")]
+    [Range(0, MaxDays)] public int testStartDay = 1;
+
     /// set each morning by AnomalyManager
     [HideInInspector] public bool hasAnomaly;
 
     [Header("Win")]
     public string endCreditScene = "EndCredit";
     public float winScreenDelay = 4f; 
+
+    [Header("Sunday messages")]
+    [TextArea(3, 6)] public string prologueBedMessage =
+        "You crawl back into bed.\n\nTomorrow is Monday. You can't be late again.";
 
     [Header("Front door messages")]
     [TextArea(3, 6)] public string wentToWorkMessage =
@@ -70,11 +90,42 @@ public class DayManager : MonoBehaviour
     {
         Instance = this;
         changing = false;
+
+        //pressing Play straight in HouseScene: start on the test day
+        if (!weekStarted)
+        {
+            weekStarted = true;
+            CurrentDay = testStartDay;
+            CheckpointDay = testStartDay;
+        }
+    }
+
+    /// called by the main menu to start a fresh week for the chosen mode
+    public static void StartNewWeek()
+    {
+        weekStarted = true;
+        CurrentDay = FirstDay;
+        CheckpointDay = FirstDay;
+        RepeatsUsed = 0;
+        SecondChanceUsed = false;
+
+        AnomalyManager.ClearWeekHistory();
+        ThoughtInteractable.ResetThoughtHistory();
+
+        Debug.Log($"New week started on day {CurrentDay}");
     }
 
     ///Starts the Morning clock 
     void Start()
     {
+        ///no time limit on Sunday evening
+        if (IsPrologue)
+        {
+            if (GameClock.Instance != null) GameClock.Instance.EndMorning();
+            Debug.Log("Sunday prologue: no time limit");
+            return;
+        }
+
         ///start clock when the game starts on the first day
         if (GameClock.Instance != null) {
 
@@ -116,6 +167,9 @@ public class DayManager : MonoBehaviour
     public void GoToWork()
     {
         if (changing) return;
+
+        ///no work on Sunday (the front door is locked, this is just a safety check)
+        if (IsPrologue) return;
 
         if (hasAnomaly)
         {
@@ -167,6 +221,15 @@ public class DayManager : MonoBehaviour
     {
         if (changing) return;
 
+        ///Sunday: going to bed ends the prologue and starts Monday
+        if (IsPrologue)
+        {
+            SleepFader.ShowMessage(prologueBedMessage);
+            NextDay();
+            StartMorning();
+            return;
+        }
+
         if (!hasAnomaly)
         {
             SleepFader.ShowMessage(sleptOnNormalMorningMessage);
@@ -212,8 +275,8 @@ public class DayManager : MonoBehaviour
     ///Resets the week to Day 1, clears repeat counts and anomaly histoy, and triggers DayChanged.
     public void ResetWeek()
     {
-        CurrentDay = 1;
-        CheckpointDay = 1;
+        CurrentDay = FirstDay;
+        CheckpointDay = FirstDay;
         RepeatsUsed = 0;
 
         if (AnomalyManager.Instance != null)

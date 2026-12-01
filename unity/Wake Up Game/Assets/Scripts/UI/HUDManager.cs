@@ -126,6 +126,9 @@ public class HUDManager : MonoBehaviour
 
         switch (DayManager.CurrentDay)
         {
+            case 0:
+                DayText.text = "SUNDAY";
+                break;
             case 1:
                 DayText.text = "MONDAY";
                 break;

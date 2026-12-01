@@ -12,6 +12,7 @@ public class ThoughtInteractable : MonoBehaviour, InteractableInterface
     /// </summary>
     public enum StoryDay
     {
+        Sunday = 0,
         Monday = 1,
         Tuesday = 2,
         Wednesday = 3,

@@ -47,9 +47,9 @@ public class AnomalyManager : MonoBehaviour
 
     ///keeps selected story mode anomaly across scene reloads
     private static int storySelectedAnomalyIndex = -1;
-    private static int storySelectedDay = 0;
+    private static int storySelectedDay = -1;
     private static int storyAnomaliesRemaining;
-    private static int storyCountSelectedDay = 0;
+    private static int storyCountSelectedDay = -1;
 
     ///Configures each day's available anomalies and min/max count
     [Header("Story Mode Anomalies")]
@@ -67,6 +67,16 @@ public class AnomalyManager : MonoBehaviour
     ///Updates Daymanager with the morning's anomaly status
     void Start()
     {
+        ///Sunday prologue never has an anomaly
+        if (DayManager.IsPrologue)
+        {
+            hasAnomaly = false;
+            tier = 0;
+            DayManager.Instance.hasAnomaly = false;
+            Debug.Log("Sunday prologue: no anomaly");
+            return;
+        }
+
         if (GameModeManager.Mode == GameMode.Story) {
             SelectStoryAnomaly();
         } else {
@@ -224,11 +234,21 @@ public class AnomalyManager : MonoBehaviour
 
         ///clear selected anomaly so another one can be selected
         storySelectedAnomalyIndex = -1;
-        storySelectedDay = 0;
+        storySelectedDay = -1;
 
         Debug.Log($"(Story Mode) Anomalies remaining: {storyAnomaliesRemaining}");
     }
 
+
+    ///clears all anomaly history, usable from the main menu where there is no AnomalyManager
+    public static void ClearWeekHistory()
+    {
+        usedAnomalies.Clear();
+        storySelectedAnomalyIndex = -1;
+        storySelectedDay = -1;
+        storyAnomaliesRemaining = 0;
+        storyCountSelectedDay = -1;
+    }
 
     ///reset anomaly history when new week starts
     public void ResetUsedAnomalies()
@@ -242,9 +262,9 @@ public class AnomalyManager : MonoBehaviour
     public void ResetStorySelection()
     {
         storySelectedAnomalyIndex = -1;
-        storySelectedDay = 0;
+        storySelectedDay = -1;
 
         storyAnomaliesRemaining = 0;
-        storyCountSelectedDay = 0;
+        storyCountSelectedDay = -1;
     }
 }
