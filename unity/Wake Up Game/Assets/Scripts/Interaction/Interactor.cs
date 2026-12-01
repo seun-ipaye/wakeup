@@ -40,7 +40,7 @@ public class Interactor : MonoBehaviour
         currentClock = null;
 
         ///Casts a ray forward to find an object within interaction distance
-        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, interactDistance))
+        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, interactDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
             current = hit.collider.GetComponentInParent<InteractableInterface>(); //Selects the object's InteractableInterface if interaction is allowed
             currentClock = hit.collider.GetComponentInParent<ClockInteractable>();
@@ -64,6 +64,10 @@ public class Interactor : MonoBehaviour
                 return;
 
             current.Interact();
+
+            ///let story events know what the player interacted with
+            if (EventManager.Instance != null && current is Component interacted)
+                EventManager.Instance.NotifyInteracted(interacted.gameObject);
         }
 
         if (current != null)
