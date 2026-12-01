@@ -8,12 +8,15 @@ using UnityEngine;
 ///Configures Story Mode anomalies for each day
 [System.Serializable]
 public class StoryDayAnomalies {
+
     public string dayName; //Name of the day
 
     ///range of anomalies assigned that day
     public int minAnomalies; 
     public int maxAnomalies;
     public Anomaly[] anomalies; //Pool of anomalies available for selection
+    public ScriptedAnomaly scriptedAnomaly;
+
 }
 
 
@@ -57,6 +60,7 @@ public class AnomalyManager : MonoBehaviour
 
     ///anomalies already used this week for hardcore mode
     private static System.Collections.Generic.List<Anomaly> usedAnomalies = new System.Collections.Generic.List<Anomaly>();
+    private static System.Collections.Generic.List<Anomaly> usedStoryAnomalies = new System.Collections.Generic.List<Anomaly>();
 
     void Awake()
     {
@@ -196,16 +200,51 @@ public class AnomalyManager : MonoBehaviour
 
         ///reuse same anomaly if player is retrying
         if (storySelectedDay == DayManager.CurrentDay &&
-            storySelectedAnomalyIndex >= 0 &&
-            storySelectedAnomalyIndex < day.anomalies.Length &&
-            day.anomalies[storySelectedAnomalyIndex] != null)
+        storySelectedAnomalyIndex >= 0 &&
+        storySelectedAnomalyIndex < day.anomalies.Length &&
+        day.anomalies[storySelectedAnomalyIndex] != null)
         {
             selectedAnomaly = day.anomalies[storySelectedAnomalyIndex];
-        } else {
-            ///choose a new anomaly and save position in array
-            storySelectedAnomalyIndex = Random.Range(0, day.anomalies.Length);
-            selectedAnomaly = day.anomalies[storySelectedAnomalyIndex];
+        }
+        else
+        {
+            // Collect unused anomalies from today's pool (excluding the scripted override)
+            System.Collections.Generic.List<Anomaly> unusedPool = new System.Collections.Generic.List<Anomaly>();
+            foreach (Anomaly anomaly in day.anomalies)
+            {
+                if (anomaly != null && anomaly != day.scriptedAnomaly && !usedStoryAnomalies.Contains(anomaly))
+                {
+                    unusedPool.Add(anomaly);
+                }
+            }
+
+            // Override with scripted anomaly once all other anomalies in today's pool have been used
+            if (day.scriptedAnomaly != null &&
+                !usedStoryAnomalies.Contains(day.scriptedAnomaly) &&
+                unusedPool.Count == 0)
+            {
+                selectedAnomaly = day.scriptedAnomaly;
+                storySelectedAnomalyIndex = -1; // Not in day.anomalies array
+                Debug.Log("(Story Mode) Overriding with scripted anomaly: " + selectedAnomaly.anomalyName);
+            }
+            else if (unusedPool.Count > 0)
+            {
+                selectedAnomaly = unusedPool[Random.Range(0, unusedPool.Count)];
+                storySelectedAnomalyIndex = System.Array.IndexOf(day.anomalies, selectedAnomaly);
+            }
+            else
+            {
+                // Fallback if all anomalies (including scripted) have already been used
+                storySelectedAnomalyIndex = Random.Range(0, day.anomalies.Length);
+                selectedAnomaly = day.anomalies[storySelectedAnomalyIndex];
+            }
+
             storySelectedDay = DayManager.CurrentDay;
+
+            if (selectedAnomaly != null && !usedStoryAnomalies.Contains(selectedAnomaly))
+            {
+                usedStoryAnomalies.Add(selectedAnomaly);
+            }
         }
 
         if (selectedAnomaly == null)
@@ -244,6 +283,7 @@ public class AnomalyManager : MonoBehaviour
     public static void ClearWeekHistory()
     {
         usedAnomalies.Clear();
+        usedStoryAnomalies.Clear();
         storySelectedAnomalyIndex = -1;
         storySelectedDay = -1;
         storyAnomaliesRemaining = 0;
@@ -263,6 +303,7 @@ public class AnomalyManager : MonoBehaviour
     {
         storySelectedAnomalyIndex = -1;
         storySelectedDay = -1;
+        usedStoryAnomalies.Clear();
 
         storyAnomaliesRemaining = 0;
         storyCountSelectedDay = -1;
