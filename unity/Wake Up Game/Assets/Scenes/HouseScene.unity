@@ -1270,7 +1270,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57c98ac2775748d4eb0874dd162dcd33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WreckedCar
-  anomalyName: WreckedCar
+  anomalyName: Wrecked Car
   tier: 1
   hasTriggered: 0
 --- !u!4 &78324701
@@ -1281,12 +1281,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 78324699}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.77064, y: 4.43821, z: -3.93567}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 622705998}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &79135017
 PrefabInstance:
@@ -10098,6 +10098,7 @@ Transform:
   - {fileID: 719796382}
   - {fileID: 910228603}
   - {fileID: 1978500653}
+  - {fileID: 78324701}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &625723589
@@ -11269,7 +11270,7 @@ GameObject:
   - component: {fileID: 719796382}
   - component: {fileID: 719796383}
   m_Layer: 0
-  m_Name: StairAnomaly
+  m_Name: StairAnomalyController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11302,7 +11303,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d809b2386477b6a4095bddaa9db7d7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StairAnomaly
-  anomalyName: 
+  anomalyName: Stair Anomaly
   tier: 1
   hasTriggered: 0
 --- !u!1001 &723456216
@@ -14208,7 +14209,7 @@ GameObject:
   - component: {fileID: 910228603}
   - component: {fileID: 910228604}
   m_Layer: 0
-  m_Name: ToyCar
+  m_Name: ToyCarController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14241,7 +14242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43f59deeddb8ab043897f740e1cdb8a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToyCar
-  anomalyName: 
+  anomalyName: Toy Car
   tier: 1
   hasTriggered: 0
 --- !u!1001 &914222642
@@ -22200,7 +22201,7 @@ GameObject:
   - component: {fileID: 1408023403}
   - component: {fileID: 1408023402}
   m_Layer: 0
-  m_Name: WritingOnTheWall
+  m_Name: WritingOnTheWallController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -22218,7 +22219,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7479d4299702bee4682df6f0afcf9b45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WritingOnTheWall
-  anomalyName: WritingOnTheWall
+  anomalyName: Writing On The Wall
   tier: 1
   writingOnWall: {fileID: 0}
 --- !u!4 &1408023403
@@ -24232,7 +24233,7 @@ GameObject:
   - component: {fileID: 1503904355}
   - component: {fileID: 1503904356}
   m_Layer: 0
-  m_Name: AlannaChase
+  m_Name: AlannaChaseController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24265,7 +24266,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48d51fd3b24fb2e40addf5f3ac57e70e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AlannaChase
-  anomalyName: 
+  anomalyName: Alanna Chase
   tier: 1
   hasTriggered: 0
 --- !u!1001 &1503924949
@@ -26598,7 +26599,7 @@ GameObject:
   - component: {fileID: 1698352664}
   - component: {fileID: 1698352663}
   m_Layer: 0
-  m_Name: AlannaInShower
+  m_Name: AlannaInShowerController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -26616,7 +26617,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 160166abf76f9cf408cd71e66b8d9f3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AlannaInShower
-  anomalyName: 
+  anomalyName: Alanna In Shower
   tier: 1
   Alanna: {fileID: 0}
 --- !u!4 &1698352664
@@ -28075,7 +28076,7 @@ GameObject:
   - component: {fileID: 1821528516}
   - component: {fileID: 1821528517}
   m_Layer: 0
-  m_Name: BackwardsClock
+  m_Name: BackwardsClockController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29867,7 +29868,7 @@ GameObject:
   - component: {fileID: 1915248564}
   - component: {fileID: 1915248565}
   m_Layer: 0
-  m_Name: FastFan
+  m_Name: FastFanController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30462,7 +30463,7 @@ GameObject:
   - component: {fileID: 1978500653}
   - component: {fileID: 1978500654}
   m_Layer: 0
-  m_Name: WindowKnocking
+  m_Name: WindowKnockingController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30495,7 +30496,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e7232c14bfb398428fde857543e6313, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindowKnocking
-  anomalyName: 
+  anomalyName: Window Knocking
   tier: 1
   hasTriggered: 0
 --- !u!4 &1979926797 stripped
@@ -30918,7 +30919,7 @@ GameObject:
   - component: {fileID: 2005885922}
   - component: {fileID: 2005885923}
   m_Layer: 0
-  m_Name: RightBehindYou
+  m_Name: RightBehindYouController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30951,7 +30952,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df9dfb2b86c7ed842be9854a2bc1b1d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RightBehindYou
-  anomalyName: 
+  anomalyName: Right Behind You
   tier: 1
   hasTriggered: 0
 --- !u!1001 &2006331762
@@ -47023,4 +47024,3 @@ SceneRoots:
   - {fileID: 940784315}
   - {fileID: 675423394}
   - {fileID: 622705998}
-  - {fileID: 78324701}
