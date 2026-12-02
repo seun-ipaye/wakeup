@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using Unity.VisualScripting;
@@ -38,8 +37,6 @@ public class HUDManager : MonoBehaviour
     [Tooltip("Seconds a finished objective stays crossed out before hiding")]
     [SerializeField] private float objectiveHideDelay = 2f;
 
-    private readonly Dictionary<MorningTask, TextMeshProUGUI> objectiveRows = new Dictionary<MorningTask, TextMeshProUGUI>();
-
     private void Awake() {
         Instance = this;
 
@@ -55,12 +52,6 @@ public class HUDManager : MonoBehaviour
     {
         updateDay();
         BuildObjectives();
-    }
-
-    void OnDestroy()
-    {
-        if (TaskManager.Instance != null)
-            TaskManager.Instance.TaskProgressed -= UpdateObjective;
     }
 
     /// <summary>
@@ -147,7 +138,7 @@ public class HUDManager : MonoBehaviour
         }
     }
     /// <summary>
-    /// the first text under ObjectivesList is the style template for every task line
+    /// the first text under ObjectivesList is the style template for the task line
     /// </summary>
     void BuildObjectives()
     {
@@ -163,38 +154,42 @@ public class HUDManager : MonoBehaviour
         foreach (Transform child in ObjectivesList.transform)
             child.gameObject.SetActive(false);
 
+        TextMeshProUGUI row = Instantiate(template, ObjectivesList.transform);
+        row.name = "Active Objective";
+        StartCoroutine(ShowObjectives(row));
+    }
+
+    /// <summary>
+    /// shows one task at a time, crossing it out before moving on to the next
+    /// </summary>
+    IEnumerator ShowObjectives(TextMeshProUGUI row)
+    {
+        row.gameObject.SetActive(true);
+
         foreach (MorningTask task in TaskManager.Instance.Today)
         {
-            TextMeshProUGUI row = Instantiate(template, ObjectivesList.transform);
-            row.name = "Objective " + task.Name;
-            row.fontStyle &= ~FontStyles.Strikethrough;
-            row.gameObject.SetActive(true);
+            if (task.IsComplete) continue;
 
-            objectiveRows[task] = row;
-            UpdateObjective(task);
+            row.fontStyle &= ~FontStyles.Strikethrough;
+
+            while (!task.IsComplete)
+            {
+                row.text = ObjectiveText(task);
+                yield return null;
+            }
+
+            row.text = ObjectiveText(task);
+            row.fontStyle |= FontStyles.Strikethrough;
+            yield return new WaitForSeconds(objectiveHideDelay);
         }
 
-        TaskManager.Instance.TaskProgressed += UpdateObjective;
+        row.gameObject.SetActive(false);
     }
 
-    void UpdateObjective(MorningTask task)
+    static string ObjectiveText(MorningTask task)
     {
-        if (!objectiveRows.TryGetValue(task, out TextMeshProUGUI row)) return;
-
-        row.text = task.StepsRequired > 1
+        return task.StepsRequired > 1
             ? $"{task.Name} ({task.Steps}/{task.StepsRequired})"
             : task.Name;
-
-        if (task.IsComplete)
-        {
-            row.fontStyle |= FontStyles.Strikethrough;
-            StartCoroutine(HideObjectiveLater(row));
-        }
-    }
-
-    IEnumerator HideObjectiveLater(TextMeshProUGUI row)
-    {
-        yield return new WaitForSeconds(objectiveHideDelay);
-        row.gameObject.SetActive(false);
     }
 }
