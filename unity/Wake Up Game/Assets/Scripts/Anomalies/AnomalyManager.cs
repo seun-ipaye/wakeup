@@ -66,6 +66,7 @@ public class AnomalyManager : MonoBehaviour
 
     ///anomalies already used this week for hardcore mode
     private static System.Collections.Generic.List<Anomaly> usedAnomalies = new System.Collections.Generic.List<Anomaly>();
+    private static System.Collections.Generic.List<Anomaly> usedStoryAnomalies = new System.Collections.Generic.List<Anomaly>();
 
     void Awake()
     {
@@ -215,14 +216,15 @@ public class AnomalyManager : MonoBehaviour
 
         ///retry same anomaly if on retry (second chance)
         if (storySelectedDay == DayManager.CurrentDay &&
-            storySelectedAnomalyIndex >= 0)
+            storySelectedAnomalyIndex >= 0 &&
+            storySelectedAnomalyIndex < day.anomalies.Length &&
+            day.anomalies[storySelectedAnomalyIndex] != null)
         {
             selectedAnomaly = day.anomalies[storySelectedAnomalyIndex];
         }
-        else
-        {
-            //no anomalies left
-            if (storyAvailableAnomalies.Count == 0)
+
+        //no anomalies left
+        if (storyAvailableAnomalies.Count == 0)
             {
                 Debug.LogWarning("No anomalies left in story pool");
                 hasAnomaly = false;
@@ -240,6 +242,7 @@ public class AnomalyManager : MonoBehaviour
 
             //remove selected anomaly so it can't be used again
             storyAvailableAnomalies.RemoveAt(randomPosition);
+
         }
 
         if (selectedAnomaly == null)
@@ -313,6 +316,7 @@ public class AnomalyManager : MonoBehaviour
     {
         storySelectedAnomalyIndex = -1;
         storySelectedDay = -1;
+        usedStoryAnomalies.Clear();
 
         storyAvailableAnomalies.Clear();
         storyRequiredAnomalyCompleted = false;

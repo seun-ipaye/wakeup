@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// listens to the game (day start, tasks, interactions, areas) and runs matching StoryEvents.
+/// listens to t he game (day start, tasks, interactions, areas) and runs matching StoryEvents.
 /// events run one at a time, in the order they were triggered, and only once unless told otherwise.
 /// lives in HouseScene, so everything resets when the morning reloads (retries replay events).
 /// </summary>
