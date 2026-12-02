@@ -5694,6 +5694,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c9e0592da26f064899b8bd6fba3fb77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaskManager
+  eventTasks: []
   dayOverrides: []
   tasksRequired: 0
 --- !u!4 &368297570
@@ -7971,6 +7972,7 @@ GameObject:
   m_Component:
   - component: {fileID: 509730311}
   - component: {fileID: 509730310}
+  - component: {fileID: 509730312}
   m_Layer: 0
   m_Name: DayManager
   m_TagString: Untagged
@@ -8064,6 +8066,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &509730312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509730309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5314d91ded71f4a7cb8680a564a72879, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DaySky
+  nightSky: {fileID: 2100000, guid: eae712a2dbfeb4945bd2ccb35d4e6023, type: 2}
+  sun: {fileID: 2118186777}
+  nightLightColor: {r: 0.5, g: 0.6, b: 1, a: 1}
+  nightLightIntensity: 0.2
+  roomBrightness: 0.44
 --- !u!64 &511207595
 MeshCollider:
   m_ObjectHideFlags: 0
