@@ -118,6 +118,8 @@ public class DayManager : MonoBehaviour
     ///Starts the Morning clock 
     void Start()
     {
+        SleepFader.WakeUp();
+
         ///no time limit on Sunday evening
         if (IsPrologue)
         {

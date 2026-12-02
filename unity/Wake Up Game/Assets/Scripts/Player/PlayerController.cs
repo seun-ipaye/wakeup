@@ -71,7 +71,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        if (Cursor.lockState == CursorLockMode.Locked)
+        if (Cursor.lockState == CursorLockMode.Locked && !SleepFader.Busy)
             Look(mouse.delta.ReadValue());
  
         Move(keyboard);

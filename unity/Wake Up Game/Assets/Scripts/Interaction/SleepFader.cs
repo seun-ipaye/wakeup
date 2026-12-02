@@ -28,13 +28,29 @@ public class SleepFader : MonoBehaviour
         pendingMessage = null;
         pendingStayBlack = false;
 
-        if (instance == null)
-        {
-            GameObject go = new GameObject("SleepFader");
-            DontDestroyOnLoad(go);
-            instance = go.AddComponent<SleepFader>();
-        }
+        CreateInstance();
         instance.StartCoroutine(instance.Run(onBlack));
+    }
+
+    /// plays only the wake up animation (used when the week first loads)
+    public static void WakeUp()
+    {
+        if (Busy) return;
+        Busy = true;
+
+        CreateInstance();
+        instance.alpha = 0;
+        instance.open = 0;
+        instance.StartCoroutine(instance.OpenEyes());
+    }
+
+    static void CreateInstance()
+    {
+        if (instance != null) return;
+
+        GameObject go = new GameObject("SleepFader");
+        DontDestroyOnLoad(go);
+        instance = go.AddComponent<SleepFader>();
     }
 
     /// call inside the Sleep callback to show text on the black screen before waking up
@@ -107,6 +123,11 @@ public class SleepFader : MonoBehaviour
             if (pendingStayBlack) yield break;
         }
 
+        yield return OpenEyes();
+    }
+
+    IEnumerator OpenEyes()
+    {
         yield return new WaitForSecondsRealtime(0.5f);
         yield return Move(0, 0.25f, 0.8f);
         yield return Move(0.25f, 0, 0.3f);
