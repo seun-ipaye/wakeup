@@ -82,8 +82,20 @@ public class EventManager : MonoBehaviour
 
         foreach (StoryEvent e in events)
         {
-            if (e != null && e.IsToday && e.Matches(trigger, source))
-                Enqueue(e);
+            if (e == null || !e.IsToday || !e.Matches(trigger, source))
+                continue;
+
+            //only trigger event if anomaly was selected this day
+            if (e.storyAnomaly != null)
+            {
+                if (AnomalyManager.Instance == null ||
+                    AnomalyManager.Instance.selectedAnomaly != e.storyAnomaly)
+                {
+                    continue;
+                }
+            }
+
+            Enqueue(e);
         }
     }
 

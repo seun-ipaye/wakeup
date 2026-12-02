@@ -43,6 +43,9 @@ public class StoryEvent : MonoBehaviour
     [Tooltip("Seconds to wait after triggering before the event starts")]
     [Min(0f)] public float delay;
 
+    [Tooltip("The anomaly this event belongs to (leave empty if regular story events)")]
+    public Anomaly storyAnomaly;
+
     [Header("Rules")]
     [Tooltip("Only happen once per morning. Untick for events that can repeat")]
     public bool once = true;
@@ -100,6 +103,12 @@ public class StoryEvent : MonoBehaviour
     /// what the event does. For now it just calls onStarted; the step system will run here later
     public virtual IEnumerator Run()
     {
+        //show anomaly when event is triggered
+        if (storyAnomaly is RightBehindYou rightBehindYouAnomaly)
+        {
+            rightBehindYouAnomaly.ShowAnomaly();
+        }
+
         onStarted.Invoke();
         yield break;
     }
