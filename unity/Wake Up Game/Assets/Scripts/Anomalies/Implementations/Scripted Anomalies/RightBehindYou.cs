@@ -38,6 +38,9 @@ public class RightBehindYou : Anomaly, InteractableInterface
         anomalyObject.SetActive(false);
     }
 
+    /// called by StoryEvent / ShowAnomalyStep when its event runs
+    public override void TriggerSequence() => ShowAnomaly();
+
     /// <summary>
     /// makes anomaly appear after the task is completed
     /// </summary>

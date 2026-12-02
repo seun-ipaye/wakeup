@@ -45,6 +45,9 @@ public class ThoughtUI : MonoBehaviour
     ///checks if a thought is currently displaying 
     public bool IsShowing { get; private set; }
 
+    ///true if the current thought stops the player moving (inspect thoughts do, passing story thoughts don't)
+    public bool LocksPlayer { get; private set; } = true;
+
 
 
     void Awake()
@@ -60,8 +63,10 @@ public class ThoughtUI : MonoBehaviour
     }
 
     ///display thought
-    public void ShowThought(string message, float duration)
+    public void ShowThought(string message, float duration, bool lockPlayer = true)
     {
+        LocksPlayer = lockPlayer;
+
         ///stop previous thought if one is displaying
         if (displayRoutine != null)
         {
@@ -75,8 +80,10 @@ public class ThoughtUI : MonoBehaviour
     /// <summary>
     /// displays multiple dialogue lines without repeating camera zoom
     /// </summary>
-    public void ShowDialogue(string[] messages, float duration)
+    public void ShowDialogue(string[] messages, float duration, bool lockPlayer = true)
     {
+        LocksPlayer = lockPlayer;
+
         if (displayRoutine != null)
         {
             StopCoroutine(displayRoutine);
@@ -94,7 +101,8 @@ public class ThoughtUI : MonoBehaviour
         thoughtCanvas.gameObject.SetActive(true);
         thoughtPanel.alpha = 0f;
 
-        float zoomedFOV = originalFOV - zoomAmount;
+        ///only zoom in when the player is locked, zooming while walking feels off
+        float zoomedFOV = LocksPlayer ? originalFOV - zoomAmount : originalFOV;
 
         ///fade in
         float timer = 0f;
@@ -145,6 +153,7 @@ public class ThoughtUI : MonoBehaviour
         thoughtPanel.alpha = 0f;
         playerCamera.fieldOfView = originalFOV;
         thoughtCanvas.gameObject.SetActive(false);
+        thoughtText.text = "";
 
         IsShowing = false;
         displayRoutine = null;
@@ -158,10 +167,13 @@ public class ThoughtUI : MonoBehaviour
     {
         IsShowing = true;
 
+        //show the first line during the fade in, so the previous thought doesn't flash up
+        thoughtText.text = messages != null && messages.Length > 0 ? messages[0] : "";
         thoughtCanvas.gameObject.SetActive(true);
         thoughtPanel.alpha = 0f;
 
-        float zoomedFOV = originalFOV - zoomAmount;
+        ///only zoom in when the player is locked, zooming while walking feels off
+        float zoomedFOV = LocksPlayer ? originalFOV - zoomAmount : originalFOV;
         float timer = 0f;
 
         //fade in and zoom
@@ -227,6 +239,7 @@ public class ThoughtUI : MonoBehaviour
         thoughtPanel.alpha = 0f;
         playerCamera.fieldOfView = originalFOV;
         thoughtCanvas.gameObject.SetActive(false);
+        thoughtText.text = "";
 
         IsShowing = false;
         displayRoutine = null;
