@@ -25,6 +25,32 @@ public class EventManager : MonoBehaviour
     public event Action<StoryEvent> EventStarted;
     public event Action<StoryEvent> EventFinished;
 
+    /// fired whenever the player presses E on something (used by WaitForInteractStep)
+    public event Action<GameObject> Interacted;
+
+    /// true while an event with Freeze Player ticked is running
+    public bool PlayerFrozen => Running != null && Running.freezePlayer;
+
+    /// true when every Required event that can happen today has finished.
+    /// the front door and bed stay locked until then
+    public bool RequiredEventsDone
+    {
+        get
+        {
+            if (!Active) return true;
+
+            foreach (StoryEvent e in events)
+            {
+                if (e != null && e.required && e.IsToday && e.AnomalyMatches && !e.IsComplete)
+                    return false;
+            }
+            return true;
+        }
+    }
+
+    /// safe check other scripts can use even when there is no EventManager in the scene
+    public static bool CanLeaveRoom => Instance == null || Instance.RequiredEventsDone;
+
     private readonly List<StoryEvent> events = new List<StoryEvent>();
     private readonly Queue<StoryEvent> queue = new Queue<StoryEvent>();
     private bool processing;
@@ -60,7 +86,11 @@ public class EventManager : MonoBehaviour
     void OnTaskCompleted(MorningTask task) => Fire(StoryTrigger.TaskCompleted, task);
 
     /// called by the Interactor after the player presses E on something
-    public void NotifyInteracted(GameObject target) => Fire(StoryTrigger.Interacted, target);
+    public void NotifyInteracted(GameObject target)
+    {
+        Interacted?.Invoke(target);
+        Fire(StoryTrigger.Interacted, target);
+    }
 
     /// called by an EventTriggerZone when the player walks in
     public void NotifyEnteredArea(EventTriggerZone zone) => Fire(StoryTrigger.EnteredArea, zone);
@@ -85,15 +115,9 @@ public class EventManager : MonoBehaviour
             if (e == null || !e.IsToday || !e.Matches(trigger, source))
                 continue;
 
-            //only trigger event if anomaly was selected this day
-            if (e.storyAnomaly != null)
-            {
-                if (AnomalyManager.Instance == null ||
-                    AnomalyManager.Instance.selectedAnomaly != e.storyAnomaly)
-                {
-                    continue;
-                }
-            }
+            //only trigger event if its anomaly was selected this day
+            if (!e.AnomalyMatches)
+                continue;
 
             Enqueue(e);
         }

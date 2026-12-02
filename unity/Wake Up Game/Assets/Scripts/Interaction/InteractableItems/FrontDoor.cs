@@ -8,7 +8,8 @@ public class FrontDoor : MonoBehaviour, InteractableInterface
     public string Prompt => "Go to work";
 
     ///no work on Sunday, so the door can't be used during the prologue
-    public bool CanInteract => !DayManager.IsPrologue;
+    ///also locked until today's required story events are finished
+    public bool CanInteract => !DayManager.IsPrologue && EventManager.CanLeaveRoom;
 
     public void Interact()
     {

@@ -53,8 +53,14 @@ public class StoryEvent : MonoBehaviour
     [Tooltip("If several events trigger at the same moment, lower numbers run first")]
     public int order;
 
+    [Tooltip("The front door and bed stay locked until this event has finished")]
+    public bool required;
+
+    [Tooltip("The player can't move or look around while this event runs")]
+    public bool freezePlayer;
+
     [Header("What happens")]
-    [Tooltip("Called when the event starts. Steps (thoughts, sounds, tasks) will be added on top of this")]
+    [Tooltip("Called when the event starts, before the steps. Add steps (Thought Step, Sound Step...) as components on this object")]
     public UnityEvent onStarted;
 
     [Tooltip("Called when the event finishes")]
@@ -68,6 +74,10 @@ public class StoryEvent : MonoBehaviour
 
     /// true if this event is allowed to happen today
     public bool IsToday => days == null || days.Count == 0 || days.Contains(DayManager.CurrentDay);
+
+    /// true if this event has no anomaly, or its anomaly was picked this morning
+    public bool AnomalyMatches => storyAnomaly == null
+        || (AnomalyManager.Instance != null && AnomalyManager.Instance.selectedAnomaly == storyAnomaly);
 
     /// checks if a trigger from the game matches this event's settings
     public bool Matches(StoryTrigger fired, object source)
@@ -100,16 +110,19 @@ public class StoryEvent : MonoBehaviour
         }
     }
 
-    /// what the event does. For now it just calls onStarted; the step system will run here later
+    /// what the event does: starts its anomaly's sequence (if any), calls onStarted,
+    /// then runs each step on this object top to bottom
     public virtual IEnumerator Run()
     {
-        //show anomaly when event is triggered
-        if (storyAnomaly is RightBehindYou rightBehindYouAnomaly)
-        {
-            rightBehindYouAnomaly.ShowAnomaly();
-        }
+        if (storyAnomaly != null)
+            storyAnomaly.TriggerSequence();
 
         onStarted.Invoke();
-        yield break;
+
+        foreach (EventStep step in GetComponents<EventStep>())
+        {
+            if (step == null || !step.enabled) continue;
+            yield return step.Run(this);
+        }
     }
 }

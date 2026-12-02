@@ -67,7 +67,12 @@ public class PlayerController : MonoBehaviour
         if (keyboard.escapeKey.wasPressedThisFrame) LockCursor(false);
         if (mouse.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked) LockCursor(true);
 
-        if (ThoughtUI.Instance != null && ThoughtUI.Instance.IsShowing) {
+        if (ThoughtUI.Instance != null && ThoughtUI.Instance.IsShowing && ThoughtUI.Instance.LocksPlayer) {
+            return;
+        }
+
+        ///story events can freeze the player during a scripted sequence
+        if (EventManager.Instance != null && EventManager.Instance.PlayerFrozen) {
             return;
         }
 

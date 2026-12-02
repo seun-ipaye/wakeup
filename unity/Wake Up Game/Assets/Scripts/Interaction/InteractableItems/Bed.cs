@@ -8,6 +8,9 @@ public class Bed : MonoBehaviour, InteractableInterface
     /// Will display "Go back to bed" to the player
     public string Prompt => "Go back to bed";
 
+    ///locked until today's required story events are finished
+    public bool CanInteract => EventManager.CanLeaveRoom;
+
     
     /// This is interactable and the SleepFader script will play 
     public void Interact() 
