@@ -14,6 +14,11 @@ public abstract class Anomaly : MonoBehaviour
     ///Activates the anomaly's effects when selected
     public abstract void Activate();
 
+    ///starts the anomaly's scripted sequence
+    public virtual void TriggerSequence()
+    {
+    }
+
     /// <summary>
     /// Deactivates the anomaly's effects when not selected
     /// </summary>
