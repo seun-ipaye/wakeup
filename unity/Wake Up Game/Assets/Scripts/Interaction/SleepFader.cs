@@ -20,6 +20,10 @@ public class SleepFader : MonoBehaviour
     float textAlpha;
     GUIStyle textStyle;
 
+    bool showClock;
+    float clockScroll;
+    GUIStyle clockStyle;
+
     ///starts the sleep transition by fading the screen to black
     public static void Sleep(Action onBlack)
     {
@@ -72,6 +76,7 @@ public class SleepFader : MonoBehaviour
         instance.alpha = 0;
         instance.open = 1;
         instance.message = null;
+        instance.showClock = false;
     }
 
     /// keeps the screen black until the next scene has loaded, then fades into it (used for the credits)
@@ -129,12 +134,33 @@ public class SleepFader : MonoBehaviour
     IEnumerator OpenEyes()
     {
         yield return new WaitForSecondsRealtime(0.5f);
+        yield return ScrollClock();
         yield return Move(0, 0.25f, 0.8f);
         yield return Move(0.25f, 0, 0.3f);
         yield return new WaitForSecondsRealtime(0.2f);
         yield return Move(0, 1, 0.7f);
         open = 1;
         Busy = false;
+    }
+
+    IEnumerator ScrollClock()
+    {
+        clockScroll = 0;
+        textAlpha = 0;
+        showClock = true;
+        yield return FadeText(0, 1, 0.4f);
+        yield return new WaitForSecondsRealtime(0.6f);
+
+        for (float t = 0; t < 0.9f; t += Time.unscaledDeltaTime)
+        {
+            clockScroll = Mathf.SmoothStep(0, 1, t / 0.9f);
+            yield return null;
+        }
+        clockScroll = 1;
+
+        yield return new WaitForSecondsRealtime(0.8f);
+        yield return FadeText(1, 0, 0.4f);
+        showClock = false;
     }
 
     IEnumerator ShowText(string text, bool stayBlack)
@@ -220,6 +246,27 @@ public class SleepFader : MonoBehaviour
             textStyle.fontSize = Mathf.RoundToInt(Screen.height * 0.035f);
             GUI.color = new Color(1, 1, 1, textAlpha);
             GUI.Label(new Rect(Screen.width * 0.15f, 0, Screen.width * 0.7f, Screen.height), message, textStyle);
+        }
+
+        if (showClock && DayManager.Instance != null)
+        {
+            if (clockStyle == null)
+            {
+                clockStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter };
+            }
+            clockStyle.fontSize = Mathf.RoundToInt(Screen.height * 0.1f);
+            GUI.color = new Color(1, 1, 1, textAlpha);
+
+            DayManager day = DayManager.Instance;
+            string from = DayManager.IsPrologue ? day.sundayClockFrom : day.clockFrom;
+            string to = DayManager.IsPrologue ? day.sundayClockTo : day.clockTo;
+
+            //the group hides whatever scrolls outside of it
+            float height = Screen.height * 0.16f;
+            GUI.BeginGroup(new Rect(0, (Screen.height - height) / 2f, Screen.width, height));
+            GUI.Label(new Rect(0, -height * clockScroll, Screen.width, height), from, clockStyle);
+            GUI.Label(new Rect(0, height * (1 - clockScroll), Screen.width, height), to, clockStyle);
+            GUI.EndGroup();
         }
 
         GUI.color = Color.white;
