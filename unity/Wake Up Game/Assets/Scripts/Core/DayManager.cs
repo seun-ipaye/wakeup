@@ -54,6 +54,12 @@ public class DayManager : MonoBehaviour
     public string endCreditScene = "EndCredit";
     public float winScreenDelay = 4f; 
 
+    [Header("Wake up clock")]
+    public string clockFrom = "6:00 AM";
+    public string clockTo = "7:00 AM";
+    public string sundayClockFrom = "7:00 PM";
+    public string sundayClockTo = "8:00 PM";
+
     [Header("Sunday messages")]
     [TextArea(3, 6)] public string prologueBedMessage =
         "You crawl back into bed.\n\nTomorrow is Monday. You can't be late again.";
@@ -118,6 +124,8 @@ public class DayManager : MonoBehaviour
     ///Starts the Morning clock 
     void Start()
     {
+        SleepFader.WakeUp();
+
         ///no time limit on Sunday evening
         if (IsPrologue)
         {
