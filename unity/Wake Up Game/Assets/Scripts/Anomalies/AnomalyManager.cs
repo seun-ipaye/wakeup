@@ -2,18 +2,21 @@ using UnityEngine;
 
 
 /// <summary>
-/// Decides each morning whether there is an anomaly and how subtle it is
+/// Decides each morning whether there is an anomaly and how subtle it is.
+/// Handles the selection of anomalies for both Story and Hardcore modes, and tracks anomaly status
 /// </summary>
 
 ///Configures Story Mode anomalies for each day
 [System.Serializable]
-public class StoryDayAnomalies {
-    public string dayName; //Name of the day
+public class StoryDayAnomalies
+{
+    public string dayName;
 
-    ///range of anomalies assigned that day
-    public int minAnomalies; 
-    public int maxAnomalies;
-    public Anomaly[] anomalies; //Pool of anomalies available for selection
+    //pool of anomalies available for selection
+    public Anomaly[] anomalies;
+
+    //the required anomaly (if any)
+    public Anomaly requiredAnomaly;
 }
 
 
@@ -48,8 +51,14 @@ public class AnomalyManager : MonoBehaviour
     ///keeps selected story mode anomaly across scene reloads
     private static int storySelectedAnomalyIndex = -1;
     private static int storySelectedDay = -1;
-    private static int storyAnomaliesRemaining;
-    private static int storyCountSelectedDay = -1;
+
+    //track available anomalies for current day
+    private static System.Collections.Generic.List<int> storyAvailableAnomalies =  new System.Collections.Generic.List<int>();
+
+    private static bool storyRequiredAnomalyCompleted;    //track if required anomaly is completed
+    private static bool selectedRequiredAnomaly;    //track if current anomaly is required
+    private static int storyPoolDay = -1;    //track which day the anomaly pool belongs to
+
 
     ///Configures each day's available anomalies and min/max count
     [Header("Story Mode Anomalies")]
@@ -153,6 +162,12 @@ public class AnomalyManager : MonoBehaviour
         Debug.Log("Selected anomaly: " + selectedAnomaly.anomalyName);
     }
 
+    ///checks if required anomaly has been completed
+    bool StoryDayComplete()
+    {
+        return storyRequiredAnomalyCompleted;
+    }
+
     ///select anomaly from the story mode pool for current day
     void SelectStoryAnomaly()
     {
@@ -168,44 +183,63 @@ public class AnomalyManager : MonoBehaviour
 
         StoryDayAnomalies day = storyDayAnomalies[dayIndex];
 
-        ///only choose the number of anomalies once per day
-        if (storyCountSelectedDay != DayManager.CurrentDay)
-        {
-            storyAnomaliesRemaining = Random.Range(day.minAnomalies, day.maxAnomalies + 1);
-            storyCountSelectedDay = DayManager.CurrentDay;
 
-            Debug.Log($"(Story Mode) {day.dayName}: {storyAnomaliesRemaining} anomalies today");
+
+        ///make a new available pool when starting a new day
+        if (storyPoolDay != DayManager.CurrentDay)
+        {
+            storyAvailableAnomalies.Clear();
+
+            for (int i = 0; i < day.anomalies.Length; i++)
+            {
+                if (day.anomalies[i] != null)
+                {
+                    storyAvailableAnomalies.Add(i);
+                }
+            }
+
+            storyPoolDay = DayManager.CurrentDay;
+            storyRequiredAnomalyCompleted = false;
         }
 
-        ///no anomalies remaining == normal morning
-        if (storyAnomaliesRemaining <= 0)
+        ///check if required anomaly is completed
+        if (StoryDayComplete())
         {
             hasAnomaly = false;
             tier = 0;
             selectedAnomaly = null;
 
-            Debug.Log("(Story Mode) Normal morning");
+            Debug.Log("(Story Mode) Required anomaly completed. Normal morning");
             return;
         }
 
-        ///reuse selected anomaly if player is retrying
-        if (day.anomalies == null || day.anomalies.Length == 0) {
-            Debug.LogWarning("No anomalies assigned to " + day.dayName);
-            return;
-        }
-
-        ///reuse same anomaly if player is retrying
+        ///retry same anomaly if on retry (second chance)
         if (storySelectedDay == DayManager.CurrentDay &&
-            storySelectedAnomalyIndex >= 0 &&
-            storySelectedAnomalyIndex < day.anomalies.Length &&
-            day.anomalies[storySelectedAnomalyIndex] != null)
+            storySelectedAnomalyIndex >= 0)
         {
             selectedAnomaly = day.anomalies[storySelectedAnomalyIndex];
-        } else {
-            ///choose a new anomaly and save position in array
-            storySelectedAnomalyIndex = Random.Range(0, day.anomalies.Length);
-            selectedAnomaly = day.anomalies[storySelectedAnomalyIndex];
+        }
+        else
+        {
+            //no anomalies left
+            if (storyAvailableAnomalies.Count == 0)
+            {
+                Debug.LogWarning("No anomalies left in story pool");
+                hasAnomaly = false;
+                tier = 0;
+                return;
+            }
+
+            //randomly pick an available anomaly
+            int randomPosition = Random.Range(0, storyAvailableAnomalies.Count);
+
+            storySelectedAnomalyIndex = storyAvailableAnomalies[randomPosition];
             storySelectedDay = DayManager.CurrentDay;
+
+            selectedAnomaly = day.anomalies[storySelectedAnomalyIndex];
+
+            //remove selected anomaly so it can't be used again
+            storyAvailableAnomalies.RemoveAt(randomPosition);
         }
 
         if (selectedAnomaly == null)
@@ -213,6 +247,9 @@ public class AnomalyManager : MonoBehaviour
             Debug.LogWarning("Selected anomaly is missing");
             return;
         }
+
+        ///check if selected anomaly is required
+        selectedRequiredAnomaly = selectedAnomaly == day.requiredAnomaly;
 
         hasAnomaly = true;
         tier = selectedAnomaly.tier;
@@ -230,13 +267,22 @@ public class AnomalyManager : MonoBehaviour
         if (GameModeManager.Mode != GameMode.Story)
             return;
 
-        storyAnomaliesRemaining--;
+        ///check if selected anomaly was marked as required
+        if (selectedRequiredAnomaly)
+        {
+            storyRequiredAnomalyCompleted = true;
+
+            Debug.Log("(Story Mode) Required anomaly completed. Next morning will be normal.");
+        }
 
         ///clear selected anomaly so another one can be selected
         storySelectedAnomalyIndex = -1;
         storySelectedDay = -1;
 
-        Debug.Log($"(Story Mode) Anomalies remaining: {storyAnomaliesRemaining}");
+        selectedAnomaly = null;
+        selectedRequiredAnomaly = false;
+
+        Debug.Log("(Story Mode) Anomaly completed.");
     }
 
 
@@ -244,10 +290,14 @@ public class AnomalyManager : MonoBehaviour
     public static void ClearWeekHistory()
     {
         usedAnomalies.Clear();
+
         storySelectedAnomalyIndex = -1;
         storySelectedDay = -1;
-        storyAnomaliesRemaining = 0;
-        storyCountSelectedDay = -1;
+
+        storyAvailableAnomalies.Clear();
+        storyRequiredAnomalyCompleted = false;
+        selectedRequiredAnomaly = false;
+        storyPoolDay = -1;
     }
 
     ///reset anomaly history when new week starts
@@ -264,7 +314,9 @@ public class AnomalyManager : MonoBehaviour
         storySelectedAnomalyIndex = -1;
         storySelectedDay = -1;
 
-        storyAnomaliesRemaining = 0;
-        storyCountSelectedDay = -1;
+        storyAvailableAnomalies.Clear();
+        storyRequiredAnomalyCompleted = false;
+        selectedRequiredAnomaly = false;
+        storyPoolDay = -1;
     }
 }
