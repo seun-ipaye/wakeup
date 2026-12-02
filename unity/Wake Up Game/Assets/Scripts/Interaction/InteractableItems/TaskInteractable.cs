@@ -13,7 +13,7 @@ public class TaskInteractable : MonoBehaviour, InteractableInterface
     [Tooltip("Shown while looking at it. Leave blank to use the task name")]
     public string prompt;
 
-    [Tooltip("Position on the HUD list. Lower numbers show first")]
+    [Tooltip("Position in the task order. Lower numbers come first")]
     public int hudOrder;
 
     [Tooltip("Hide this object once used, e.g. picking up the keys")]
@@ -26,7 +26,7 @@ public class TaskInteractable : MonoBehaviour, InteractableInterface
 
     public string Prompt => string.IsNullOrWhiteSpace(prompt) ? taskName : prompt;
 
-    public bool CanInteract => !used && TaskManager.Instance != null && TaskManager.Instance.IsToday(taskName);
+    public bool CanInteract => !used && TaskManager.Instance != null && TaskManager.Instance.IsActive(taskName);
 
     public void Interact()
     {

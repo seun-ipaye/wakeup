@@ -15,9 +15,9 @@ public class MorningTask
     public int HudOrder;
 
     /// <summary>
-    /// returns true when all required steps for this task are completed
+    /// true once this task was the active task and all its required steps were done
     /// </summary>
-    public bool IsComplete => Steps >= StepsRequired;
+    public bool IsComplete { get; internal set; }
 }
 
 public class TaskManager : MonoBehaviour
@@ -29,9 +29,22 @@ public class TaskManager : MonoBehaviour
     public class DayOverride
     {   
         [Min(0)] public int day = 1; //0 = Sunday
-        [Tooltip("Task names to use on this day, spelled like on the objects")]
+        [Tooltip("Task names to use on this day, in the order the player does them")]
         public List<string> taskNames = new List<string>();
     }
+
+    [Serializable]
+    public class EventTask
+    {
+        public string taskName;
+        [Tooltip("Position in the task order. Lower numbers come first")]
+        public int hudOrder;
+        [Tooltip("How many times CompleteStep has to be called for this task")]
+        [Min(1)] public int steps = 1;
+    }
+
+    [Tooltip("Tasks completed by gameplay events instead of a TaskInteractable. Call CompleteStep with the task name, e.g. from a StoryEvent's On Finished")]
+    public List<EventTask> eventTasks = new List<EventTask>();
 
     [Tooltip("Optional: give a specific day its own tasks. Leave empty to use every task in the house every day")]
     public List<DayOverride> dayOverrides = new List<DayOverride>();
@@ -46,6 +59,16 @@ public class TaskManager : MonoBehaviour
     /// </summary>
     public IReadOnlyList<MorningTask> Today => today;
     private readonly List<MorningTask> today = new List<MorningTask>();
+
+    /// <summary>
+    /// The task the player is doing now, or null when everything is done
+    /// </summary>
+    public MorningTask ActiveTask => today.Find(t => !t.IsComplete);
+
+    /// <summary>
+    /// Tasks still waiting behind the active one, in order
+    /// </summary>
+    public IReadOnlyList<MorningTask> RemainingTasks => today.FindAll(t => !t.IsComplete && t != ActiveTask);
 
     /// <summary>
     /// Event triggered whenever a task step is completed
@@ -94,6 +117,20 @@ public class TaskManager : MonoBehaviour
             task.HudOrder = Mathf.Min(task.HudOrder, obj.hudOrder);
         }
 
+        foreach (EventTask entry in eventTasks)
+        {
+            string key = Key(entry.taskName);
+            if (key == "") continue;
+
+            if (!tasks.TryGetValue(key, out MorningTask task))
+            {
+                task = new MorningTask { Name = entry.taskName.Trim(), HudOrder = entry.hudOrder };
+                tasks[key] = task;
+            }
+
+            task.StepsRequired += Mathf.Max(1, entry.steps);
+        }
+
         return tasks;
     }
 
@@ -106,21 +143,22 @@ public class TaskManager : MonoBehaviour
         if (entry == null)
         {
             today.AddRange(allTasks.Values);
+            today.Sort((a, b) => a.HudOrder != b.HudOrder
+                ? a.HudOrder.CompareTo(b.HudOrder)
+                : string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
         }
         else
         {
             foreach (string name in entry.taskNames)
             {
                 if (allTasks.TryGetValue(Key(name), out MorningTask task))
-                    today.Add(task);
+                {
+                    if (!today.Contains(task)) today.Add(task);
+                }
                 else
                     Debug.LogWarning($"Day {day} override lists '{name}' but no object has that task name");
             }
         }
-
-        today.Sort((a, b) => a.HudOrder != b.HudOrder
-            ? a.HudOrder.CompareTo(b.HudOrder)
-            : string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
     }
 
     ///converts a task name into a consistent key for matching 
@@ -142,7 +180,11 @@ public class TaskManager : MonoBehaviour
     ///Checks whether a task is assigned for today
     public bool IsToday(string taskName) => Get(taskName) != null;
 
+    ///Checks whether a task is the one the player should be doing now
+    public bool IsActive(string taskName) => ActiveTask != null && ActiveTask == Get(taskName);
+
     ///Completes one step of the specified task and triggers progression events
+    ///Steps done early by gameplay events are saved, but the task only completes once it is active
     public void CompleteStep(string taskName)
     {
         MorningTask task = Get(taskName);
@@ -152,21 +194,32 @@ public class TaskManager : MonoBehaviour
             return;
         }
 
-        if (task.IsComplete) return;
+        if (task.Steps >= task.StepsRequired) return;
 
         task.Steps++;
         TaskProgressed?.Invoke(task);
+        AdvanceQueue();
+    }
 
-        if (task.IsComplete)
+    void AdvanceQueue()
+    {
+        MorningTask task = ActiveTask;
+
+        while (task != null && task.Steps >= task.StepsRequired)
         {
+            task.IsComplete = true;
+            bool wasLast = AllComplete;
+
             Debug.Log($"Task complete: {task.Name}");
             TaskCompleted?.Invoke(task);
 
-            if (AllComplete)
+            if (wasLast)
             {
                 Debug.Log("All tasks complete");
                 AllTasksCompleted?.Invoke();
             }
+
+            task = ActiveTask;
         }
     }
 
