@@ -16935,40 +16935,30 @@ MonoBehaviour:
   selectedAnomaly: {fileID: 0}
   storyDayAnomalies:
   - dayName: Monday
-    minAnomalies: 1
-    maxAnomalies: 1
     anomalies: []
-    scriptedAnomaly: {fileID: 0}
+    requiredAnomaly: {fileID: 0}
   - dayName: Tuesday
-    minAnomalies: 1
-    maxAnomalies: 2
     anomalies:
     - {fileID: 60756541}
     - {fileID: 0}
     - {fileID: 0}
-    scriptedAnomaly: {fileID: 226613716}
+    requiredAnomaly: {fileID: 0}
   - dayName: Wednesday
-    minAnomalies: 1
-    maxAnomalies: 3
     anomalies:
     - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
-    scriptedAnomaly: {fileID: 0}
+    requiredAnomaly: {fileID: 0}
   - dayName: Thursday
-    minAnomalies: 3
-    maxAnomalies: 3
     anomalies:
     - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
-    scriptedAnomaly: {fileID: 0}
+    requiredAnomaly: {fileID: 0}
   - dayName: Friday
-    minAnomalies: 1
-    maxAnomalies: 2
     anomalies:
     - {fileID: 0}
-    scriptedAnomaly: {fileID: 1503904356}
+    requiredAnomaly: {fileID: 0}
 --- !u!4 &1079227227
 Transform:
   m_ObjectHideFlags: 0

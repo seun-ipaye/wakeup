@@ -232,18 +232,18 @@ public class AnomalyManager : MonoBehaviour
                 return;
             }
 
-            //randomly pick an available anomaly
-            int randomPosition = Random.Range(0, storyAvailableAnomalies.Count);
+        //randomly pick an available anomaly
+        int randomPosition = Random.Range(0, storyAvailableAnomalies.Count);
 
-            storySelectedAnomalyIndex = storyAvailableAnomalies[randomPosition];
-            storySelectedDay = DayManager.CurrentDay;
+        storySelectedAnomalyIndex = storyAvailableAnomalies[randomPosition];
+        storySelectedDay = DayManager.CurrentDay;
 
-            selectedAnomaly = day.anomalies[storySelectedAnomalyIndex];
+        selectedAnomaly = day.anomalies[storySelectedAnomalyIndex];
 
-            //remove selected anomaly so it can't be used again
-            storyAvailableAnomalies.RemoveAt(randomPosition);
+        //remove selected anomaly so it can't be used again
+        storyAvailableAnomalies.RemoveAt(randomPosition);
 
-        }
+        
 
         if (selectedAnomaly == null)
         {
