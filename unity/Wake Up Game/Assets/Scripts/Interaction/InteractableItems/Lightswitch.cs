@@ -11,13 +11,12 @@ public class LightSwitch : MonoBehaviour, InteractableInterface
 
     ///An array of what lights are controlled by this light switch
     public Light[] lights;
-    
-    /// Gives option to start with light on or off
-    public bool startOn = true;
-    
-    private bool isOn;
 
-    public string Prompt => isOn ? "Turn off light" : "Turn on light";
+
+    /// Gives option to start with light on or off
+    public bool startOn = false;
+
+    public string Prompt => isOn() ? "Turn off light" : "Turn on light";
 
     void Start()
     {
@@ -26,12 +25,28 @@ public class LightSwitch : MonoBehaviour, InteractableInterface
 
     public void Interact()
     {
-        SetLights(!isOn);
+        SetLights(!isOn());
     }
+
+    /// <summary>
+    /// checks the actual on state of the lights helps with hallway switches
+    /// </summary>
+    /// 
+    bool isOn()
+    {
+        foreach (var light in lights)
+        {
+            if (light !=null)
+            {
+                return light.enabled;
+            }
+        }
+        return false;
+    }
+
 
     void SetLights(bool on)
     {
-        isOn = on;
         foreach (var light in lights)
         {
             if (light != null) light.enabled = on;

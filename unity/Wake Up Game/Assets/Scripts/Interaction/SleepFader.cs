@@ -23,6 +23,16 @@ public class SleepFader : MonoBehaviour
     bool showClock;
     float clockScroll;
     GUIStyle clockStyle;
+    GUIStyle dayStyle;
+    string previousDay;
+    string previousTime;
+
+    ///Tracks if the player made a mistake
+    bool failedTransition;
+
+    ///Controls the red pulse of the weekday
+    float dayFlash;
+ 
 
     ///starts the sleep transition by fading the screen to black
     public static void Sleep(Action onBlack)
@@ -33,6 +43,22 @@ public class SleepFader : MonoBehaviour
         pendingStayBlack = false;
 
         CreateInstance();
+
+        instance.failedTransition = false;
+        instance.dayFlash = 0f;
+
+        ///Saves the current day before advancing to the next day 
+        instance.previousDay = ((DayOfWeek)DayManager.CurrentDay).ToString();
+
+        ///Only Saves the actual clock time on Sunday
+        if (DayManager.IsPrologue && GameClock.Instance != null)
+        {
+            instance.previousTime = GameClock.Instance.GetFormattedTime();
+        } else
+        {
+            instance.previousTime = null;
+        }
+          
         instance.StartCoroutine(instance.Run(onBlack));
     }
 
@@ -43,6 +69,9 @@ public class SleepFader : MonoBehaviour
         Busy = true;
 
         CreateInstance();
+        instance.failedTransition = false;
+        instance.dayFlash = 0f;
+
         instance.alpha = 0;
         instance.open = 0;
         instance.StartCoroutine(instance.OpenEyes());
@@ -98,7 +127,7 @@ public class SleepFader : MonoBehaviour
         pendingMessage = null;
         pendingStayBlack = false;
 
-        //make sure it's fully black (no eyelid gap), fade the text, then reveal the new scene
+        ///make sure it's fully black (no eyelid gap), fade the text, then reveal the new scene
         alpha = 1;
         open = 1;
         if (message != null) yield return FadeText(textAlpha, 0, 0.4f);
@@ -151,15 +180,35 @@ public class SleepFader : MonoBehaviour
         yield return FadeText(0, 1, 0.4f);
         yield return new WaitForSecondsRealtime(0.6f);
 
-        for (float t = 0; t < 0.9f; t += Time.unscaledDeltaTime)
+        for (float t = 0; t < 1.2f; t += Time.unscaledDeltaTime)
         {
-            clockScroll = Mathf.SmoothStep(0, 1, t / 0.9f);
+            clockScroll = Mathf.SmoothStep(0, 1, t / 1.2f);
             yield return null;
         }
         clockScroll = 1;
 
-        yield return new WaitForSecondsRealtime(0.8f);
-        yield return FadeText(1, 0, 0.4f);
+        ///checks if the player failed and returned to the same day
+        string currentDay = ((DayOfWeek)DayManager.CurrentDay).ToString();
+
+        if (failedTransition && previousDay == currentDay)
+        {
+            ///pulses the weekday red twice
+            for (float t = 0; t < 2f; t += Time.unscaledDeltaTime)
+            {
+                dayFlash = Mathf.Pow(Mathf.Sin(t * Mathf.PI), 2f);
+                yield return null;
+            }
+
+            dayFlash = 0f;
+            yield return new WaitForSecondsRealtime(0.8f);
+
+        } else
+        {
+            yield return new WaitForSecondsRealtime(1.5f);
+        }
+
+        
+        yield return FadeText(1, 0, 0.5f);
         showClock = false;
     }
 
@@ -219,6 +268,14 @@ public class SleepFader : MonoBehaviour
         open = to;
     }
 
+    public static void MarkFailedTransition()
+    {
+        if(instance != null)
+        {
+            instance.failedTransition = true;
+        }
+    }
+
     void OnGUI()
     {
         GUI.depth = -1000;
@@ -254,15 +311,50 @@ public class SleepFader : MonoBehaviour
             {
                 clockStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter };
             }
+
+            ///sets up style for the day of the week
+            if (dayStyle == null)
+            {
+                dayStyle = new GUIStyle(GUI.skin.label)
+                    {
+                        alignment = TextAnchor.MiddleCenter,
+                        fontStyle = FontStyle.Bold
+                };
+            } 
+
             clockStyle.fontSize = Mathf.RoundToInt(Screen.height * 0.1f);
+            dayStyle.fontSize = Mathf.RoundToInt(Screen.height * 0.065f);
             GUI.color = new Color(1, 1, 1, textAlpha);
 
             DayManager day = DayManager.Instance;
-            string from = DayManager.IsPrologue ? day.sundayClockFrom : day.clockFrom;
+
+            ///gets the previous and current day
+            string toDay = ((DayOfWeek)DayManager.CurrentDay).ToString();
+
+            string fromDay = previousDay ?? toDay;
+
+            ///changes the day when the clock finishes scrolling
+            string displayDay = clockScroll >= 1f ? toDay : fromDay;
+
+            ///gets the previous and new clock times
+            string from = previousTime ?? (DayManager.IsPrologue ? day.sundayClockFrom : day.clockFrom);
             string to = DayManager.IsPrologue ? day.sundayClockTo : day.clockTo;
 
-            //the group hides whatever scrolls outside of it
+            ///the group hides whtever scrolls outside of it 
             float height = Screen.height * 0.16f;
+
+            ///Changes the day colour when the player fails
+            Color dayColor = Color.Lerp(Color.white, new Color(1f, 0.25f, 0.25f), dayFlash);
+
+            dayColor.a = textAlpha;
+            GUI.color = dayColor;
+
+            ///displays the day above the clock animation
+            GUI.Label(new Rect(0, (Screen.height - height) / 2f - Screen.height * 0.1f, Screen.width, Screen.height * 0.08f), displayDay, dayStyle);
+
+            ///returns the colour to white for the clock
+            GUI.color = new Color(1, 1, 1, textAlpha);
+
             GUI.BeginGroup(new Rect(0, (Screen.height - height) / 2f, Screen.width, height));
             GUI.Label(new Rect(0, -height * clockScroll, Screen.width, height), from, clockStyle);
             GUI.Label(new Rect(0, height * (1 - clockScroll), Screen.width, height), to, clockStyle);
