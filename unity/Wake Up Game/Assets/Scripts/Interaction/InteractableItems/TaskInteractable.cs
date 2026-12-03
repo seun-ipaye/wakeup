@@ -20,7 +20,7 @@ public class TaskInteractable : MonoBehaviour, InteractableInterface
     [Tooltip("Hide this object once used, e.g. picking up the keys")]
     public bool hideWhenUsed;
 
-    [Tooltip("Once used, stay hidden for the rest of the week. The object needs a unique name")]
+    [Tooltip("Once used, stay hidden on all later days. Comes back if the same day restarts. The object needs a unique name")]
     public bool goneForTheWeek;
 
     [Tooltip("Only use this task on days that list it in TaskManager's Day Overrides (never in Hardcore)")]
@@ -33,11 +33,12 @@ public class TaskInteractable : MonoBehaviour, InteractableInterface
     public UnityEvent onUsed;
 
     private bool used;
-    private static readonly HashSet<string> goneObjects = new HashSet<string>();
+    private static readonly Dictionary<string, int> goneObjects = new Dictionary<string, int>();
 
     void Awake()
     {
-        if (goneForTheWeek && goneObjects.Contains(name))
+        //only gone on later days, so restarting the same day brings it back with its task
+        if (goneForTheWeek && goneObjects.TryGetValue(name, out int dayUsed) && dayUsed < DayManager.CurrentDay)
             gameObject.SetActive(false);
     }
 
@@ -63,7 +64,7 @@ public class TaskInteractable : MonoBehaviour, InteractableInterface
         onUsed.Invoke();
 
         if (goneForTheWeek)
-            goneObjects.Add(name);
+            goneObjects[name] = DayManager.CurrentDay;
 
         if (hideWhenUsed || goneForTheWeek)
             gameObject.SetActive(false);

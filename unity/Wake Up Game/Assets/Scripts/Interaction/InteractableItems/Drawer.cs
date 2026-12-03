@@ -9,6 +9,11 @@ public class Drawer : MonoBehaviour, InteractableInterface
     public float openTime = 0.5f;                                              
     public string openClipName = "Open";                                    
 
+    [Tooltip("This drawer can never be opened")]
+    public bool locked;
+
+    public bool CanInteract => !locked;
+
     private bool isOpen = false;
     private float progress = 0f;                                                
 

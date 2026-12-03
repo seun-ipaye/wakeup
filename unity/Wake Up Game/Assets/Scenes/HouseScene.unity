@@ -17609,6 +17609,14 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1664298311915658332, guid: e77449f683d90b84a9c41bf30096462e, type: 3}
+      propertyPath: locked
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962162564672600992, guid: e77449f683d90b84a9c41bf30096462e, type: 3}
+      propertyPath: locked
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2659410629330480416, guid: e77449f683d90b84a9c41bf30096462e, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.4419003

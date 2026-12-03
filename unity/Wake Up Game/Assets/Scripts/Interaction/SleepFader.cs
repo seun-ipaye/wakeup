@@ -261,9 +261,13 @@ public class SleepFader : MonoBehaviour
             string from = DayManager.IsPrologue ? day.sundayClockFrom : day.clockFrom;
             string to = DayManager.IsPrologue ? day.sundayClockTo : day.clockTo;
 
-            //the group hides whatever scrolls outside of it
             float height = Screen.height * 0.16f;
-            GUI.BeginGroup(new Rect(0, (Screen.height - height) / 2f, Screen.width, height));
+            float top = (Screen.height - height) / 2f;
+            string dayName = ((DayOfWeek)DayManager.CurrentDay).ToString();
+            GUI.Label(new Rect(0, top - height, Screen.width, height), dayName, clockStyle);
+
+            //the group hides whatever scrolls outside of it
+            GUI.BeginGroup(new Rect(0, top, Screen.width, height));
             GUI.Label(new Rect(0, -height * clockScroll, Screen.width, height), from, clockStyle);
             GUI.Label(new Rect(0, height * (1 - clockScroll), Screen.width, height), to, clockStyle);
             GUI.EndGroup();
