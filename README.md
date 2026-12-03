@@ -1,6 +1,8 @@
 # Wake Up! -- Return 0; Interactive
 A COMP3770 Game Development Project from University of Windsor
 
+[Game Website](https://emilylynne77.github.io/wakeup_game-card/)
+
 ## Game Design Document, Technical Design Document, & SharePoint
 [GDD File](https://uwin365.sharepoint.com/:b:/r/sites/COMP3770-1-R-2026F-Game07/Shared%20Documents/GDD_WakeUp_M3.pdf?d=wa50cc061307548509b58fe50138acb1c&csf=1&web=1&e=y0C78Z)
 
