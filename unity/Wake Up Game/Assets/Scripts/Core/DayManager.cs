@@ -7,6 +7,8 @@ using UnityEngine.SceneManagement;
 /// Tracks the work week and handles the go-to-work / go-to-bed decision
 ///Story Mode allows second chances and checkpoint restarts
 ///Hardcore Mode resets the entire week after losing </summary>
+
+[DefaultExecutionOrder(-100)] ///added the following to fix initilization issue
 public class DayManager : MonoBehaviour
 {
     public static DayManager Instance { get; private set; }
@@ -39,6 +41,11 @@ public class DayManager : MonoBehaviour
 
     /// true on Sunday, the Story Mode prologue
     public static bool IsPrologue => CurrentDay == Prologue;
+
+    ///added logic so that other scripts can now retrieve
+    ///the current day using DayManager.CurrentDayName
+    public static string CurrentDayName =>
+        ((DayOfWeek)CurrentDay).ToString();
 
     /// the day a new week starts on: Sunday in Story Mode, Monday in Hardcore
     public static int FirstDay => GameModeManager.Mode == GameMode.Story ? Prologue : 1;
@@ -130,7 +137,7 @@ public class DayManager : MonoBehaviour
         ///no time limit on Sunday evening
         if (IsPrologue)
         {
-            if (GameClock.Instance != null) GameClock.Instance.EndMorning();
+            if (GameClock.Instance != null) GameClock.Instance.StartTutorial();
             Debug.Log("Sunday prologue: no time limit");
             return;
         }
@@ -209,6 +216,8 @@ public class DayManager : MonoBehaviour
     ///Gives one extra attempt in Story Mode when an anomaly is missed. Otherwise, triggers a loss.
     void MissedAnomaly()
     {
+        SleepFader.MarkFailedTransition();
+
         if (GameModeManager.Mode == GameMode.Story && !SecondChanceUsed)
         {
             SecondChanceUsed = true;
@@ -342,6 +351,8 @@ public class DayManager : MonoBehaviour
     ///Triggers the Lost Event; Story Mode checks for a second chance or returns to the checkpoint if used, Hardcore Mode resets the entire week
     void Lose(string reason)
     {
+        SleepFader.MarkFailedTransition();
+
         Debug.Log($"Lost: {reason}");
         Lost?.Invoke();
 

@@ -53,9 +53,20 @@ public class Interactor : MonoBehaviour
         if (HUDManager.Instance != null)
         {
             if (currentClock != null && !SleepFader.Busy)
+
+            {
                 HUDManager.Instance.ShowClock();
+
+                ///Completes the clock task during the Sunday Prologue
+                if (DayManager.IsPrologue && TaskManager.Instance != null && TaskManager.Instance.IsActive("Check the time"))
+                {
+                    TaskManager.Instance.CompleteStep("Check the time");
+                }
+            }
             else
+            {
                 HUDManager.Instance.HideClock();
+            }
         }
 
         ///Pressing E interacts with the selected object
