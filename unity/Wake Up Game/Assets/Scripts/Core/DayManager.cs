@@ -121,6 +121,7 @@ public class DayManager : MonoBehaviour
 
         AnomalyManager.ClearWeekHistory();
         ThoughtInteractable.ResetThoughtHistory();
+        TaskInteractable.ResetGoneObjects();
 
         Debug.Log($"New week started on day {CurrentDay}");
     }
@@ -300,6 +301,7 @@ public class DayManager : MonoBehaviour
         }
 
         ThoughtInteractable.ResetThoughtHistory();
+        TaskInteractable.ResetGoneObjects();
 
         Debug.Log("Week reset to Day 1");
         DayChanged?.Invoke(CurrentDay);

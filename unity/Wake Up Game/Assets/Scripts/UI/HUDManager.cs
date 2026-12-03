@@ -189,7 +189,7 @@ public class HUDManager : MonoBehaviour
     static string ObjectiveText(MorningTask task)
     {
         return task.StepsRequired > 1
-            ? $"{task.Name} ({task.Steps}/{task.StepsRequired})"
+            ? $"{task.Name}: {task.Steps}/{task.StepsRequired}"
             : task.Name;
     }
 }
