@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -19,10 +20,32 @@ public class TaskInteractable : MonoBehaviour, InteractableInterface
     [Tooltip("Hide this object once used, e.g. picking up the keys")]
     public bool hideWhenUsed;
 
+    [Tooltip("Once used, stay hidden on all later days. Comes back if the same day restarts. The object needs a unique name")]
+    public bool goneForTheWeek;
+
+    [Tooltip("Only use this task on days that list it in TaskManager's Day Overrides (never in Hardcore)")]
+    public bool onlyOnListedDays;
+
+    [Tooltip("Pick this up and carry it to the StorageBox. It only counts once it is in the box")]
+    public bool putInBox;
+
     [Tooltip("Extra things to happen when used: play a sound, start an animation, turn on a tap")]
     public UnityEvent onUsed;
 
     private bool used;
+    private static readonly Dictionary<string, int> goneObjects = new Dictionary<string, int>();
+
+    void Awake()
+    {
+        //only gone on later days, so restarting the same day brings it back with its task
+        if (goneForTheWeek && goneObjects.TryGetValue(name, out int dayUsed) && dayUsed < DayManager.CurrentDay)
+            gameObject.SetActive(false);
+    }
+
+    public static void ResetGoneObjects()
+    {
+        goneObjects.Clear();
+    }
 
     public string Prompt => string.IsNullOrWhiteSpace(prompt) ? taskName : prompt;
 
@@ -33,10 +56,17 @@ public class TaskInteractable : MonoBehaviour, InteractableInterface
         if (!CanInteract) return;
         used = true;
 
-        TaskManager.Instance.CompleteStep(taskName);
+        if (putInBox && StorageBox.Instance != null)
+            StorageBox.Instance.PickUp(taskName);
+        else
+            TaskManager.Instance.CompleteStep(taskName);
+
         onUsed.Invoke();
 
-        if (hideWhenUsed)
+        if (goneForTheWeek)
+            goneObjects[name] = DayManager.CurrentDay;
+
+        if (hideWhenUsed || goneForTheWeek)
             gameObject.SetActive(false);
     }
 }

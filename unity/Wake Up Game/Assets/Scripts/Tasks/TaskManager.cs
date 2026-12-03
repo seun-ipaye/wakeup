@@ -13,6 +13,7 @@ public class MorningTask
     public int StepsRequired;   
     public int Steps;            
     public int HudOrder;
+    public bool OnlyOnListedDays;
 
     /// <summary>
     /// true once this task was the active task and all its required steps were done
@@ -46,7 +47,7 @@ public class TaskManager : MonoBehaviour
     [Tooltip("Tasks completed by gameplay events instead of a TaskInteractable. Call CompleteStep with the task name, e.g. from a StoryEvent's On Finished")]
     public List<EventTask> eventTasks = new List<EventTask>();
 
-    [Tooltip("Optional: give a specific day its own tasks. Leave empty to use every task in the house every day")]
+    [Tooltip("Story Mode only: give a specific day its own tasks. Days not listed use every task in the house")]
     public List<DayOverride> dayOverrides = new List<DayOverride>();
 
     [Tooltip("K_r in the GDD: tasks needed before going to work. 0 = all of them")]
@@ -114,6 +115,7 @@ public class TaskManager : MonoBehaviour
             }
 
             task.StepsRequired++;
+            task.OnlyOnListedDays |= obj.onlyOnListedDays;
             task.HudOrder = Mathf.Min(task.HudOrder, obj.hudOrder);
         }
 
@@ -139,10 +141,12 @@ public class TaskManager : MonoBehaviour
     {
         today.Clear();
 
-        DayOverride entry = dayOverrides.Find(o => o.day == day);
+        DayOverride entry = GameModeManager.Mode == GameMode.Story ? dayOverrides.Find(o => o.day == day) : null;
         if (entry == null)
         {
-            today.AddRange(allTasks.Values);
+            foreach (MorningTask task in allTasks.Values)
+                if (!task.OnlyOnListedDays) today.Add(task);
+
             today.Sort((a, b) => a.HudOrder != b.HudOrder
                 ? a.HudOrder.CompareTo(b.HudOrder)
                 : string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
