@@ -8,7 +8,7 @@ using UnityEngine;
 /// </summary>
 
 public class MorningTask
-{
+{   
     public string Name;            
     public int StepsRequired;   
     public int Steps;            
@@ -42,6 +42,9 @@ public class TaskManager : MonoBehaviour
         public int hudOrder;
         [Tooltip("How many times CompleteStep has to be called for this task")]
         [Min(1)] public int steps = 1;
+        [Tooltip("only use this task on days that list it in Day Overrides")]
+        public bool onlyOnListedDays;
+
     }
 
     [Tooltip("Tasks completed by gameplay events instead of a TaskInteractable. Call CompleteStep with the task name, e.g. from a StoryEvent's On Finished")]
@@ -131,6 +134,7 @@ public class TaskManager : MonoBehaviour
             }
 
             task.StepsRequired += Mathf.Max(1, entry.steps);
+            task.OnlyOnListedDays |= entry.onlyOnListedDays;
         }
 
         return tasks;

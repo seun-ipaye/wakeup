@@ -1,0 +1,50 @@
+newmtl phone_material_0
+Ka 0.15 0.15 0.15
+Kd 1 1 1
+Ks 0.2 0.2 0.2
+Ns 36.0000
+d 1
+illum 2
+map_Kd Textures/ivory_enamel.png
+map_Bump -bm 0.1000 Textures/surface_normal.png
+
+newmtl phone_material_1
+Ka 0.15 0.15 0.15
+Kd 1 1 1
+Ks 0.2 0.2 0.2
+Ns 32.4900
+d 1
+illum 2
+map_Kd Textures/black_polymer.png
+map_Bump -bm 0.1000 Textures/surface_normal.png
+
+newmtl phone_material_2
+Ka 0.15 0.15 0.15
+Kd 1 1 1
+Ks 0.2 0.2 0.2
+Ns 68.8900
+d 1
+illum 2
+map_Kd Textures/display_glass.png
+map_Bump -bm 0.1000 Textures/surface_normal.png
+
+newmtl phone_material_3
+Ka 0.15 0.15 0.15
+Kd 1 1 1
+Ks 0.2 0.2 0.2
+Ns 25.0000
+d 1
+illum 2
+map_Kd Textures/charcoal_powdercoat.png
+map_Bump -bm 0.1000 Textures/surface_normal.png
+
+newmtl phone_material_4
+Ka 0.15 0.15 0.15
+Kd 1 1 1
+Ks 0.2 0.2 0.2
+Ns 12.2500
+d 1
+illum 2
+map_Kd Textures/fastener_recess.png
+map_Bump -bm 0.1000 Textures/surface_normal.png
+
