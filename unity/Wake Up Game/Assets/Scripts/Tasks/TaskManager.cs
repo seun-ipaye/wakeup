@@ -13,6 +13,7 @@ public class MorningTask
     public int StepsRequired;   
     public int Steps;            
     public int HudOrder;
+    public bool OnlyOnListedDays;
 
     /// <summary>
     /// true once this task was the active task and all its required steps were done
@@ -114,6 +115,7 @@ public class TaskManager : MonoBehaviour
             }
 
             task.StepsRequired++;
+            task.OnlyOnListedDays |= obj.onlyOnListedDays;
             task.HudOrder = Mathf.Min(task.HudOrder, obj.hudOrder);
         }
 
@@ -142,7 +144,9 @@ public class TaskManager : MonoBehaviour
         DayOverride entry = GameModeManager.Mode == GameMode.Story ? dayOverrides.Find(o => o.day == day) : null;
         if (entry == null)
         {
-            today.AddRange(allTasks.Values);
+            foreach (MorningTask task in allTasks.Values)
+                if (!task.OnlyOnListedDays) today.Add(task);
+
             today.Sort((a, b) => a.HudOrder != b.HudOrder
                 ? a.HudOrder.CompareTo(b.HudOrder)
                 : string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));

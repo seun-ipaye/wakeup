@@ -568,6 +568,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 31088580}
+  - component: {fileID: 31088581}
+  - component: {fileID: 31088582}
   m_Layer: 0
   m_Name: RingBox
   m_TagString: Untagged
@@ -592,6 +594,49 @@ Transform:
   - {fileID: 521122858}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &31088581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31088579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 067cfd6fe6276416ab5cef963e14d685, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
+  taskName: Put away ring
+  prompt: Pick up
+  hudOrder: 0
+  hideWhenUsed: 0
+  goneForTheWeek: 1
+  onlyOnListedDays: 1
+  putInBox: 1
+  onUsed:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!65 &31088582
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31088579}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.1, y: 0.1, z: 0.1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &40634144
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5562,6 +5607,9 @@ MonoBehaviour:
   prompt: Get Dressed
   hudOrder: 0
   hideWhenUsed: 1
+  goneForTheWeek: 0
+  onlyOnListedDays: 0
+  putInBox: 0
   onUsed:
     m_PersistentCalls:
       m_Calls: []
@@ -6028,6 +6076,10 @@ MonoBehaviour:
     - Get Dressed
     - Brush Teeth
     - Make Coffee
+    - Put Away Pictures
+    - Put Away Her Toothbrush
+    - Put Away Ring
+    - Grab Keys
   tasksRequired: 0
 --- !u!4 &368297570
 Transform:
@@ -9770,8 +9822,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8994928122896932435, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 594509217}
   m_SourcePrefab: {fileID: 100100000, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+--- !u!1 &594509216 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8994928122896932435, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+  m_PrefabInstance: {fileID: 594509215}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &594509217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 594509216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 067cfd6fe6276416ab5cef963e14d685, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
+  taskName: Put away pictures
+  prompt: Pick up
+  hudOrder: 0
+  hideWhenUsed: 0
+  goneForTheWeek: 1
+  onlyOnListedDays: 1
+  putInBox: 1
+  onUsed:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &596300404
 GameObject:
   m_ObjectHideFlags: 0
@@ -11596,8 +11678,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8994928122896932435, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 704588743}
   m_SourcePrefab: {fileID: 100100000, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+--- !u!1 &704588742 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8994928122896932435, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+  m_PrefabInstance: {fileID: 704588741}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &704588743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 704588742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 067cfd6fe6276416ab5cef963e14d685, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
+  taskName: Put away pictures
+  prompt: Pick up
+  hudOrder: 0
+  hideWhenUsed: 0
+  goneForTheWeek: 1
+  onlyOnListedDays: 1
+  putInBox: 1
+  onUsed:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!4 &707773043 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6987928883966674464, guid: 3f8eda438d8aeab4d9223c5b53f5ef62, type: 3}
@@ -13577,8 +13689,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8994928122896932435, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 831331645}
   m_SourcePrefab: {fileID: 100100000, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+--- !u!1 &831331644 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8994928122896932435, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+  m_PrefabInstance: {fileID: 831331643}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &831331645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 831331644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 067cfd6fe6276416ab5cef963e14d685, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
+  taskName: Put away pictures
+  prompt: Pick up
+  hudOrder: 0
+  hideWhenUsed: 0
+  goneForTheWeek: 1
+  onlyOnListedDays: 1
+  putInBox: 1
+  onUsed:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &835646819
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17590,6 +17732,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2093405814}
     m_Modifications:
+    - target: {fileID: 802138118264252554, guid: 218346a1813791d43973c01c52508a3e, type: 3}
+      propertyPath: m_Name
+      value: HerToothbrush
+      objectReference: {fileID: 0}
     - target: {fileID: 3479881898786427994, guid: 218346a1813791d43973c01c52508a3e, type: 3}
       propertyPath: m_Name
       value: (Prb)Container1
@@ -17641,6 +17787,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3479881898786427994, guid: 218346a1813791d43973c01c52508a3e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1078241799}
+    - targetCorrespondingSourceObject: {fileID: 802138118264252554, guid: 218346a1813791d43973c01c52508a3e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1078241801}
   m_SourcePrefab: {fileID: 100100000, guid: 218346a1813791d43973c01c52508a3e, type: 3}
 --- !u!1 &1078241798 stripped
 GameObject:
@@ -17666,6 +17815,33 @@ MonoBehaviour:
   - day: 2
     thought: ...
   displayDuration: 4
+--- !u!1 &1078241800 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 802138118264252554, guid: 218346a1813791d43973c01c52508a3e, type: 3}
+  m_PrefabInstance: {fileID: 1078241797}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1078241801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1078241800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 067cfd6fe6276416ab5cef963e14d685, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
+  taskName: Put away her toothbrush
+  prompt: Pick up
+  hudOrder: 0
+  hideWhenUsed: 0
+  goneForTheWeek: 1
+  onlyOnListedDays: 1
+  putInBox: 1
+  onUsed:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1079227225
 GameObject:
   m_ObjectHideFlags: 0
@@ -18238,6 +18414,9 @@ MonoBehaviour:
   prompt: Make Coffee
   hudOrder: 2
   hideWhenUsed: 0
+  goneForTheWeek: 0
+  onlyOnListedDays: 0
+  putInBox: 0
   onUsed:
     m_PersistentCalls:
       m_Calls: []
@@ -18968,10 +19147,31 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8616823808319995515, guid: 609c238d6795a1a42b77b6b73e7bde63, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1144509061}
     - targetCorrespondingSourceObject: {fileID: 790973581541589925, guid: 609c238d6795a1a42b77b6b73e7bde63, type: 3}
       insertIndex: -1
       addedObject: {fileID: 141615103}
   m_SourcePrefab: {fileID: 100100000, guid: 609c238d6795a1a42b77b6b73e7bde63, type: 3}
+--- !u!1 &1144509060 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8616823808319995515, guid: 609c238d6795a1a42b77b6b73e7bde63, type: 3}
+  m_PrefabInstance: {fileID: 1144509059}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1144509061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144509060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92b04643d55ae49aebf2aa287ab54536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StorageBox
+  prompt: Place in box
 --- !u!64 &1148563556
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -25579,6 +25779,9 @@ MonoBehaviour:
   prompt: Grab Keys
   hudOrder: 3
   hideWhenUsed: 1
+  goneForTheWeek: 0
+  onlyOnListedDays: 0
+  putInBox: 0
   onUsed:
     m_PersistentCalls:
       m_Calls: []
@@ -47127,6 +47330,9 @@ MonoBehaviour:
   prompt: Brush Teeth
   hudOrder: 1
   hideWhenUsed: 0
+  goneForTheWeek: 0
+  onlyOnListedDays: 0
+  putInBox: 0
   onUsed:
     m_PersistentCalls:
       m_Calls: []
