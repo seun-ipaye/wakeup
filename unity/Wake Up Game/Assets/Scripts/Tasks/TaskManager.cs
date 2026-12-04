@@ -8,13 +8,14 @@ using UnityEngine;
 /// </summary>
 
 public class MorningTask
-{   
+{
+    
     public string Name;            
     public int StepsRequired;   
     public int Steps;            
     public int HudOrder;
     public bool OnlyOnListedDays;
-
+    public bool isRevealed = true; //determines when the task is available to the player
     /// <summary>
     /// true once this task was the active task and all its required steps were done
     /// </summary>
@@ -32,6 +33,9 @@ public class TaskManager : MonoBehaviour
         [Min(0)] public int day = 1; //0 = Sunday
         [Tooltip("Task names to use on this day, in the order the player does them")]
         public List<string> taskNames = new List<string>();
+
+        [Tooltip("Tasks that remain hidden until revealed by a story event (leave empty if you dont want to control when tasks show)")]
+        public List<string> manuallyRevealedTasks = new List<string>();
     }
 
     [Serializable]
@@ -93,7 +97,20 @@ public class TaskManager : MonoBehaviour
         Instance = this;
         ///finds task objects in the scene and counts their required steps
         Dictionary<string, MorningTask> allTasks = FindTasksInScene();
+
         PickTasksFor(DayManager.CurrentDay, allTasks);
+        ///Find the settings for the current day 
+        DayOverride entry = GameModeManager.Mode == GameMode.Story ? dayOverrides.Find(o => o.day == DayManager.CurrentDay) : null;
+
+        ///Hide tasks that require a story event to reveal them
+        if (entry != null)
+        {
+            foreach (MorningTask task in today)
+            {
+                task.isRevealed = !entry.manuallyRevealedTasks.Exists(
+                    name => Key(name) == Key(task.Name));
+            }
+        }
 
         Debug.Log($"Today's tasks: {string.Join(", ", today.ConvertAll(t => t.Name))}");
     }
@@ -189,7 +206,8 @@ public class TaskManager : MonoBehaviour
     public bool IsToday(string taskName) => Get(taskName) != null;
 
     ///Checks whether a task is the one the player should be doing now
-    public bool IsActive(string taskName) => ActiveTask != null && ActiveTask == Get(taskName);
+    public bool IsActive(string taskName) =>
+          ActiveTask != null && ActiveTask.isRevealed && ActiveTask == Get(taskName);
 
     ///Completes one step of the specified task and triggers progression events
     ///Steps done early by gameplay events are saved, but the task only completes once it is active
@@ -213,7 +231,7 @@ public class TaskManager : MonoBehaviour
     {
         MorningTask task = ActiveTask;
 
-        while (task != null && task.Steps >= task.StepsRequired)
+        while (task != null && task.isRevealed && task.Steps >= task.StepsRequired)
         {
             task.IsComplete = true;
             bool wasLast = AllComplete;
@@ -229,6 +247,21 @@ public class TaskManager : MonoBehaviour
 
             task = ActiveTask;
         }
+    }
+
+    ///Reveals a task when called by a story event
+    public void RevealedTask(string taskName)
+    {
+        MorningTask task = Get(taskName);
+
+        if (task == null)
+        {
+            Debug.LogWarning("Task not found: " + taskName);
+            return;
+        }
+
+        task.isRevealed = true;
+        AdvanceQueue();
     }
 
     ///Returns the number of fully completed tasks today
