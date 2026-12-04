@@ -22,7 +22,14 @@ public class Interactor : MonoBehaviour
     private ClockInteractable currentClock;
     private float hover;
 
+    /// <summary>
+    /// Tracks the interactable currently being completed
+    /// </summary>
+    private ProgressInteractable progressTarget;
+    private float progressTimer;
+
     private Image ring;
+    private Image progressImage;
     private CanvasGroup prompt;
     private Text label;
     private RectTransform key;
@@ -69,18 +76,63 @@ public class Interactor : MonoBehaviour
             }
         }
 
-        ///Pressing E interacts with the selected object
-        if (current != null && !SleepFader.Busy && Keyboard.current.eKey.wasPressedThisFrame) {
-            if (ThoughtUI.Instance != null && ThoughtUI.Instance.IsShowing)
-                return;
+        ///Disables interactions during sleep transitions or active thoughts
+        bool interactionBlocked = SleepFader.Busy;
 
-            current.Interact();
+        if (ThoughtUI.Instance != null && ThoughtUI.Instance.IsShowing)
+            interactionBlocked = true;
 
-            ///let story events know what the player interacted with
-            if (EventManager.Instance != null && current is Component interacted)
-                EventManager.Instance.NotifyInteracted(interacted.gameObject);
+        ///Cancel progress if the player looks away or interaction is blocked
+        if (progressTarget != null)
+        {
+            if (current != progressTarget || interactionBlocked)
+            {
+                CancelProgress();
+            }
+            else
+            {
+                ///Continue filling the progress circle
+                progressTimer += Time.deltaTime;
+
+                progressImage.fillAmount = Mathf.Clamp01(
+                    progressTimer / progressTarget.InteractionDuration
+                );
+
+                ///Complete the interaction when the timer finishes
+                if (progressTimer >= progressTarget.InteractionDuration)
+                {
+                    InteractableInterface completed = progressTarget;
+
+                    CancelProgress();
+                    CompleteInteraction(completed);
+                }
+            }
         }
 
+        ///Pressing E interacts with the selected object
+        if (current != null && !interactionBlocked && Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            ///Do not start another interaction while progress is active
+            if (progressTarget != null)
+                return;
+
+            ///Start a timed interaction if the object requires progress
+            if (current is ProgressInteractable timed && timed.ShowProgress && timed.InteractionDuration > 0f)
+            {
+                progressTarget = timed;
+                progressTimer = 0f;
+
+                progressImage.fillAmount = 0f;
+                progressImage.enabled = true;
+            }
+            else
+            {
+                ///Complete quick interactions immediately
+                CompleteInteraction(current);
+            }
+        }
+
+        ///update the interaction prompt
         if (current != null)
         {
             label.text = current.Prompt;
@@ -92,6 +144,33 @@ public class Interactor : MonoBehaviour
         hover = Mathf.MoveTowards(hover, show ? 1f : 0f, 8f * Time.deltaTime);
         ring.color = new Color(1f, 1f, 1f, hover);
         prompt.alpha = hover;
+    }
+
+    /// <summary>
+    /// completes an interaction and notifies story events
+    /// </summary>
+    void CompleteInteraction(InteractableInterface interactable)
+    {
+        interactable.Interact();
+
+        ///let story events know what the player interacted with
+        if (EventManager.Instance != null && interactable is Component interacted)
+            EventManager.Instance.NotifyInteracted(interacted.gameObject);
+    }
+
+    /// <summary>
+    /// resets progress circle and timed interaction
+    /// </summary>
+    void CancelProgress()
+    {
+        progressTarget = null;
+        progressTimer = 0f;
+
+        if (progressImage != null)
+        {
+            progressImage.fillAmount = 0f;
+            progressImage.enabled = false;
+        }
     }
 
     /// <summary>
@@ -108,6 +187,16 @@ public class Interactor : MonoBehaviour
         CreateImage("Dot", canvas.transform, 6f).sprite = CircleSprite(0f);
         ring = CreateImage("Ring", canvas.transform, 26f);
         ring.sprite = CircleSprite(5f);
+
+        ///creates progress circle
+        progressImage = CreateImage("Progress", canvas.transform, 42f);
+        progressImage.sprite = CircleSprite(5f);
+        progressImage.type = Image.Type.Filled;
+        progressImage.fillMethod = Image.FillMethod.Radial360;
+        progressImage.fillOrigin = (int)Image.Origin360.Top;
+        progressImage.fillClockwise = true;
+        progressImage.fillAmount = 0f;
+        progressImage.enabled = false;
 
         prompt = new GameObject("Prompt", typeof(RectTransform)).AddComponent<CanvasGroup>();
         prompt.transform.SetParent(canvas.transform, false);

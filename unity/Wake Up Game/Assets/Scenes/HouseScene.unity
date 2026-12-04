@@ -608,6 +608,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Put away ring
   prompt: Pick up
+  showProgress: 0
+  interactionDuration: 5
   hudOrder: 0
   hideWhenUsed: 0
   goneForTheWeek: 1
@@ -4634,7 +4636,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bd12a052b9754d828464c22b5b6d07b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaitStep
-  seconds: 20
+  seconds: 5
 --- !u!114 &254190392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6133,6 +6135,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Get Dressed
   prompt: Get Dressed
+  showProgress: 0
+  interactionDuration: 5
   hudOrder: 0
   hideWhenUsed: 1
   goneForTheWeek: 0
@@ -6621,6 +6625,7 @@ MonoBehaviour:
     - Check voicemail
     - Check emails
     - Get a drink from the fridge
+    manuallyRevealedTasks: []
   - day: 1
     taskNames:
     - Get Dressed
@@ -6630,6 +6635,7 @@ MonoBehaviour:
     - Put Away Her Toothbrush
     - Put Away Ring
     - Grab Keys
+    manuallyRevealedTasks: []
   tasksRequired: 0
 --- !u!4 &368297570
 Transform:
@@ -10744,6 +10750,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Put away pictures
   prompt: Pick up
+  showProgress: 0
+  interactionDuration: 5
   hudOrder: 0
   hideWhenUsed: 0
   goneForTheWeek: 1
@@ -12817,6 +12825,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Put away pictures
   prompt: Pick up
+  showProgress: 0
+  interactionDuration: 5
   hudOrder: 0
   hideWhenUsed: 0
   goneForTheWeek: 1
@@ -14004,6 +14014,9 @@ MonoBehaviour:
   minuteHand: {fileID: 529705340}
   rotationAxis: {x: 0, y: 0, z: 1}
   reverseHands: 0
+  menuStartHour: 6
+  menuStartMinute: 59
+  secondsPerGameMinute: 4
 --- !u!1 &799587825
 GameObject:
   m_ObjectHideFlags: 0
@@ -14930,6 +14943,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Put away pictures
   prompt: Pick up
+  showProgress: 0
+  interactionDuration: 5
   hudOrder: 0
   hideWhenUsed: 0
   goneForTheWeek: 1
@@ -19474,6 +19489,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Put away her toothbrush
   prompt: Pick up
+  showProgress: 0
+  interactionDuration: 5
   hudOrder: 0
   hideWhenUsed: 0
   goneForTheWeek: 1
@@ -20052,6 +20069,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Make Coffee
   prompt: Make Coffee
+  showProgress: 1
+  interactionDuration: 2
   hudOrder: 2
   hideWhenUsed: 0
   goneForTheWeek: 0
@@ -27973,6 +27992,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Grab Keys
   prompt: Grab Keys
+  showProgress: 0
+  interactionDuration: 5
   hudOrder: 3
   hideWhenUsed: 1
   goneForTheWeek: 0
@@ -53393,6 +53414,9 @@ MonoBehaviour:
   minuteHand: {fileID: 8237754587100650144}
   rotationAxis: {x: 0, y: 0, z: 1}
   reverseHands: 0
+  menuStartHour: 6
+  menuStartMinute: 59
+  secondsPerGameMinute: 4
 --- !u!64 &7915565932451778583
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -54949,6 +54973,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Brush Teeth
   prompt: Brush Teeth
+  showProgress: 1
+  interactionDuration: 5
   hudOrder: 1
   hideWhenUsed: 0
   goneForTheWeek: 0
