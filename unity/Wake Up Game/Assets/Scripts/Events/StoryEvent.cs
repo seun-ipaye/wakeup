@@ -66,6 +66,14 @@ public class StoryEvent : MonoBehaviour
     [Tooltip("Called when the event finishes")]
     public UnityEvent onFinished;
 
+    [Header("Morning Condition")]
+    public MorningCondition morningCondition = MorningCondition.Any;
+
+    public enum MorningCondition
+    {
+        Any, Normal, Anomaly
+    }
+
     /// true once the event has been queued this morning
     public bool HasFired { get; internal set; }
 
@@ -76,8 +84,25 @@ public class StoryEvent : MonoBehaviour
     public bool IsToday => days == null || days.Count == 0 || days.Contains(DayManager.CurrentDay);
 
     /// true if this event has no anomaly, or its anomaly was picked this morning
-    public bool AnomalyMatches => storyAnomaly == null
-        || (AnomalyManager.Instance != null && AnomalyManager.Instance.selectedAnomaly == storyAnomaly);
+    public bool AnomalyMatches => MorningMatches && (storyAnomaly == null
+        || (AnomalyManager.Instance != null && AnomalyManager.Instance.selectedAnomaly == storyAnomaly));
+
+    public bool MorningMatches
+    {
+        get
+        {
+            if (morningCondition == MorningCondition.Any)
+                return true;
+
+            if (AnomalyManager.Instance == null)
+                return false;
+
+            if (morningCondition == MorningCondition.Normal)
+                return !AnomalyManager.Instance.hasAnomaly;
+
+            return AnomalyManager.Instance.hasAnomaly;
+        }
+    }
 
     /// checks if a trigger from the game matches this event's settings
     public bool Matches(StoryTrigger fired, object source)

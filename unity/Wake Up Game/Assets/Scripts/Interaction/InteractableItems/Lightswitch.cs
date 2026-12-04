@@ -9,6 +9,11 @@ public class LightSwitch : MonoBehaviour, InteractableInterface
     [Header("Lights")]
     [Tooltip("The lights this switch controls")]
 
+    [Header("Light Switch Sound")]
+    [SerializeField] private AudioClip switchSound;
+
+    private AudioSource audioSource;
+
     ///An array of what lights are controlled by this light switch
     public Light[] lights;
     
@@ -21,11 +26,19 @@ public class LightSwitch : MonoBehaviour, InteractableInterface
     void Start()
     {
         SetLights(startOn);
+
+        //Gets the AudioSource attached to the light switch
+        audioSource = GetComponent<AudioSource>();
     }
 
     public void Interact()
     {
         SetLights(!isOn());
+
+        if (audioSource != null && switchSound != null)
+        {
+            audioSource.PlayOneShot(switchSound);
+        }
     }
 
     /// <summary>

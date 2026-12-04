@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 
@@ -20,6 +21,12 @@ public class InteriorDoor : MonoBehaviour, InteractableInterface
     private Quaternion closedRotation;
     private Quaternion openRotation;
 
+    [Header("Door Sounds")]
+    [SerializeField] private AudioClip doorOpenSound;
+    [SerializeField] private AudioClip doorCloseSound;
+
+    private AudioSource audioSource;
+
     /// <summary>
     /// store inital rotation of door
     /// then calculate the rotation based on open angle
@@ -27,7 +34,9 @@ public class InteriorDoor : MonoBehaviour, InteractableInterface
     void Start()
     {       
         closedRotation = transform.localRotation;                              
-        openRotation = closedRotation * Quaternion.Euler(0f, openAngle, 0f);    
+        openRotation = closedRotation * Quaternion.Euler(0f, openAngle, 0f);
+
+        audioSource = GetComponent<AudioSource>();
     }
 
     /// <summary>
@@ -35,7 +44,18 @@ public class InteriorDoor : MonoBehaviour, InteractableInterface
     /// </summary>
     public void Interact()
     {
-        isOpen = !isOpen;                                                       
+        isOpen = !isOpen;
+        if (audioSource !=null)
+        {
+            if (isOpen && doorOpenSound != null)
+            {
+                audioSource.PlayOneShot(doorOpenSound);
+            }
+            else if (!isOpen && doorCloseSound != null)
+            {
+                audioSource.PlayOneShot(doorCloseSound);
+            }
+        }
     }
 
     /// <summary>
