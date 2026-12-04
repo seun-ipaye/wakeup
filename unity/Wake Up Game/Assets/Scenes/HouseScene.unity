@@ -594,31 +594,6 @@ Transform:
   - {fileID: 521122858}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-
---- !u!114 &31088581
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 31088579}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 067cfd6fe6276416ab5cef963e14d685, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
-  taskName: Put away ring
-  prompt: Pick up
-  showProgress: 0
-  interactionDuration: 5
-  hudOrder: 0
-  hideWhenUsed: 0
-  goneForTheWeek: 1
-  onlyOnListedDays: 1
-  putInBox: 1
-  onUsed:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!65 &31088582
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4739,7 +4714,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Oh rightt! My therapist was suppose to email me. I should see if she's gotten
+  - Oh right! My therapist was suppose to email me. I should see if she's gotten
     back to me.
   secondsPerLine: 4
   waitUntilDone: 1
@@ -6798,7 +6773,6 @@ MonoBehaviour:
     - Put Away Her Toothbrush
     - Put Away Ring
     - Grab Keys
-    manuallyRevealedTasks: []
   tasksRequired: 0
 --- !u!4 &368297570
 Transform:
@@ -9597,7 +9571,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e0025e6bf07f467b9999ba1f440580b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayManager
-  testStartDay: 0
+  testStartDay: 1
   hasAnomaly: 0
   endCreditScene: EndCredit
   winScreenDelay: 4
@@ -9662,12 +9636,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 509730309}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.63738, y: 4.03488, z: 0.59287}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.74738, y: 4.03388, z: 26.483871}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 543450653080072944}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &509730312
 MonoBehaviour:
@@ -10817,6 +10791,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 582980180}
   m_CullTransparentMesh: 1
+--- !u!1 &584133160 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8616823808319995515, guid: a797a14e0af7aba40ae32396a5219f88, type: 3}
+  m_PrefabInstance: {fileID: 1362530753}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &584133162
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 584133160}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 1
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 0}
 --- !u!1 &585444369
 GameObject:
   m_ObjectHideFlags: 0
@@ -12051,6 +12052,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8616823808319995515, guid: a797a14e0af7aba40ae32396a5219f88, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1718225130}
     - targetCorrespondingSourceObject: {fileID: 1736936643190625571, guid: a797a14e0af7aba40ae32396a5219f88, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1281841940}
@@ -13286,6 +13290,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 44fc0fba42512ff4d8af0eb664b070a3, type: 3}
   m_PrefabInstance: {fileID: 1060335854}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &689378918 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8616823808319995515, guid: a797a14e0af7aba40ae32396a5219f88, type: 3}
+  m_PrefabInstance: {fileID: 1352034072}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &689378920
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689378918}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 1
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 0}
+--- !u!65 &689378921
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689378918}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.6, y: 0.7, z: 0.5}
+  m_Center: {x: 0, y: 0.3, z: 0}
 --- !u!4 &692292655 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
@@ -13380,18 +13432,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a48dbebec727f43a58a89fc3d5bcad94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
-  taskName: Put away pictures
-  prompt: Pick up
-  showProgress: 0
-  interactionDuration: 5
-  hudOrder: 0
-  hideWhenUsed: 0
-  goneForTheWeek: 1
-  onlyOnListedDays: 1
-  putInBox: 1
-  onUsed:
-    m_PersistentCalls:
-      m_Calls: []
+  prompt: Pick up Photo
+  once: 1
+  interactable: 0
 --- !u!4 &707773043 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6987928883966674464, guid: 3f8eda438d8aeab4d9223c5b53f5ef62, type: 3}
@@ -21052,37 +21095,10 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3479881898786427994, guid: 218346a1813791d43973c01c52508a3e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1078241799}
     - targetCorrespondingSourceObject: {fileID: 802138118264252554, guid: 218346a1813791d43973c01c52508a3e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1078241806}
   m_SourcePrefab: {fileID: 100100000, guid: 218346a1813791d43973c01c52508a3e, type: 3}
---- !u!1 &1078241798 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3479881898786427994, guid: 218346a1813791d43973c01c52508a3e, type: 3}
-  m_PrefabInstance: {fileID: 1078241797}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1078241799
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1078241798}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89bc3931e28b7294bb87f81cf04edc7f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtInteractable
-  thoughtID: toothbrush holder
-  thoughts:
-  - day: 1
-    thought: I still haven't moved hers...
-  - day: 2
-    thought: ...
-  displayDuration: 4
 --- !u!1 &1078241800 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 802138118264252554, guid: 218346a1813791d43973c01c52508a3e, type: 3}
@@ -21100,18 +21116,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a48dbebec727f43a58a89fc3d5bcad94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
-  taskName: Put away her toothbrush
   prompt: Pick up
-  showProgress: 0
-  interactionDuration: 5
-  hudOrder: 0
-  hideWhenUsed: 0
-  goneForTheWeek: 1
-  onlyOnListedDays: 1
-  putInBox: 1
-  onUsed:
-    m_PersistentCalls:
-      m_Calls: []
+  once: 1
+  interactable: 0
 --- !u!1 &1079227225
 GameObject:
   m_ObjectHideFlags: 0
@@ -22423,6 +22430,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8616823808319995515, guid: 609c238d6795a1a42b77b6b73e7bde63, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1144509061}
+    - targetCorrespondingSourceObject: {fileID: 8616823808319995515, guid: 609c238d6795a1a42b77b6b73e7bde63, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1144509063}
+    - targetCorrespondingSourceObject: {fileID: 8616823808319995515, guid: 609c238d6795a1a42b77b6b73e7bde63, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1144509064}
     - targetCorrespondingSourceObject: {fileID: 790973581541589925, guid: 609c238d6795a1a42b77b6b73e7bde63, type: 3}
       insertIndex: -1
       addedObject: {fileID: 141615103}
@@ -22445,6 +22458,49 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorageBox
   prompt: Place in box
+--- !u!64 &1144509063
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144509060}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 1
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 0}
+--- !u!65 &1144509064
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144509060}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5, y: 0.5, z: 0.5}
+  m_Center: {x: -0.5, y: 0.08, z: -0.5}
 --- !u!64 &1148563556
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -25758,6 +25814,12 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8616823808319995515, guid: a797a14e0af7aba40ae32396a5219f88, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 689378920}
+    - targetCorrespondingSourceObject: {fileID: 8616823808319995515, guid: a797a14e0af7aba40ae32396a5219f88, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 689378921}
     - targetCorrespondingSourceObject: {fileID: 1736936643190625571, guid: a797a14e0af7aba40ae32396a5219f88, type: 3}
       insertIndex: -1
       addedObject: {fileID: 483130005}
@@ -25902,6 +25964,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8616823808319995515, guid: a797a14e0af7aba40ae32396a5219f88, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 584133162}
     - targetCorrespondingSourceObject: {fileID: 1736936643190625571, guid: a797a14e0af7aba40ae32396a5219f88, type: 3}
       insertIndex: -1
       addedObject: {fileID: 124556038}
@@ -28172,7 +28237,7 @@ Transform:
   m_GameObject: {fileID: 1429522422}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.443, y: 3.549, z: -1.974}
+  m_LocalPosition: {x: 3.444, y: 2.784, z: -1.974}
   m_LocalScale: {x: 1, y: 1, z: 1.5186}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -32903,6 +32968,33 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6987928883966674464, guid: 3f8eda438d8aeab4d9223c5b53f5ef62, type: 3}
   m_PrefabInstance: {fileID: 1863839864}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1718225128 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8616823808319995515, guid: a797a14e0af7aba40ae32396a5219f88, type: 3}
+  m_PrefabInstance: {fileID: 622654471}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1718225130
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718225128}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 1
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 0}
 --- !u!64 &1720272467
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -44968,6 +45060,7 @@ Transform:
   - {fileID: 1591251911}
   - {fileID: 489568928}
   - {fileID: 5520563207485138533}
+  - {fileID: 509730311}
   - {fileID: 7997351831747475229}
   - {fileID: 1279097430}
   m_Father: {fileID: 0}
@@ -58742,7 +58835,6 @@ SceneRoots:
   - {fileID: 921645469}
   - {fileID: 543450653080072944}
   - {fileID: 74322653}
-  - {fileID: 509730311}
   - {fileID: 368297570}
   - {fileID: 1469452658}
   - {fileID: 1079227227}
