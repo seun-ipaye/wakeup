@@ -16,23 +16,45 @@ public class AnalogClock : MonoBehaviour
     ///When true the clock hands should move backwards (anomaly)
     public bool reverseHands = false;
 
+    ///menu clock settings
+    public int menuStartHour = 6;
+    public int menuStartMinute = 59;
+    public float secondsPerGameMinute = 4f;
+
+    ///tracks the menu clock time
+    private float menuTime;
+
+    private void Start()
+    {
+        menuTime = menuStartHour * 60f + menuStartMinute;
+    }
+
     private void Update()
-    {   
-        ///use the gameclock singleton to get the current gametime
-        if (GameClock.Instance == null)
-            return;
+    {
+        float hour;
+        float minute;
 
-        int hour = GameClock.Instance.CurrentHour;
-        int minute = GameClock.Instance.CurrentMinute;
+        ///use the gameclock singleton if it exists
+        if (GameClock.Instance != null)
+        {
+            hour = GameClock.Instance.CurrentHour;
+            minute = GameClock.Instance.CurrentMinute;
+        }
+        else
+        {
+            ///move the clock when the main menu is active
+            menuTime += Time.deltaTime / secondsPerGameMinute;
 
+            hour = Mathf.Floor(menuTime / 60f) % 24;
+            minute = menuTime % 60f;
+        }
 
         ///calculate hand rotation based on hours and minutes
-        ///minute hand moves 6 degress per minute
+        ///minute hand moves 6 degrees per minute
         float minuteAngle = minute * 6f;
 
         ///hour hand moves 30 degrees per hour plus 0.5 degrees for each minute
         float hourAngle = (hour % 12) * 30f + minute * 0.5f;
-
 
         ///reverse the rotation of hands when anomaly is active
         if (reverseHands)
@@ -41,10 +63,8 @@ public class AnalogClock : MonoBehaviour
             hourAngle = -hourAngle;
         }
 
-
         ///rotate the hands
         minuteHand.localRotation = Quaternion.AngleAxis(minuteAngle, rotationAxis);
-
         hourHand.localRotation = Quaternion.AngleAxis(hourAngle, rotationAxis);
     }
 }
