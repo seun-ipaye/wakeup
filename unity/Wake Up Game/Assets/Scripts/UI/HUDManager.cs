@@ -170,14 +170,28 @@ public class HUDManager : MonoBehaviour
         {
             if (task.IsComplete) continue;
 
-            row.fontStyle &= ~FontStyles.Strikethrough;
+            ///Hide the objective while waiting for it to be revealed
+            row.gameObject.SetActive(false);
 
+            while (!task.isRevealed && !task.IsComplete)
+            {
+                yield return null;
+            }
+
+            if (task.IsComplete) continue;
+
+            row.fontStyle &= ~FontStyles.Strikethrough;
+            row.text = ObjectiveText(task);
+            row.gameObject.SetActive(true);
+
+            ///Update teh objective until completed
             while (!task.IsComplete)
             {
                 row.text = ObjectiveText(task);
                 yield return null;
             }
 
+            ///cross out the completed objective
             row.text = ObjectiveText(task);
             row.fontStyle |= FontStyles.Strikethrough;
             yield return new WaitForSeconds(objectiveHideDelay);
