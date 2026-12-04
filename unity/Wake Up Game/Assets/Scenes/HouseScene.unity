@@ -608,6 +608,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Put away ring
   prompt: Pick up
+  showProgress: 0
+  interactionDuration: 5
   hudOrder: 0
   hideWhenUsed: 0
   goneForTheWeek: 1
@@ -4635,7 +4637,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bd12a052b9754d828464c22b5b6d07b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaitStep
-  seconds: 20
+  seconds: 5
 --- !u!114 &254190392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6134,6 +6136,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Get Dressed
   prompt: Get Dressed
+  showProgress: 0
+  interactionDuration: 5
   hudOrder: 0
   hideWhenUsed: 1
   goneForTheWeek: 0
@@ -10893,6 +10897,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Put away pictures
   prompt: Pick up
+  showProgress: 0
+  interactionDuration: 5
   hudOrder: 0
   hideWhenUsed: 0
   goneForTheWeek: 1
@@ -12966,6 +12972,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Put away pictures
   prompt: Pick up
+  showProgress: 0
+  interactionDuration: 5
   hudOrder: 0
   hideWhenUsed: 0
   goneForTheWeek: 1
@@ -15082,6 +15090,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Put away pictures
   prompt: Pick up
+  showProgress: 0
+  interactionDuration: 5
   hudOrder: 0
   hideWhenUsed: 0
   goneForTheWeek: 1
@@ -19626,6 +19636,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Put away her toothbrush
   prompt: Pick up
+  showProgress: 0
+  interactionDuration: 5
   hudOrder: 0
   hideWhenUsed: 0
   goneForTheWeek: 1
@@ -20204,6 +20216,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Make Coffee
   prompt: Make Coffee
+  showProgress: 1
+  interactionDuration: 2
   hudOrder: 2
   hideWhenUsed: 0
   goneForTheWeek: 0
@@ -28125,6 +28139,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Grab Keys
   prompt: Grab Keys
+  showProgress: 0
+  interactionDuration: 5
   hudOrder: 3
   hideWhenUsed: 1
   goneForTheWeek: 0
@@ -55217,6 +55233,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskInteractable
   taskName: Brush Teeth
   prompt: Brush Teeth
+  showProgress: 1
+  interactionDuration: 5
   hudOrder: 1
   hideWhenUsed: 0
   goneForTheWeek: 0

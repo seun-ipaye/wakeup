@@ -6,13 +6,22 @@ using UnityEngine.Events;
 /// Makes a task interactable
 /// </summary>
 
-public class TaskInteractable : MonoBehaviour, InteractableInterface
+public class TaskInteractable : MonoBehaviour, InteractableInterface, ProgressInteractable
 {
     [Tooltip("The task this object completes, e.g. \"Brush teeth\". Shown on the HUD")]
     public string taskName;
 
     [Tooltip("Shown while looking at it. Leave blank to use the task name")]
     public string prompt;
+
+    [Tooltip("True if the task should show a progress circle")]
+    [SerializeField] private bool showProgress = false;
+
+    [Tooltip("How long the task interaction should take")]
+    [SerializeField] private float interactionDuration = 5f;
+
+    public bool ShowProgress => showProgress;
+    public float InteractionDuration => interactionDuration;
 
     [Tooltip("Position in the task order. Lower numbers come first")]
     public int hudOrder;
@@ -31,6 +40,8 @@ public class TaskInteractable : MonoBehaviour, InteractableInterface
 
     [Tooltip("Extra things to happen when used: play a sound, start an animation, turn on a tap")]
     public UnityEvent onUsed;
+
+
 
     private bool used;
     private static readonly Dictionary<string, int> goneObjects = new Dictionary<string, int>();
