@@ -36,34 +36,50 @@ public class PlayerFootSteps : MonoBehaviour
     /// tracks which sound should play next
     /// </summary>
     private int currentStep = 0;
+    
+    /// Stores the players's positon from the previous frame
+    private Vector3 previousPosition;
+
 
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
         controller = GetComponent<CharacterController>();
+
+        previousPosition = transform.position;
     }
 
     void Update()
-    {   
-        ///this is a check if the player is on the ground and moving, it also will ignore very small movements to prevent unwanted sounds
-        if (controller.isGrounded && new Vector2(controller.velocity.x, controller.velocity.z).magnitude > 0.1f)
-        {   
-            ///a time to count down until the next footstep
+    {
+        ///Calculate how far the player actually moved
+        Vector3 movement = transform.position - previousPosition;
+
+        ///Store the position for the next frame
+        previousPosition = transform.position;
+
+        ///Ignore Vertical movement
+        movement.y = 0f;
+
+        ///Calculate horizontal movement speed
+        float speed = Time.deltaTime > 0f ? movement.magnitude / Time.deltaTime : 0f;
+
+        /// Only play footsteps when grounded and actually moving 
+        if (controller.isGrounded && speed > 0.1f)
+        {
             stepTimer -= Time.deltaTime;
 
             if (stepTimer <= 0f)
-            {   
-                ///plays a footstepsound and then resets the timer
+            {
                 PlayFootstep();
                 stepTimer = stepInterval;
             }
         }
         else
-        {  ///when the player stops reset the timer
+        {
+            ///Reset the time when the player stops
             stepTimer = 0f;
         }
-
-    }
+    } 
         void PlayFootstep()
         {   
             ///if no sounds are added to array do nothing

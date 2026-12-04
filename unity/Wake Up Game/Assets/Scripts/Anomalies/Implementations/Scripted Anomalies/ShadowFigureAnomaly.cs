@@ -4,20 +4,21 @@ public class ShadowFigureAnomaly : ScriptedAnomaly
 {
     [SerializeField] private GameObject shadowFigure;
 
-    ///makes the shadow figure appear
+    ///prepares the anomaly without revealing it
     public override void Activate()
+    {
+        hasTriggered = false;
+        shadowFigure.SetActive(false);
+    }
+
+    ///Makes the shadow appear during the story event
+    
+    public override void TriggerSequence()
     {
         if (hasTriggered) return;
 
         hasTriggered = true;
         shadowFigure.SetActive(true);
-    }
-
-    ///called by the story event
-    
-    public override void TriggerSequence()
-    {
-        Activate();
     }
 
     ///Hides the shadow figure

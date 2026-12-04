@@ -41,7 +41,7 @@ public class EventManager : MonoBehaviour
 
             foreach (StoryEvent e in events)
             {
-                if (e != null && e.required && e.IsToday && e.AnomalyMatches && !e.IsComplete)
+                if (e != null && e.isActiveAndEnabled && e.required && e.IsToday && e.AnomalyMatches && !e.IsComplete)
                     return false;
             }
             return true;
@@ -112,7 +112,7 @@ public class EventManager : MonoBehaviour
 
         foreach (StoryEvent e in events)
         {
-            if (e == null || !e.IsToday || !e.Matches(trigger, source))
+            if (e == null || !e.isActiveAndEnabled || !e.IsToday || !e.Matches(trigger, source))
                 continue;
 
             //only trigger event if its anomaly was selected this day

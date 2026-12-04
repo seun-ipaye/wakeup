@@ -201,6 +201,14 @@ public class DayManager : MonoBehaviour
             return;
         }
 
+        //End the Story Mode Demo after Monday
+        if (GameModeManager.Mode == GameMode.Story && CurrentDay == 1)
+        {
+            SleepFader.ShowMessage("End of Demo", stayBlack: true);
+            Win();
+            return;
+        }
+
         if (CurrentDay >= MaxDays)
         {
             SleepFader.ShowMessage(wonMessage, stayBlack: true);
@@ -276,6 +284,7 @@ public class DayManager : MonoBehaviour
     ///Advances to the next day, resets repeats and second chance. Updates the Story Mode checkpoint and triggers DayChanged.
     public void NextDay()
     {
+
         CurrentDay++;
         RepeatsUsed = 0;
         SecondChanceUsed = false;
