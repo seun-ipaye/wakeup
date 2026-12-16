@@ -34,6 +34,8 @@ public class Interactor : MonoBehaviour
     private Text label;
     private RectTransform key;
 
+    private CanvasGroup hudGroup;
+
     ///Creates the interaction prompt and crosshair UI when the game starts
     void Start()
     {
@@ -45,6 +47,11 @@ public class Interactor : MonoBehaviour
     {
         current = null;
         currentClock = null;
+
+        //if time is paused, don't allow interactions
+        if (Time.timeScale == 0f) {
+            return;
+        }
 
         ///Casts a ray forward to find an object within interaction distance
         if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, interactDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
@@ -180,6 +187,10 @@ public class Interactor : MonoBehaviour
     {
         var canvas = new GameObject("InteractionHUD").AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+
+        //add CanvasGroup component to control HUD visibility when game is paused
+        hudGroup = canvas.gameObject.AddComponent<CanvasGroup>();
+
         var scaler = canvas.gameObject.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
@@ -253,5 +264,15 @@ public class Interactor : MonoBehaviour
         }
         texture.Apply();
         return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f));
+    }
+
+    /// <summary>
+    /// changes visibility of interaction HUD
+    /// </summary>
+    public void SetHUDAlpha(float alpha)
+    {
+        if (hudGroup != null){
+            hudGroup.alpha = alpha;
+        }
     }
 }

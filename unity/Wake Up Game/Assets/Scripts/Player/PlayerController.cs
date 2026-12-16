@@ -35,7 +35,9 @@ public class PlayerController : MonoBehaviour
     private CharacterController controller;
     private float pitch;
     private float verticalVelocity;
- 
+
+    private PauseMenuManager pauseMenu;
+
     /// <summary>
     /// References the CharacterController and finds the player camera if unassigned
     /// </summary>
@@ -49,6 +51,8 @@ public class PlayerController : MonoBehaviour
     ///Sets the camera FOV and locks the mouse cursor
     void Start()
     {
+        pauseMenu = FindFirstObjectByType<PauseMenuManager>();
+
         playerCamera.fieldOfView = fieldOfView;
         LockCursor(true);
     }
@@ -64,8 +68,15 @@ public class PlayerController : MonoBehaviour
         var mouse = Mouse.current;
         if (keyboard == null || mouse == null) return;
  
-        if (keyboard.escapeKey.wasPressedThisFrame) LockCursor(false);
-        if (mouse.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked) LockCursor(true);
+        if (pauseMenu != null && pauseMenu.IsPaused) {
+            return;
+        }
+
+        // lock cursor after clicking
+        if (mouse.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
+        {
+            LockCursor(true);
+        }
 
         if (ThoughtUI.Instance != null && ThoughtUI.Instance.IsShowing && ThoughtUI.Instance.LocksPlayer) {
             return;

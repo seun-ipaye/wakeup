@@ -32,6 +32,7 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private float fadeSpeed = 6f;
 
     private bool showClock = false;
+    private bool isPaused = false;
 
     [Header("Objectives")]
     [Tooltip("Seconds a finished objective stays crossed out before hiding")]
@@ -99,12 +100,15 @@ public class HUDManager : MonoBehaviour
     /// </summary>
     void UpdateClockFade()
     {
-        float targetAlpha = showClock ? 1f : 0f;
+        float targetAlpha = 0f;
 
-        ClockCanvasGroup.alpha = Mathf.MoveTowards(ClockCanvasGroup.alpha, targetAlpha, fadeSpeed * Time.deltaTime);
+        if (showClock)
+            targetAlpha = isPaused ? 0.05f : 1f;
 
-        ClockCanvasGroup.interactable = showClock;
-        ClockCanvasGroup.blocksRaycasts = showClock;
+        ClockCanvasGroup.alpha = Mathf.MoveTowards(ClockCanvasGroup.alpha, targetAlpha, fadeSpeed * Time.unscaledDeltaTime);
+
+        ClockCanvasGroup.interactable = showClock && !isPaused;
+        ClockCanvasGroup.blocksRaycasts = showClock && !isPaused;
 
         ClockPanel.SetActive(ClockCanvasGroup.alpha > 0f);
     }
@@ -206,4 +210,13 @@ public class HUDManager : MonoBehaviour
             ? $"{task.Name}: {task.Steps}/{task.StepsRequired}"
             : task.Name;
     }
+
+    /// <summary>
+    /// control visibilty of clock UI when game is paused
+    /// </summary>
+    public void SetPaused(bool paused)
+    {
+        isPaused = paused;
+    }
+
 }
