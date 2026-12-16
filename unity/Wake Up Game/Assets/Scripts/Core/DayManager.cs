@@ -202,12 +202,12 @@ public class DayManager : MonoBehaviour
         }
 
         //End the Story Mode Demo after Monday
-        if (GameModeManager.Mode == GameMode.Story && CurrentDay == 1)
-        {
-            SleepFader.ShowMessage("End of Demo", stayBlack: true);
-            Win();
-            return;
-        }
+        //if (GameModeManager.Mode == GameMode.Story && CurrentDay == 1)
+        //{
+        //    SleepFader.ShowMessage("End of Demo", stayBlack: true);
+        //    Win();
+        //    return;
+        //}
 
         if (CurrentDay >= MaxDays)
         {
