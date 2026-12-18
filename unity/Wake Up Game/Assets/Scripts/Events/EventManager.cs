@@ -123,6 +123,21 @@ public class EventManager : MonoBehaviour
         }
     }
 
+    /// debug helper: prints every Required event that is still stopping the player from leaving the room
+    [ContextMenu("Log Blocking Events")]
+    public void LogBlockingEvents()
+    {
+        Debug.Log($"[Events] Active={Active}, RequiredEventsDone={RequiredEventsDone}");
+
+        foreach (StoryEvent e in events)
+        {
+            if (e == null || !e.required) continue;
+
+            Debug.Log($"[Events] Required '{e.name}': enabled={e.isActiveAndEnabled}, today={e.IsToday}, " +
+                      $"anomalyMatches={e.AnomalyMatches}, fired={e.HasFired}, complete={e.IsComplete}");
+        }
+    }
+
     void Enqueue(StoryEvent e)
     {
         //once-only events never fire twice, and an event is never queued twice at the same time
