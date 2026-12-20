@@ -1157,6 +1157,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 1
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &41843861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1955,6 +1957,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &78846908
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2038,6 +2042,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &78846914
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2055,6 +2061,8 @@ MonoBehaviour:
   secondsPerLine: 1.5
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &78846915
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6023,6 +6031,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &254190391
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6053,6 +6063,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &254190393
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6091,6 +6103,8 @@ MonoBehaviour:
   secondsPerLine: 5
   waitUntilDone: 1
   lockPlayer: 1
+  replayOn: {fileID: 139679376}
+  replayPrompt: Re-read email
 --- !u!114 &254190395
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6122,6 +6136,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &254190397
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6211,6 +6227,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &254190402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6709,6 +6727,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &269909963
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6792,6 +6812,8 @@ MonoBehaviour:
   secondsPerLine: 1.5
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &269909970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9617,6 +9639,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &404732434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10376,6 +10400,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &432780676
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10462,6 +10488,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &437687280
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12013,6 +12041,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &493726581
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12043,6 +12073,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &493726583
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12116,6 +12148,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &493726588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12189,6 +12223,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &493726593
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12250,6 +12286,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &493726597
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12389,6 +12427,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &493726607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21489,6 +21529,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &658026168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21519,6 +21561,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &658026170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21592,6 +21636,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &658026175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21665,6 +21711,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &658026180
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21726,6 +21774,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &658026184
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21865,6 +21915,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &658026194
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22230,6 +22282,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 1
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &670607558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28853,6 +28907,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &746233951
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28950,6 +29006,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &746233958
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32187,6 +32245,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 1
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &864257332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32564,6 +32624,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &887594461
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32600,6 +32662,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &887594463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32613,7 +32677,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
   target: {fileID: 1925458085}
-  prompt: Check Voicemail
+  prompt: Check home phone voicemail
 --- !u!114 &887594464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32631,6 +32695,8 @@ MonoBehaviour:
   secondsPerLine: 5
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &887594465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32649,6 +32715,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &887594466
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35414,6 +35482,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1001946040
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35444,6 +35514,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1001946042
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35517,6 +35589,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1001946047
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35577,6 +35651,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1001946051
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35638,6 +35714,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1001946055
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35777,6 +35855,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1001946065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50739,6 +50819,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1452524678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50769,6 +50851,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1452524680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50842,6 +50926,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1452524685
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50915,6 +51001,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1452524690
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50976,6 +51064,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1452524694
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51115,6 +51205,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1452524704
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53095,6 +53187,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1534448739
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53112,6 +53206,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1534448740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53187,6 +53283,8 @@ MonoBehaviour:
   secondsPerLine: 2.5
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1534448744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53527,6 +53625,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1554018867
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53610,6 +53710,8 @@ MonoBehaviour:
   secondsPerLine: 1.5
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1554018873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56228,6 +56330,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1687900457
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56259,6 +56363,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1687900459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65989,7 +66095,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a48dbebec727f43a58a89fc3d5bcad94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EventInteractable
-  prompt: Check Voicemail
+  prompt: Check home phone voicemail
   once: 1
   interactable: 0
 --- !u!4 &1927875663 stripped
@@ -66265,6 +66371,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1946000006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66278,7 +66386,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
   target: {fileID: 1925458085}
-  prompt: Check Voicemail
+  prompt: Check home phone voicemail
 --- !u!114 &1946000007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66301,6 +66409,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1946000008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66319,6 +66429,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1946000009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66762,6 +66874,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1946000054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67058,6 +67172,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1946000105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67114,6 +67230,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!1 &1946000120
 GameObject:
   m_ObjectHideFlags: 0
@@ -67369,7 +67487,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
   target: {fileID: 1925458085}
-  prompt: Answer phone
+  prompt: Answer home phone
 --- !u!114 &1946000137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67409,6 +67527,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1946000139
 MonoBehaviour:
   m_ObjectHideFlags: 0
