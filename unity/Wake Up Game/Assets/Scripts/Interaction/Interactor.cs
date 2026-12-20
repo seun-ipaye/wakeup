@@ -48,6 +48,10 @@ public class Interactor : MonoBehaviour
         current = null;
         currentClock = null;
 
+        ///prevents interactions while reading a letter
+        if (LetterInteract.IsReading || LetterInteract.LastClosedFrame == Time.frameCount)
+            return;
+
         //if time is paused, don't allow interactions
         if (Time.timeScale == 0f) {
             return;
@@ -170,6 +174,10 @@ public class Interactor : MonoBehaviour
     void CompleteInteraction(InteractableInterface interactable)
     {
         interactable.Interact();
+
+        //Letters notify the event manager when closed
+        if (interactable is LetterInteract)
+            return;
 
         ///let story events know what the player interacted with
         if (EventManager.Instance != null && interactable is Component interacted)
