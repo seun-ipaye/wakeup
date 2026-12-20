@@ -56,12 +56,9 @@ public class Interactor : MonoBehaviour
         ///Casts a ray forward to find an object within interaction distance
         if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, interactDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
-            current = hit.collider.GetComponentInParent<InteractableInterface>(); //Selects the object's InteractableInterface if interaction is allowed
+            current = FirstUsable(hit.collider); //Selects the object's InteractableInterface if interaction is allowed
             currentClock = hit.collider.GetComponentInParent<ClockInteractable>();
         }
-
-        if (current != null && !current.CanInteract)
-            current = null;
 
         ///show/hide the clock UI
         if (HUDManager.Instance != null)
@@ -151,6 +148,20 @@ public class Interactor : MonoBehaviour
         hover = Mathf.MoveTowards(hover, show ? 1f : 0f, 8f * Time.deltaTime);
         ring.color = new Color(1f, 1f, 1f, hover);
         prompt.alpha = hover;
+    }
+
+    /// <summary>
+    /// the first interactable on the hit object (or its parents) that can be used right now.
+    /// lets one object do different things on different days, e.g. the fridge (drink on Sunday, lunch on Tuesday)
+    /// </summary>
+    static InteractableInterface FirstUsable(Collider collider)
+    {
+        foreach (InteractableInterface interactable in collider.GetComponentsInParent<InteractableInterface>())
+        {
+            if (interactable.CanInteract)
+                return interactable;
+        }
+        return null;
     }
 
     /// <summary>

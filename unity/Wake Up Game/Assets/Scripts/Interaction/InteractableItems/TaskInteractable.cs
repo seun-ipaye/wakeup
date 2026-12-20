@@ -38,6 +38,9 @@ public class TaskInteractable : MonoBehaviour, InteractableInterface, ProgressIn
     [Tooltip("Pick this up and carry it to the StorageBox. It only counts once it is in the box")]
     public bool putInBox;
 
+    [Tooltip("Optional: something the player has to pick up first, e.g. the mug before making coffee. Only needed on the item's own days")]
+    public PickupItem requiredItem;
+
     [Tooltip("Extra things to happen when used: play a sound, start an animation, turn on a tap")]
     public UnityEvent onUsed;
 
@@ -60,7 +63,10 @@ public class TaskInteractable : MonoBehaviour, InteractableInterface, ProgressIn
 
     public string Prompt => string.IsNullOrWhiteSpace(prompt) ? taskName : prompt;
 
-    public bool CanInteract => !used && TaskManager.Instance != null && TaskManager.Instance.IsActive(taskName);
+    public bool CanInteract => !used && HasRequiredItem && TaskManager.Instance != null && TaskManager.Instance.IsActive(taskName);
+
+    /// true if there's nothing to pick up first today, or the player already has it
+    bool HasRequiredItem => requiredItem == null || !requiredItem.IsToday || requiredItem.PickedUp;
 
     public void Interact()
     {

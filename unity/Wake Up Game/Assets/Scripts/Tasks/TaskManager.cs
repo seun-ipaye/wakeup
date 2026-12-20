@@ -249,6 +249,35 @@ public class TaskManager : MonoBehaviour
         }
     }
 
+    ///null = no override. "" = hide the objectives (e.g. while the "GO TO BED!" text is showing)
+    private string objectiveOverride;
+
+    ///true while something (like the "GO TO BED!" text) has replaced or hidden the objectives
+    public bool HasObjectiveOverride => objectiveOverride != null;
+
+    ///What the HUD shows after the last task: nothing, unless something has overridden it
+    public string FinalObjective => objectiveOverride ?? "";
+
+    ///Replace the objective for this morning. "" hides the objectives, null goes back to normal
+    public void SetFinalObjective(string text)
+    {
+        objectiveOverride = text;
+    }
+
+    ///Adds a one-off task to the end of today's list, e.g. "Unplug TV" during an anomaly.
+    ///Only lasts for this morning. Does nothing if the task is already on the list
+    public void AddTask(string taskName)
+    {
+        if (string.IsNullOrWhiteSpace(taskName) || Get(taskName) != null) return;
+
+        today.Add(new MorningTask
+        {
+            Name = taskName.Trim(),
+            StepsRequired = 1,
+            HudOrder = today.Count
+        });
+    }
+
     ///Reveals a task when called by a story event
     public void RevealedTask(string taskName)
     {

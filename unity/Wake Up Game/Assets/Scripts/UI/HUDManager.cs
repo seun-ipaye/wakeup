@@ -164,14 +164,36 @@ public class HUDManager : MonoBehaviour
     }
 
     /// <summary>
-    /// shows one task at a time, crossing it out before moving on to the next
+    /// shows one task at a time, crossing it out before moving on to the next.
+    /// once every task is done it shows the final objective, and while
+    /// something like the "GO TO BED!" text is showing, that override replaces whatever was there
     /// </summary>
     IEnumerator ShowObjectives(TextMeshProUGUI row)
     {
         row.gameObject.SetActive(true);
 
-        foreach (MorningTask task in TaskManager.Instance.Today)
+        ///goes through the list by position and keeps waiting at the end,
+        ///so tasks added mid-morning by a story event (AddTaskStep) still show up
+        int next = 0;
+        while (true)
         {
+            if (ShowOverride(row))
+            {
+                yield return null;
+                continue;
+            }
+
+            if (next >= TaskManager.Instance.Today.Count)
+            {
+                ///every task is done: nothing to show, unless something has overridden it
+                ShowPlain(row, TaskManager.Instance.FinalObjective);
+                yield return null;
+                continue;
+            }
+
+            MorningTask task = TaskManager.Instance.Today[next];
+            next++;
+
             if (task.IsComplete) continue;
 
             ///Hide the objective while waiting for it to be revealed
@@ -179,29 +201,49 @@ public class HUDManager : MonoBehaviour
 
             while (!task.isRevealed && !task.IsComplete)
             {
+                ShowOverride(row);
                 yield return null;
             }
 
             if (task.IsComplete) continue;
 
-            row.fontStyle &= ~FontStyles.Strikethrough;
-            row.text = ObjectiveText(task);
-            row.gameObject.SetActive(true);
-
-            ///Update teh objective until completed
+            ///Update the objective until completed
             while (!task.IsComplete)
             {
-                row.text = ObjectiveText(task);
+                if (!ShowOverride(row))
+                    ShowPlain(row, ObjectiveText(task));
                 yield return null;
             }
+
+            if (ShowOverride(row)) continue;
 
             ///cross out the completed objective
             row.text = ObjectiveText(task);
             row.fontStyle |= FontStyles.Strikethrough;
             yield return new WaitForSeconds(objectiveHideDelay);
         }
+    }
 
-        row.gameObject.SetActive(false);
+    /// shows the override objective (e.g. "Go to bed") if there is one. Returns true if it did
+    bool ShowOverride(TextMeshProUGUI row)
+    {
+        if (!TaskManager.Instance.HasObjectiveOverride) return false;
+        ShowPlain(row, TaskManager.Instance.FinalObjective);
+        return true;
+    }
+
+    /// shows text without strikethrough, or hides the row if there's nothing to show
+    static void ShowPlain(TextMeshProUGUI row, string text)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            row.gameObject.SetActive(false);
+            return;
+        }
+
+        row.fontStyle &= ~FontStyles.Strikethrough;
+        row.text = text;
+        row.gameObject.SetActive(true);
     }
 
     static string ObjectiveText(MorningTask task)
