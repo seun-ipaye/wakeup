@@ -20,6 +20,12 @@ public class Drawer : MonoBehaviour, InteractableInterface
     private AnimationClip openClip;
     private GameObject animatedObject;
 
+    [Header("Drawer Sounds")]
+    [SerializeField] private AudioClip openSound;
+    [SerializeField] private AudioClip closeSound;
+
+    private AudioSource audioSource;
+
 
     /// <summary>
     /// Play animation when drawer is selected by the player
@@ -27,6 +33,7 @@ public class Drawer : MonoBehaviour, InteractableInterface
     /// </summary>
     void Awake()
     {
+        audioSource = GetComponent<AudioSource>();
         Animator animator = GetComponentInChildren<Animator>();
         if (animator == null || animator.runtimeAnimatorController == null)
         {
@@ -57,7 +64,15 @@ public class Drawer : MonoBehaviour, InteractableInterface
 
     public void Interact()
     {
-        isOpen = !isOpen;                            
+        isOpen = !isOpen;    
+        
+        if (audioSource != null)
+        {
+            AudioClip sound = isOpen ? openSound : closeSound;
+
+            if (sound != null)
+                audioSource.PlayOneShot(sound);
+        }
     }
 
     void Update()
