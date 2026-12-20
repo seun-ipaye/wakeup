@@ -12634,11 +12634,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e0025e6bf07f467b9999ba1f440580b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayManager
-<<<<<<< Updated upstream
-  testStartDay: 0
-=======
   testStartDay: 1
->>>>>>> Stashed changes
   hasAnomaly: 0
   endCreditScene: EndCredit
   winScreenDelay: 4
@@ -35377,6 +35373,7 @@ GameObject:
   - component: {fileID: 1001946037}
   - component: {fileID: 1001946036}
   - component: {fileID: 1001946035}
+  - component: {fileID: 1001946099}
   m_Layer: 0
   m_Name: MondayNormalDay
   m_TagString: Untagged
@@ -35384,6 +35381,20 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1001946099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001946033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed2fb0921baa4ba5a70ad0297205d5c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SetObjectiveStep
+  objective: Go to work
+  delay: 2
 --- !u!4 &1001946034
 Transform:
   m_ObjectHideFlags: 0
@@ -55979,145 +55990,6 @@ MonoBehaviour:
   objects:
   - {fileID: 2132325768}
   active: 1
-<<<<<<< Updated upstream
-=======
---- !u!114 &1665365059
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1665365056}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Make Coffee
---- !u!114 &1665365060
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1665365056}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - I could really use a coffee before heading to work
-  secondsPerLine: 4
-  waitUntilDone: 1
-  lockPlayer: 1
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
---- !u!114 &1665365061
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1665365056}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
-  taskName: Brush Teeth
---- !u!114 &1665365062
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1665365056}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
-  target: {fileID: 3775149457416857925}
-  prompt: Brush Teeth
---- !u!114 &1665365063
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1665365056}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Brush Teeth
---- !u!114 &1665365064
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1665365056}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
-  taskName: Get dressed
---- !u!114 &1665365065
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1665365056}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: TurnOffTV
---- !u!114 &1665365066
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1665365056}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - ... I don't remember leaving the TV on?
-  secondsPerLine: 3
-  waitUntilDone: 1
-  lockPlayer: 0
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
---- !u!114 &1665365067
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1665365056}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - Huh?
-  secondsPerLine: 1.5
-  waitUntilDone: 1
-  lockPlayer: 0
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
->>>>>>> Stashed changes
 --- !u!114 &1665365068
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67185,26 +67057,8 @@ MonoBehaviour:
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
-<<<<<<< Updated upstream
-=======
   replayOn: {fileID: 0}
   replayPrompt: Read again
---- !u!114 &1946000075
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 404732425}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fb1f89c689d94b7aa389e5d16cf74c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SetActiveStep
-  objects:
-  - {fileID: 1856950734}
-  active: 0
->>>>>>> Stashed changes
 --- !u!114 &1946000080
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67746,10 +67600,7 @@ MonoBehaviour:
   afterEvent: {fileID: 0}
   delay: 0
   storyAnomaly: {fileID: 0}
-<<<<<<< Updated upstream
   startAnomaly: 1
-=======
->>>>>>> Stashed changes
   once: 1
   order: 0
   required: 0
@@ -67791,11 +67642,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
-<<<<<<< Updated upstream
-=======
   replayOn: {fileID: 0}
   replayPrompt: Read again
->>>>>>> Stashed changes
 --- !u!114 &1946000155
 MonoBehaviour:
   m_ObjectHideFlags: 0
