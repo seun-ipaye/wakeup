@@ -9451,7 +9451,6 @@ GameObject:
   - component: {fileID: 404732436}
   - component: {fileID: 404732435}
   - component: {fileID: 1946000074}
-  - component: {fileID: 1946000075}
   - component: {fileID: 404732434}
   m_Layer: 0
   m_Name: TuesdayAnomalyMorning (TV)
@@ -61557,7 +61556,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfa65a3729964707b2be7fe037aec370, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AddTaskStep
-  taskName: Investigate sound
+  taskName: Turn off TV
   addFirst: 0
 --- !u!114 &1946000071
 MonoBehaviour:
@@ -61571,7 +61570,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
-  taskName: Investigate sound
+  taskName: Turn off TV
 --- !u!114 &1946000072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61612,25 +61611,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - "Oh\u2026"
+  - "What\u2026?"
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
---- !u!114 &1946000075
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 404732425}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fb1f89c689d94b7aa389e5d16cf74c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SetActiveStep
-  objects:
-  - {fileID: 1856950734}
-  active: 0
 --- !u!114 &1946000080
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93609,7 +93593,7 @@ MonoBehaviour:
   taskName: Brush Teeth
   prompt: Brush Teeth
   showProgress: 1
-  interactionDuration: 5
+  interactionDuration: 4
   hudOrder: 1
   hideWhenUsed: 0
   goneForTheWeek: 0

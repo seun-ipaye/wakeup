@@ -15,6 +15,8 @@ public class WaitForInteractStep : EventStep
 
     private bool done;
 
+    public bool IsWaiting { get; private set; }
+
     public override IEnumerator Run(StoryEvent owner)
     {
         if (target == null || EventManager.Instance == null) yield break;
@@ -27,10 +29,14 @@ public class WaitForInteractStep : EventStep
         }
 
         done = false;
+        IsWaiting = true;
+
         EventManager.Instance.Interacted += OnInteracted;
 
         while (!done)
             yield return null;
+
+        IsWaiting = false;
 
         if (EventManager.Instance != null)
             EventManager.Instance.Interacted -= OnInteracted;
