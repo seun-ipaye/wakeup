@@ -386,6 +386,19 @@ public class DayManager : MonoBehaviour
         StartMorning();
     }
 
+    /// fades out and replays the same morning without using a repeat (e.g. Alanna caught Chris)
+    public void RestartMorning(string message)
+    {
+        if (changing || SleepFader.Busy) return;
+
+        SleepFader.Sleep(() =>
+        {
+            SleepFader.MarkFailedTransition();
+            SleepFader.ShowMessage(message);
+            StartMorning();
+        });
+    }
+
     /// reload the house so every morning starts fresh
     void StartMorning()
     {
