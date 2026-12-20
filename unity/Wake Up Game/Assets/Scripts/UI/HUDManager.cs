@@ -164,17 +164,14 @@ public class HUDManager : MonoBehaviour
     }
 
     /// <summary>
-    /// shows one task at a time, crossing it out before moving on to the next.
-    /// once every task is done it shows the final objective, and while
-    /// something like the "GO TO BED!" text is showing, that override replaces whatever was there
+    /// shows the task the player is on, crossing it out before moving on to the next.
+    /// it follows TaskManager's active task, so tasks added mid-morning (AddTaskStep) show up too.
+    /// while something like the "GO TO BED!" text is showing, the override replaces it
     /// </summary>
     IEnumerator ShowObjectives(TextMeshProUGUI row)
     {
-        row.gameObject.SetActive(true);
+        MorningTask shown = null;
 
-        ///goes through the list by position and keeps waiting at the end,
-        ///so tasks added mid-morning by a story event (AddTaskStep) still show up
-        int next = 0;
         while (true)
         {
             if (ShowOverride(row))
@@ -183,44 +180,32 @@ public class HUDManager : MonoBehaviour
                 continue;
             }
 
-            if (next >= TaskManager.Instance.Today.Count)
+            ///cross out the task that was showing once it's done
+            if (shown != null && shown.IsComplete)
             {
-                ///every task is done: nothing to show, unless something has overridden it
-                ShowPlain(row, TaskManager.Instance.FinalObjective);
-                yield return null;
+                row.text = ObjectiveText(shown);
+                row.fontStyle |= FontStyles.Strikethrough;
+                row.gameObject.SetActive(true);
+                shown = null;
+                yield return new WaitForSeconds(objectiveHideDelay);
                 continue;
             }
 
-            MorningTask task = TaskManager.Instance.Today[next];
-            next++;
+            MorningTask active = TaskManager.Instance.ActiveTask;
 
-            if (task.IsComplete) continue;
-
-            ///Hide the objective while waiting for it to be revealed
-            row.gameObject.SetActive(false);
-
-            while (!task.isRevealed && !task.IsComplete)
+            ///nothing to do, or the next task is still waiting to be revealed by a story event
+            if (active == null || !active.isRevealed)
             {
-                ShowOverride(row);
-                yield return null;
+                shown = null;
+                ShowPlain(row, TaskManager.Instance.FinalObjective);
+            }
+            else
+            {
+                shown = active;
+                ShowPlain(row, ObjectiveText(active));
             }
 
-            if (task.IsComplete) continue;
-
-            ///Update the objective until completed
-            while (!task.IsComplete)
-            {
-                if (!ShowOverride(row))
-                    ShowPlain(row, ObjectiveText(task));
-                yield return null;
-            }
-
-            if (ShowOverride(row)) continue;
-
-            ///cross out the completed objective
-            row.text = ObjectiveText(task);
-            row.fontStyle |= FontStyles.Strikethrough;
-            yield return new WaitForSeconds(objectiveHideDelay);
+            yield return null;
         }
     }
 
