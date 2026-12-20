@@ -6015,12 +6015,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Hi Chris, I been reviewing notes from our last appointment.
-  - You described waking up and noticing subtle changes in your surroundings.
-  - I believe you should familiarize yourself with your surroundings and pay attention
-    to the smaller details.
-  - If something doesn't look right when you wake up, do not force yourself to continue
-    your routine. Take a moment and try to rest again.
+  - Good Evening, Chris. Apologies for the delay and sending our notes, but I wanted
+    to advise some of my colleagues first.
+  - "If the dreams keep happening, we can look at other options, but for now I would
+    just try to look around when you wake up, just to make sure you aren\u2019t still
+    dreaming."
+  - If you are dreaming, try and go back to bed again.
+  - " I'll see you next week when I\u2019m back from vacation, but feel free to call
+    the office in the meantime."
+  - Take care Chris.
   secondsPerLine: 5
   waitUntilDone: 1
   lockPlayer: 1
@@ -6051,8 +6054,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Oh right! My therapist was suppose to email me. I should see if she's gotten
-    back to me.
+  - Oh yeah, I wonder if my therapist emailed me with our meeting notes yet.
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -32512,7 +32514,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - 'Boss: Hey Chris, it''s me.'
-  - I just wanted to remind you that we need you in on time for the entire week.
+  - "I understand you are going through a bit of a\u2026 difficult time right now,
+    but the district manager is really putting pressure on attendance right now."
   - I understand you are going through a difficult time.
   - But we can't keep covering and need to finish this project on time.
   - I'll see you on Monday morning. Don't be late or we need to consider your future
@@ -32547,7 +32550,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - I thought I heard a phone ring while sleeping...I should check my messages.
+  - I thought I heard my phone ring downstairs, I should probably check it.
   secondsPerLine: 5
   waitUntilDone: 1
   lockPlayer: 0
@@ -32564,7 +32567,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Another day gone...it feels like all I do is sleep...
+  - Another day gone. it feels like all I do is sleep anymore
   - ..and those dreams....
   secondsPerLine: 4
   waitUntilDone: 1
