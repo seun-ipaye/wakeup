@@ -11,10 +11,13 @@ public class AddTaskStep : EventStep
     [Tooltip("The task name shown on the HUD")]
     public string taskName;
 
+    [Tooltip("Put it before every unfinished task so the player does it next. Otherwise it goes at the end of the list")]
+    public bool addFirst;
+
     public override IEnumerator Run(StoryEvent owner)
     {
         if (TaskManager.Instance != null)
-            TaskManager.Instance.AddTask(taskName);
+            TaskManager.Instance.AddTask(taskName, addFirst);
 
         yield break;
     }

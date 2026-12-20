@@ -264,18 +264,23 @@ public class TaskManager : MonoBehaviour
         objectiveOverride = text;
     }
 
-    ///Adds a one-off task to the end of today's list, e.g. "Unplug TV" during an anomaly.
-    ///Only lasts for this morning. Does nothing if the task is already on the list
-    public void AddTask(string taskName)
+    ///Adds a one-off task to today's list, e.g. "Unplug TV" during an anomaly. Only lasts for this morning.
+    ///first = put it before every unfinished task (so it becomes the active one), otherwise it goes at the end.
+    ///Does nothing if the task is already on the list
+    public void AddTask(string taskName, bool first = false)
     {
         if (string.IsNullOrWhiteSpace(taskName) || Get(taskName) != null) return;
 
-        today.Add(new MorningTask
+        MorningTask task = new MorningTask
         {
             Name = taskName.Trim(),
             StepsRequired = 1,
             HudOrder = today.Count
-        });
+        };
+
+        int index = first ? today.FindIndex(t => !t.IsComplete) : -1;
+        if (index < 0) today.Add(task);
+        else today.Insert(index, task);
     }
 
     ///Reveals a task when called by a story event
