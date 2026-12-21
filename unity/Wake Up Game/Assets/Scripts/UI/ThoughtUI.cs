@@ -52,6 +52,10 @@ public class ThoughtUI : MonoBehaviour
     {
         LocksPlayer = lockPlayer;
 
+        if (displayRoutine == null)
+            originalFOV = playerCamera.fieldOfView;
+
+        ///stop previous thought if one is displaying
         if (displayRoutine != null)
             StopCoroutine(displayRoutine);
 
@@ -67,6 +71,9 @@ public class ThoughtUI : MonoBehaviour
     public void ShowDialogue(string[] messages, float duration, bool lockPlayer = true, AudioClip[] audioClips = null)
     {
         LocksPlayer = lockPlayer;
+
+        if (displayRoutine == null)
+            originalFOV = playerCamera.fieldOfView;
 
         if (displayRoutine != null)
             StopCoroutine(displayRoutine);
