@@ -7445,7 +7445,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Okay, I need to go to bed now.
-  secondsPerLine: 4
+  secondsPerLine: 2.5
   waitUntilDone: 1
   lockPlayer: 0
   replayOn: {fileID: 0}
@@ -12239,6 +12239,7 @@ GameObject:
   - component: {fileID: 437687278}
   - component: {fileID: 437687280}
   - component: {fileID: 437687279}
+  - component: {fileID: 437687285}
   - component: {fileID: 437687281}
   - component: {fileID: 437687282}
   - component: {fileID: 437687283}
@@ -12302,7 +12303,7 @@ MonoBehaviour:
   interactTarget: {fileID: 0}
   area: {fileID: 0}
   afterEvent: {fileID: 0}
-  delay: 7
+  delay: 5
   storyAnomaly: {fileID: 0}
   startAnomaly: 1
   once: 1
@@ -12372,6 +12373,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
   taskName: Check the time
+--- !u!114 &437687285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 437687277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd12a052b9754d828464c22b5b6d07b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaitStep
+  seconds: 1.5
 --- !u!1001 &450942012
 PrefabInstance:
   m_ObjectHideFlags: 0
