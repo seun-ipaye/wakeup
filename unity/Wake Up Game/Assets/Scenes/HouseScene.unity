@@ -32324,6 +32324,7 @@ GameObject:
   - component: {fileID: 740324555}
   - component: {fileID: 740324573}
   - component: {fileID: 740324572}
+  - component: {fileID: 740324574}
   - component: {fileID: 740324571}
   - component: {fileID: 740324570}
   - component: {fileID: 740324569}
@@ -32593,7 +32594,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bd12a052b9754d828464c22b5b6d07b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaitStep
-  seconds: 5
+  seconds: 7
 --- !u!114 &740324573
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32626,6 +32627,27 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   morningCondition: 2
+--- !u!114 &740324574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 740324554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
+  lines:
+  - Another morning.
+  lineAudio:
+  - {fileID: 8300000, guid: 25c5a1800720577499024f4acd2dd07d, type: 3}
+  secondsPerLine: 4
+  waitUntilDone: 1
+  lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!1 &745885689
 GameObject:
   m_ObjectHideFlags: 0
@@ -70289,6 +70311,7 @@ GameObject:
   - component: {fileID: 1753389750}
   - component: {fileID: 1753389756}
   - component: {fileID: 1753389761}
+  - component: {fileID: 1753389762}
   - component: {fileID: 1753389760}
   - component: {fileID: 1753389759}
   - component: {fileID: 1753389758}
@@ -70493,7 +70516,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bd12a052b9754d828464c22b5b6d07b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaitStep
-  seconds: 5
+  seconds: 7
+--- !u!114 &1753389762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1753389749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
+  lines:
+  - Is it real this time?
+  lineAudio:
+  - {fileID: 8300000, guid: 289df4bf53dd8f0408d4726e695dcbc4, type: 3}
+  secondsPerLine: 4
+  waitUntilDone: 1
+  lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!1001 &1756659596
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -82206,6 +82250,7 @@ GameObject:
   - component: {fileID: 1954720733}
   - component: {fileID: 1954720754}
   - component: {fileID: 1954720753}
+  - component: {fileID: 1954720755}
   - component: {fileID: 1954720752}
   - component: {fileID: 1954720751}
   - component: {fileID: 1954720750}
@@ -82543,7 +82588,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bd12a052b9754d828464c22b5b6d07b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaitStep
-  seconds: 5
+  seconds: 7
 --- !u!114 &1954720754
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82576,6 +82621,27 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   morningCondition: 2
+--- !u!114 &1954720755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1954720732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
+  lines:
+  - Another day.
+  lineAudio:
+  - {fileID: 8300000, guid: ae53df952bbcce841935edc2ac9e5752, type: 3}
+  secondsPerLine: 4
+  waitUntilDone: 1
+  lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!1 &1957500055
 GameObject:
   m_ObjectHideFlags: 0
