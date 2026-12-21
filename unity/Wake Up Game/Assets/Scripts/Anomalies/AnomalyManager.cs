@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 
 
@@ -17,6 +18,16 @@ public class StoryDayAnomalies
 
     //the required anomaly (if any)
     public Anomaly requiredAnomaly;
+
+    [Tooltip("Play anomalies in their listed order instead of randomly")]
+    public bool useFixedOrder = false;
+
+    [Tooltip("Optional anomaly after the fixed anomalies")]
+    public Anomaly optionalAnomaly;
+
+    [Tooltip("Chance of the optional anomaly occurring")]
+    [Range(0f, 1f)]
+    public float optionalAnomalyChance = 0.5f;
 }
 
 
@@ -58,6 +69,10 @@ public class AnomalyManager : MonoBehaviour
     private static bool storyRequiredAnomalyCompleted;    //track if required anomaly is completed
     private static bool selectedRequiredAnomaly;    //track if current anomaly is required
     private static int storyPoolDay = -1;    //track which day the anomaly pool belongs to
+
+    ///Remembers the optional anomaly across retries
+    private static int optionalRollDay = -1;
+    private static bool optionalSelected;
 
 
     ///Configures each day's available anomalies and min/max count
@@ -169,6 +184,54 @@ public class AnomalyManager : MonoBehaviour
         return storyRequiredAnomalyCompleted;
     }
 
+    ///Selects anomalies in their listed order, using the existing morning repeat counter
+    void SelectFixedStoryAnomaly(StoryDayAnomalies day)
+    {
+        int index = DayManager.RepeatsUsed;
+        selectedRequiredAnomaly = false;
+        selectedAnomaly = null;
+
+        int count = day.anomalies == null ? 0 : day.anomalies.Length;
+
+        //required anomalies in order
+        if (index < count)
+        {
+            optionalRollDay = -1;
+            selectedAnomaly = day.anomalies[index];
+        }
+
+        //
+        else if (index == count && day.optionalAnomaly != null)
+        {
+           if (optionalRollDay != DayManager.CurrentDay)
+            {
+                optionalRollDay = DayManager.CurrentDay;
+
+                optionalSelected = day.optionalAnomalyChance >= 1f ||
+                    Random.value < day.optionalAnomalyChance;
+            }
+
+            if (optionalSelected)
+                selectedAnomaly = day.optionalAnomaly;
+
+        }
+
+        
+
+        if (selectedAnomaly == null)
+        { 
+            hasAnomaly = false;
+            tier = 0;
+            Debug.Log("(Story Mode) Normal morning");
+            return;
+        }
+
+        hasAnomaly = true;
+        tier = selectedAnomaly.tier;
+        selectedAnomaly.Activate();
+
+        Debug.Log("(Story Mode)Fixed order: " + selectedAnomaly.anomalyName);
+    }
     ///select anomaly from the story mode pool for current day
     void SelectStoryAnomaly()
     {
@@ -183,6 +246,14 @@ public class AnomalyManager : MonoBehaviour
         }
 
         StoryDayAnomalies day = storyDayAnomalies[dayIndex];
+
+        ///Only use fixed order when enabled for this day
+
+        if (day.useFixedOrder)
+        {
+            SelectFixedStoryAnomaly(day);
+            return;
+        }
 
 
 
@@ -299,6 +370,9 @@ public class AnomalyManager : MonoBehaviour
     ///clears all anomaly history, usable from the main menu where there is no AnomalyManager
     public static void ClearWeekHistory()
     {
+
+        optionalRollDay = -1;
+        optionalSelected = false;
         usedAnomalies.Clear();
 
         storySelectedAnomalyIndex = -1;

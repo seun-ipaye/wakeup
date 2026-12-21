@@ -20,12 +20,52 @@ public class RightBehindYou : Anomaly, InteractableInterface
 
     public float dialogueDuration = 4f;
 
+    [Header("Disappearance")]
+
+    [Tooltip("Dialogue line where Alanna begins disappearing")]
+    [SerializeField] private int fadeStartLine = 3;
+
+    [Tooltip("How long Alanna takes to disappear")]
+    [SerializeField] private float fadeDuration = 4f;
+
+    private Renderer[] renderers;
+    private MaterialPropertyBlock propertyBlock;
+
+    public bool IsVisible => appeared;
+
     private bool appeared;
     private bool interacted;
 
     public string Prompt => "Talk with her";
 
     public bool CanInteract => appeared && !interacted;
+
+    ///Stores Alana's materials and original colours
+    void Awake()
+    {
+        renderers = anomalyObject.GetComponentsInChildren<Renderer>(true);
+
+        propertyBlock = new MaterialPropertyBlock();
+
+        var materials = new System.Collections.Generic.List<Material>();
+    
+    
+    }
+
+    ///Changes the transparency of Alanna's body and clothing
+    void SetTransparency(float alpha)
+    {
+        foreach (Renderer renderer in renderers)
+        {
+            if (renderer == null)
+                continue;
+            renderer.GetPropertyBlock(propertyBlock);
+            Color colour = new Color(0f, 0f, 0f, alpha);
+            propertyBlock.SetColor("_BaseColor", colour);
+            renderer.SetPropertyBlock(propertyBlock);
+        }
+    }
+
 
     /// <summary>
     /// Prepares the anomaly at the start of the morning
@@ -34,6 +74,9 @@ public class RightBehindYou : Anomaly, InteractableInterface
     {
         appeared = false;
         interacted = false;
+
+        //Restore Alanna's visibility
+        SetTransparency(1f);
 
         anomalyObject.SetActive(false);
     }
@@ -83,12 +126,46 @@ public class RightBehindYou : Anomaly, InteractableInterface
 
             ThoughtUI.Instance.ShowDialogue(messages, dialogueDuration);
 
-            while (ThoughtUI.Instance.IsShowing)
+            while (ThoughtUI.Instance.IsShowing && ThoughtUI.Instance.CurrentDialogueLine < fadeStartLine)
+            {
                 yield return null;
+            }
+
+            yield return FadeAway();
+
+            while (ThoughtUI.Instance.IsShowing)
+            {
+                yield return null;
+            }
+                
         }
 
         anomalyObject.SetActive(false);
         appeared = false;
+    }
+
+    /// <summary>
+    /// Slowly fades Alanna away 
+    /// </summary>
+    IEnumerator FadeAway()
+    {
+        float elapsed = 0f;
+
+        while(elapsed < fadeDuration)
+        {
+            elapsed += Time.deltaTime;
+            float progress = Mathf.Clamp01(elapsed / fadeDuration);
+
+            float alpha = Mathf.SmoothStep(1f, 0f, progress);
+
+            SetTransparency(alpha);
+
+            yield return null;
+        }
+
+        SetTransparency(0f);
+
+        anomalyObject.SetActive(false);
     }
 
     public override void Deactivate()

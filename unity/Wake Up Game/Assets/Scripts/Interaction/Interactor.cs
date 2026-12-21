@@ -27,6 +27,7 @@ public class Interactor : MonoBehaviour
     /// </summary>
     private ProgressInteractable progressTarget;
     private float progressTimer;
+    private ProgressSound progressSound;
 
     private Image ring;
     private Image progressImage;
@@ -90,6 +91,7 @@ public class Interactor : MonoBehaviour
         if (ThoughtUI.Instance != null && ThoughtUI.Instance.IsShowing)
             interactionBlocked = true;
 
+
         ///Cancel progress if the player looks away or interaction is blocked
         if (progressTarget != null)
         {
@@ -132,6 +134,15 @@ public class Interactor : MonoBehaviour
 
                 progressImage.fillAmount = 0f;
                 progressImage.enabled = true;
+
+                // Starts the interaction sound
+                if (timed is Component component)
+                {
+                    progressSound = component.GetComponent<ProgressSound>();
+
+                    if (progressSound != null)
+                        progressSound.StartSound();
+                }
             }
             else
             {
@@ -189,6 +200,13 @@ public class Interactor : MonoBehaviour
     /// </summary>
     void CancelProgress()
     {
+        // Stops the interaction sound
+        if (progressSound != null)
+        {
+            progressSound.StopSound();
+            progressSound = null;
+        }
+
         progressTarget = null;
         progressTimer = 0f;
 
