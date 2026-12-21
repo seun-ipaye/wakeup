@@ -87,6 +87,9 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        ///don't fight LookAt with the mouse
+        if (IsTurning) return;
+
         if (Cursor.lockState == CursorLockMode.Locked && !SleepFader.Busy)
             Look(mouse.delta.ReadValue());
  
@@ -97,16 +100,25 @@ public class PlayerController : MonoBehaviour
     public void LookAt(Vector3 point, float duration = 0.6f)
     {
         if (turning != null) StopCoroutine(turning);
+        turning = null;
+
+        ///already standing on the point, so there's no direction to turn
+        Vector3 flat = point - transform.position;
+        flat.y = 0f;
+        if (flat.sqrMagnitude < 0.001f) return;
+
         turning = StartCoroutine(TurnTowards(point, duration));
     }
 
     private Coroutine turning;
 
+    /// true while LookAt is turning the player
+    public bool IsTurning => turning != null;
+
     System.Collections.IEnumerator TurnTowards(Vector3 point, float duration)
     {
         Vector3 flat = point - transform.position;
         flat.y = 0f;
-        if (flat.sqrMagnitude < 0.001f) yield break;
 
         Quaternion startYaw = transform.rotation;
         Quaternion endYaw = Quaternion.LookRotation(flat);
@@ -127,6 +139,7 @@ public class PlayerController : MonoBehaviour
         transform.rotation = endYaw;
         pitch = endPitch;
         playerCamera.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        turning = null;
     }
 
     ///Rotates the player horizontally and camera vertically based on mouse movement
