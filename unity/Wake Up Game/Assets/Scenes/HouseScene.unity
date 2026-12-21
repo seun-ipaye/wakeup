@@ -1520,6 +1520,7 @@ MonoBehaviour:
   - No...no...this is not real. I must be dreaming....
   - 'My therapist warned me about this. '
   - 'She said I should just go back to bed... '
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 1
@@ -2337,6 +2338,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I could really use a coffee before heading to work
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
@@ -2422,6 +2424,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - ... I don't remember leaving the TV on?
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -2441,6 +2444,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Huh?
+  lineAudio: []
   secondsPerLine: 1.5
   waitUntilDone: 1
   lockPlayer: 0
@@ -6410,6 +6414,135 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
+--- !u!1 &233120288
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 233120289}
+  - component: {fileID: 233120290}
+  m_Layer: 0
+  m_Name: Audio Source for Dialogue
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &233120289
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 233120288}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.17697, y: -1.52053, z: 4.2933397}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1428284590}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &233120290
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 233120288}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.5
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &238260675
 GameObject:
   m_ObjectHideFlags: 0
@@ -7249,6 +7382,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I should get a drink from the fridge...
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -7266,7 +7400,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bd12a052b9754d828464c22b5b6d07b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaitStep
-  seconds: 3
+  seconds: 2
 --- !u!114 &254190392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7274,13 +7408,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 254190388}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Okay, I mean I live here but I suppose it could not hurt.
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -7321,6 +7456,7 @@ MonoBehaviour:
   - " I'll see you next week when I\u2019m back from vacation, but feel free to call
     the office in the meantime."
   - Take care Chris.
+  lineAudio: []
   secondsPerLine: 5
   waitUntilDone: 1
   lockPlayer: 1
@@ -7353,7 +7489,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Oh yeah, I wonder if my therapist emailed me with our meeting notes yet.
+  - Oh yeah, I wonder if my therapist emailed me back with our meeting notes yet.
+  lineAudio:
+  - {fileID: 8300000, guid: e86e14a34b7e1c547878ed4cd40f060b, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -7444,7 +7582,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Okay, I need to go to bed now.
+  - "Not super helpful, but I guess I better get to bed. I\u2019ve got work in the
+    morning. "
+  lineAudio:
+  - {fileID: 8300000, guid: c2671edc8d954c34f99accb6e8b9e354, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -11010,6 +11151,7 @@ MonoBehaviour:
   lines:
   - Huh?
   - ... I don't remember leaving the TV on?
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -12191,6 +12333,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I should leave for work..
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -12279,6 +12422,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Huh...what time is it?
+  lineAudio:
+  - {fileID: 8300000, guid: 24091285969915f4f9c420237a36e808, type: 3}
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -23539,6 +23684,7 @@ Transform:
   - {fileID: 1923707108}
   - {fileID: 1429522426}
   - {fileID: 155618627}
+  - {fileID: 940784315}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &651905869
@@ -24002,6 +24148,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I should leave for work..
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -24142,6 +24289,7 @@ MonoBehaviour:
   lines:
   - "Friday\u2026 last day of the week."
   - Just get through today.
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -24235,6 +24383,7 @@ MonoBehaviour:
   lines:
   - It's lighter than I thought it would be.
   - I'm ready, Alanna.
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -24297,6 +24446,7 @@ MonoBehaviour:
   lines:
   - There's one thing left.
   - Her box. I've walked past it all week.
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -24330,6 +24480,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Goodbye, Alanna.
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -24366,6 +24517,7 @@ MonoBehaviour:
   - 'Alanna: Chris.'
   - 'Chris: I should have driven you.'
   - 'Alanna: It''s not your fault, Chris.'
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 1
@@ -24715,6 +24867,7 @@ MonoBehaviour:
   lines:
   - My car alarm?
   - Is someone breaking into my car?
+  lineAudio: []
   secondsPerLine: 2
   waitUntilDone: 1
   lockPlayer: 1
@@ -25111,6 +25264,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Halfway there, it's Wednesday.
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 0
   lockPlayer: 0
@@ -25143,6 +25297,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I really need to get laundry done...it's been a while since...
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 0
   lockPlayer: 0
@@ -31852,6 +32007,7 @@ MonoBehaviour:
   - Someone's at the window.
   - ...Alanna?
   - No. I'm still dreaming. Back to bed.
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 1
@@ -31954,6 +32110,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I could really use a coffee before heading to work
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -32247,6 +32404,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I could really use a coffee before heading to work
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -32346,6 +32504,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Okay...I need to be on time this week...
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -36232,6 +36391,7 @@ MonoBehaviour:
   - No...no...this is not real. I must be dreaming....
   - 'My therapist warned me about this. '
   - 'She said I should just go back to bed... '
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 1
@@ -36739,7 +36899,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Great...but I can't blame the Boss I been late the last two weeks...
+  - I have been late a lot, haven't I?
+  lineAudio:
+  - {fileID: 8300000, guid: 0d80799fd85012448ba0aa9fcb9697eb, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -36778,6 +36940,7 @@ MonoBehaviour:
   - But we can't keep covering and need to finish this project on time.
   - I'll see you on Monday morning. Don't be late or we need to consider your future
     employment.
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
@@ -36810,7 +36973,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - I thought I heard my phone ring downstairs, I should probably check it.
+  - Is that my phone going off downstairs? I should probably go check it out.
+  lineAudio:
+  - {fileID: 8300000, guid: 7798982ae6aaeeb40adb814a50a54291, type: 3}
   secondsPerLine: 5
   waitUntilDone: 1
   lockPlayer: 0
@@ -36829,8 +36994,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Another day gone. it feels like all I do is sleep anymore
-  - ..and those dreams....
+  - Another day gone. It ust feels like all I do is sleep nowadays.
+  - ...and all those dreams...
+  lineAudio:
+  - {fileID: 8300000, guid: 2c3fbb57f87d0dc4ca9da82bd9783edf, type: 3}
+  - {fileID: 8300000, guid: ef6638f5bcc3b9640b13396ea3e998f0, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -36893,7 +37061,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bd12a052b9754d828464c22b5b6d07b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaitStep
-  seconds: 3
+  seconds: 1
 --- !u!64 &889840725
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -38544,12 +38712,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 940784311}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.857, y: 3.606, z: -5.063}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.15032, y: 0.53653, z: -0.086550236}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 649366849}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &944088070
 PrefabInstance:
@@ -44748,6 +44916,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I should leave for work..
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -44780,6 +44949,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - ...
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -44855,6 +45025,7 @@ MonoBehaviour:
   lines:
   - "I don't know why I still have this...it's been so long...\t\t"
   - I guess I just was not ready...
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -44917,6 +45088,7 @@ MonoBehaviour:
   lines:
   - I remember when we took this....
   - It feels like only yesterday....
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -44980,6 +45152,7 @@ MonoBehaviour:
   - I still have some time before work.
   - Maybe I should start tidying up the bedroom.
   - ...I've been putting it off for awhile...
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -45121,6 +45294,7 @@ MonoBehaviour:
   - Thank God it was just a dream.
   - I'll have to be careful that what i see isn't just in my head.
   - I should get ready for work.
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -46631,7 +46805,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 935028280b8aa44de89f5303fdf971ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnomalyManager
-  mode: 0
+  mode: 1
   firstDayChance: 0.5
   lastDayChance: 0.8
   lowestChance: 0.2
@@ -60354,7 +60528,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 233120289}
   m_Father: {fileID: 921645469}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1428284591
@@ -61062,6 +61237,7 @@ MonoBehaviour:
   lines:
   - Come on...
   - That's...Alanna's Car
+  lineAudio: []
   secondsPerLine: 2
   waitUntilDone: 1
   lockPlayer: 0
@@ -61141,6 +61317,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I should go back to bed
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -61320,6 +61497,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I should leave for work..
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -61352,6 +61530,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - ...
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -61427,6 +61606,7 @@ MonoBehaviour:
   lines:
   - "I don't know why I still have this...it's been so long...\t\t"
   - I guess I just was not ready...
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -61502,6 +61682,7 @@ MonoBehaviour:
   lines:
   - I remember when we took this....
   - It feels like only yesterday....
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -61565,6 +61746,7 @@ MonoBehaviour:
   - I still have some time before work.
   - Maybe I should start tidying up the bedroom.
   - ...I've been putting it off for awhile...
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -61706,6 +61888,7 @@ MonoBehaviour:
   - Thank God it was just a dream.
   - I'll have to be careful that what i see isn't just in my head.
   - I should get ready for work.
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -61839,6 +62022,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - "I\u2019ll have to find time to write back\u2026"
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -61900,6 +62084,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - "Another letter? Wait. I must\u2019ve imagined the last one\u2026"
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -62755,6 +62940,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Halfway there, it's Wednesday.
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 0
   lockPlayer: 0
@@ -62820,6 +63006,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I really need to get laundry done...it's been a while since...
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 0
   lockPlayer: 0
@@ -63496,6 +63683,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - A letter? From who?
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -63528,6 +63716,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Alanna....
+  lineAudio: []
   secondsPerLine: 2
   waitUntilDone: 0
   lockPlayer: 0
@@ -64450,6 +64639,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Annnd I forgot to brush my teeth..
+  lineAudio: []
   secondsPerLine: 2.5
   waitUntilDone: 1
   lockPlayer: 0
@@ -65625,6 +65815,7 @@ MonoBehaviour:
   thoughtPanel: {fileID: 1902462891}
   thoughtText: {fileID: 1237419723}
   playerCamera: {fileID: 1428284594}
+  dialogueAudioSource: {fileID: 233120290}
   fadeDuration: 0.3
   displayDuration: 4
   zoomAmount: 5
@@ -67889,6 +68080,7 @@ MonoBehaviour:
   lines:
   - this is weird
   - i need to go to work
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -67922,6 +68114,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Why is the TV on?
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -69324,6 +69517,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I could really use a coffee before heading to work
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -79326,6 +79520,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - The phone's blinking again... someone left a message.
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -79364,6 +79559,7 @@ MonoBehaviour:
   - I just keep thinking about you, alone in that house.
   - We're all here for you, okay? Whenever you're ready.
   - Call me back soon. Please.
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
@@ -79384,6 +79580,7 @@ MonoBehaviour:
   lines:
   - "I\u2019ll call you back when I have time, after work maybe?"
   - Maybe..
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -79829,6 +80026,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Annnd I forgot to brush my teeth..
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -80012,6 +80210,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - "What\u2026?"
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -80127,6 +80326,7 @@ MonoBehaviour:
   lines:
   - Ugh, its only Tuesday?
   - "I don't think I can do this another three days\u2026not without coffee at least"
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -80185,6 +80385,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Wait what?
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -80482,6 +80683,7 @@ MonoBehaviour:
   - "If there's anything you want you\u2019ll have to get it then."
   - 'Chris: Of course, Uhm. Thanks for letting me know.'
   - 'Towing Guy: No problem Chris, see you Saturday.'
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
@@ -80597,6 +80799,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I should get ready for work.
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -80760,6 +80963,7 @@ MonoBehaviour:
   - Toy cars? I don't own any.
   - It's the accident. It's her accident.
   - This isn't real. I need to go back to bed.
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 1
@@ -80822,6 +81026,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - What was that?
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -80913,6 +81118,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I could really use a coffee before heading to work
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -81465,6 +81671,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I could really use a coffee before heading to work
+  lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
@@ -81550,6 +81757,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - ... I don't remember leaving the TV on?
+  lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -81569,6 +81777,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Huh?
+  lineAudio: []
   secondsPerLine: 1.5
   waitUntilDone: 1
   lockPlayer: 0
@@ -114806,7 +115015,6 @@ SceneRoots:
   - {fileID: 577790414}
   - {fileID: 205255300}
   - {fileID: 649366849}
-  - {fileID: 940784315}
   - {fileID: 1666688524}
   - {fileID: 2046921491}
   - {fileID: 896442863}
