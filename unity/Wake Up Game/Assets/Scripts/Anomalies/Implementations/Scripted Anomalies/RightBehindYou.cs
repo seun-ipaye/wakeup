@@ -8,6 +8,8 @@ public class AnomalyDialogueLine
 
     [TextArea(2, 4)]
     public string text;
+
+    public AudioClip audio;
 }
 
 public class RightBehindYou : Anomaly, InteractableInterface
@@ -40,7 +42,9 @@ public class RightBehindYou : Anomaly, InteractableInterface
 
     public bool CanInteract => appeared && !interacted;
 
-    ///Stores Alana's materials and original colours
+    /// <summary>
+    /// stores Alanna's materials and original colours
+    /// </summary>
     void Awake()
     {
         renderers = anomalyObject.GetComponentsInChildren<Renderer>(true);
@@ -48,24 +52,24 @@ public class RightBehindYou : Anomaly, InteractableInterface
         propertyBlock = new MaterialPropertyBlock();
 
         var materials = new System.Collections.Generic.List<Material>();
-    
-    
     }
 
-    ///Changes the transparency of Alanna's body and clothing
+    /// <summary>
+    /// changes the transparency of Alanna's body and clothing
+    /// </summary>
     void SetTransparency(float alpha)
     {
         foreach (Renderer renderer in renderers)
         {
             if (renderer == null)
                 continue;
+
             renderer.GetPropertyBlock(propertyBlock);
             Color colour = new Color(0f, 0f, 0f, alpha);
             propertyBlock.SetColor("_BaseColor", colour);
             renderer.SetPropertyBlock(propertyBlock);
         }
     }
-
 
     /// <summary>
     /// Prepares the anomaly at the start of the morning
@@ -115,16 +119,18 @@ public class RightBehindYou : Anomaly, InteractableInterface
         if (ThoughtUI.Instance != null)
         {
             string[] messages = new string[dialogueLines.Length];
+            AudioClip[] audioClips = new AudioClip[dialogueLines.Length];
 
             for (int i = 0; i < dialogueLines.Length; i++)
             {
                 messages[i] = dialogueLines[i].text;
+                audioClips[i] = dialogueLines[i].audio;
 
                 if (!string.IsNullOrEmpty(dialogueLines[i].speaker))
                     messages[i] = dialogueLines[i].speaker + ": " + messages[i];
             }
 
-            ThoughtUI.Instance.ShowDialogue(messages, dialogueDuration);
+            ThoughtUI.Instance.ShowDialogue(messages, dialogueDuration, true, audioClips);
 
             while (ThoughtUI.Instance.IsShowing && ThoughtUI.Instance.CurrentDialogueLine < fadeStartLine)
             {
@@ -137,7 +143,6 @@ public class RightBehindYou : Anomaly, InteractableInterface
             {
                 yield return null;
             }
-                
         }
 
         anomalyObject.SetActive(false);
@@ -145,13 +150,13 @@ public class RightBehindYou : Anomaly, InteractableInterface
     }
 
     /// <summary>
-    /// Slowly fades Alanna away 
+    /// Slowly fades Alanna away
     /// </summary>
     IEnumerator FadeAway()
     {
         float elapsed = 0f;
 
-        while(elapsed < fadeDuration)
+        while (elapsed < fadeDuration)
         {
             elapsed += Time.deltaTime;
             float progress = Mathf.Clamp01(elapsed / fadeDuration);
