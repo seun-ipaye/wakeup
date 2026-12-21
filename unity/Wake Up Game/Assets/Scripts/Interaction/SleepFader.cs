@@ -8,6 +8,10 @@ using UnityEngine.InputSystem;
 public class SleepFader : MonoBehaviour
 {
     static SleepFader instance;
+
+    static AudioClip pendingAudio;
+    AudioSource audioSource;
+
     ///Prevents multiple sleep transitions from running at once
     public static bool Busy; 
     float alpha;
@@ -89,10 +93,11 @@ public class SleepFader : MonoBehaviour
     }
 
     /// call inside the Sleep callback to show text on the black screen before waking up
-    public static void ShowMessage(string text, bool stayBlack = false)
+    public static void ShowMessage(string text, bool stayBlack = false, AudioClip audio = null)
     {
         pendingMessage = text;
         pendingStayBlack = stayBlack;
+        pendingAudio = audio;
     }
 
     /// removes the black screen and message right away (used when leaving the house, e.g. to the credits)
@@ -101,6 +106,10 @@ public class SleepFader : MonoBehaviour
         Busy = false;
         pendingMessage = null;
         pendingStayBlack = false;
+
+        if (instance != null && instance.audioSource != null)
+            instance.audioSource.Stop();
+
         if (instance == null) return;
 
         instance.StopAllCoroutines();
@@ -129,6 +138,9 @@ public class SleepFader : MonoBehaviour
         pendingMessage = null;
         pendingStayBlack = false;
 
+        if (audioSource != null)
+            audioSource.Stop();
+
         //make sure it's fully black (no eyelid gap), fade the text, then reveal the new scene
         alpha = 1;
         open = 1;
@@ -144,6 +156,10 @@ public class SleepFader : MonoBehaviour
         black = new Texture2D(1, 1);
         black.SetPixel(0, 0, Color.black);
         black.Apply();
+
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
+        audioSource.spatialBlend = 0f;
     }
 
     IEnumerator Run(Action onBlack)
@@ -155,7 +171,7 @@ public class SleepFader : MonoBehaviour
 
         if (!string.IsNullOrWhiteSpace(pendingMessage))
         {
-            yield return ShowText(pendingMessage, pendingStayBlack);
+            yield return ShowText(pendingMessage, pendingStayBlack, pendingAudio);
             if (pendingStayBlack) yield break;
         }
 
@@ -214,10 +230,19 @@ public class SleepFader : MonoBehaviour
         showClock = false;
     }
 
-    IEnumerator ShowText(string text, bool stayBlack)
+    IEnumerator ShowText(string text, bool stayBlack, AudioClip audio)
     {
         message = text;
         yield return FadeText(0, 1, 0.4f);
+
+        if (audioSource != null)
+        {
+            audioSource.Stop();
+
+            if (audio != null)
+                audioSource.PlayOneShot(audio);
+        }
+
         if (stayBlack) yield break;
 
         float readTime = Mathf.Clamp(1f + text.Length * 0.025f, 2f, 5f);
@@ -229,6 +254,9 @@ public class SleepFader : MonoBehaviour
 
         yield return FadeText(1, 0, 0.3f);
         message = null;
+
+        if (audioSource != null)
+            audioSource.Stop();
     }
 
     static bool ContinuePressed()

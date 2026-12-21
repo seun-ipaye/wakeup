@@ -7514,7 +7514,7 @@ MonoBehaviour:
   interactTarget: {fileID: 0}
   area: {fileID: 0}
   afterEvent: {fileID: 887594466}
-  delay: 5
+  delay: 2.5
   storyAnomaly: {fileID: 0}
   startAnomaly: 1
   once: 1
@@ -11948,7 +11948,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 018fc299a0d7b2e40b238d7a6bc0f877, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.3
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -14577,8 +14577,10 @@ MonoBehaviour:
   testStartDay: 3
 
   hasAnomaly: 0
+  prologueBedAudio: {fileID: 0}
+  wonAudio: {fileID: 8300000, guid: c7076ed632d48724bb49a2ae7e5b6372, type: 3}
   endCreditScene: EndCredit
-  winScreenDelay: 4
+  winScreenDelay: 6
   clockFrom: 9:00 PM
   clockTo: 6:00 AM
   sundayClockFrom: 7:00 PM
@@ -14603,7 +14605,11 @@ MonoBehaviour:
 
     I do
     not think I will get another chance...'
-  wonMessage: I made it, finally the weekend.
+  wonMessage: 'I made it, finally the weekend.
+
+
+    (Alanna: It wasn''t your fault,
+    Chris.)'
   escapedDreamMessage: 'Oh it was only a dream.
 
 
@@ -24594,7 +24600,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Finally...Friday. I made it somehow.
-  lineAudio: []
+  lineAudio:
+  - {fileID: 8300000, guid: f3c43646c925c6c43bc53acf2248d431, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -24688,7 +24695,9 @@ MonoBehaviour:
   lines:
   - Moving on doesn't mean I didn't care. I promise.
   - I love you, Alanna.
-  lineAudio: []
+  lineAudio:
+  - {fileID: 8300000, guid: ad4c50566bea02647b9a0a8c4c199809, type: 3}
+  - {fileID: 8300000, guid: 00089f671d0f072479e4dd99c78bf19c, type: 3}
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -24778,14 +24787,15 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 658026161}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Goodbye, Alanna.
-  lineAudio: []
+  lineAudio:
+  - {fileID: 0}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -24798,7 +24808,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 658026161}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4fb1f89c689d94b7aa389e5d16cf74c0, type: 3}
   m_Name: 
@@ -24813,16 +24823,15 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 658026161}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - 'Alanna: Chris.'
-  - 'Chris: I should have driven you.'
   - 'Alanna: It''s not your fault, Chris.'
-  lineAudio: []
+  lineAudio:
+  - {fileID: 8300000, guid: c7076ed632d48724bb49a2ae7e5b6372, type: 3}
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 1
@@ -24835,7 +24844,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 658026161}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 054817a5096a9407caaef3e5cd02b283, type: 3}
   m_Name: 
@@ -24850,7 +24859,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 658026161}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4fb1f89c689d94b7aa389e5d16cf74c0, type: 3}
   m_Name: 
@@ -32401,8 +32410,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - I could really use a coffee before heading to work
-  lineAudio: []
+  - Maybe a coffee would help.
+  lineAudio:
+  - {fileID: 8300000, guid: 2b4d367176fd4d54597364c1c693d800, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -37371,14 +37381,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - 'Boss: Hey Chris, it''s me.'
-  - "I understand you are going through a bit of a\u2026 difficult time right now,
-    but the district manager is really putting pressure on attendance right now."
-  - I understand you are going through a difficult time.
-  - But we can't keep covering and need to finish this project on time.
-  - I'll see you on Monday morning. Don't be late or we need to consider your future
-    employment.
-  lineAudio: []
+  - "Boss: Hey Chris, it's me. I understand you are going through a bit of a\u2026
+    difficult time right now, but the district manager is really putting pressure
+    on attendance right now. We don\u2019t really have any coverage and this project
+    has to get done soon."
+  - "Boss: I\u2019m gonna need you on time every day this week, alright man? I'll
+    see you tomorrow."
+  lineAudio:
+  - {fileID: 8300000, guid: 31531409956ec4d4d999785f748f1396, type: 3}
+  - {fileID: 8300000, guid: a2d41d847138d6f43862cf20ac501110, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
@@ -47246,7 +47257,7 @@ MonoBehaviour:
     - {fileID: 471936053}
     requiredAnomaly: {fileID: 0}
     useFixedOrder: 1
-    optionalAnomaly: {fileID: 1915248565}
+    optionalAnomaly: {fileID: 0}
     optionalAnomalyChance: 0.5
   - dayName: Thursday
     anomalies:
@@ -70050,8 +70061,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - I could really use a coffee before heading to work
-  lineAudio: []
+  - Maybe a coffee would help.
+  lineAudio:
+  - {fileID: 8300000, guid: 2b4d367176fd4d54597364c1c693d800, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -80554,13 +80566,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - 'Danny: Hey man, it''s me... again.'
-  - We haven't heard from you since... well. Since everything.
-  - I know you don't want to talk about it. You don't have to.
-  - I just keep thinking about you, alone in that house.
-  - We're all here for you, okay? Whenever you're ready.
-  - Call me back soon. Please.
-  lineAudio: []
+  - 'Danny: Hey man, it''s me... again. We haven''t heard from you since... well.
+    Since everything.'
+  - 'Danny: I don''t know if you want to talk about it. You don''t have to. I just
+    keep thinking about you, alone in that house. '
+  - 'Danny: We''re all here for you, okay? Whenever you''re ready. Call me back soon.
+    Please.'
+  lineAudio:
+  - {fileID: 8300000, guid: a9530554056764443aea757eb8954ad8, type: 3}
+  - {fileID: 8300000, guid: eb99f91dadee1e145989a5388049ad13, type: 3}
+  - {fileID: 8300000, guid: 079cd69d67ad1d641a03a593bca3ec43, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
@@ -81699,22 +81714,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - 'Towing Guy: Hey there, is this.. Chris?'
-  - 'Chris: Yeah, that''s thats me.'
-  - 'Towing Guy: Hey man, I was just calling to tell you the insurance company is
-    deeming the car a total loss,'
-  - "so you\u2019ll have to come clean out that car this Saturday."
-  - "If there's anything you want you\u2019ll have to get it then."
+  - 'Towing Rep: Hey there, is this... Chris?'
+  - 'Chris: Yeah, that''s me.'
+  - "Towing Rep: Hey man, I was just calling to tell you the insurance company is
+    deeming the car a total loss. So, you\u2019ll have to come clean out that car
+    this Saturday. If there's anything you want, you\u2019ll have to get it then."
   - 'Chris: Yeah, of course. Thanks for letting me know.'
-  - 'Towing Guy: No problem Chris, see you Saturday.'
+  - 'Towing Guy: No problem Chris. See you Saturday.'
   lineAudio:
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 10be6a92177405546a44a316b837fd2a, type: 3}
   - {fileID: 8300000, guid: acedc3e135e9b994e9fa8bb647d3cfa1, type: 3}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 8751c896be7fe904d90978721cfdf6c7, type: 3}
   - {fileID: 8300000, guid: e444a3a82984a1b47b7569c8cb299af5, type: 3}
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 7d096ed9c174cdc4e96ff8ee533e99c1, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
@@ -82151,8 +82163,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - I could really use a coffee before heading to work
-  lineAudio: []
+  - Maybe a coffee would help.
+  lineAudio:
+  - {fileID: 8300000, guid: 2b4d367176fd4d54597364c1c693d800, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -88289,7 +88302,7 @@ MonoBehaviour:
     audio: {fileID: 8300000, guid: 43fb86d68ed2d094183479da81574e60, type: 3}
   - speaker: Alanna
     text: "Why didn\u2019t you drive me Chris?\r\n"
-    audio: {fileID: 0}
+    audio: {fileID: 8300000, guid: 321349e9a92e39542914d2f402c333d1, type: 3}
   - speaker: Chris
     text: "I\u2019m sorry, I didn\u2019t mean to sleep in again.\r\n"
     audio: {fileID: 8300000, guid: 8d07c33ca1f2b7c43878e7770507a189, type: 3}
