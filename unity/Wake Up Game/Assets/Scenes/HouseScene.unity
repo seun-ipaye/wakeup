@@ -69041,6 +69041,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7118035566716258894, guid: 5de8d48dd9da4e54b81b1593782a32ff, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: acdc38c4ee70841419615345b60dbe4c, type: 2}
     - target: {fileID: 919132149155446097, guid: 5de8d48dd9da4e54b81b1593782a32ff, type: 3}
       propertyPath: m_Name
       value: alannaCar
