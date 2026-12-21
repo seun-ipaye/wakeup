@@ -2264,15 +2264,17 @@ GameObject:
   - component: {fileID: 78846904}
   - component: {fileID: 78846915}
   - component: {fileID: 78846905}
-  - component: {fileID: 78846914}
-  - component: {fileID: 78846913}
-  - component: {fileID: 78846912}
-  - component: {fileID: 78846911}
-  - component: {fileID: 78846910}
-  - component: {fileID: 78846909}
-  - component: {fileID: 78846908}
-  - component: {fileID: 78846907}
-  - component: {fileID: 78846906}
+  - component: {fileID: 78846926}
+  - component: {fileID: 78846925}
+  - component: {fileID: 78846924}
+  - component: {fileID: 78846923}
+  - component: {fileID: 78846922}
+  - component: {fileID: 78846921}
+  - component: {fileID: 78846920}
+  - component: {fileID: 78846919}
+  - component: {fileID: 78846918}
+  - component: {fileID: 78846917}
+  - component: {fileID: 78846916}
   m_Layer: 0
   m_Name: ThursdayAnomalyMorning (shower)
   m_TagString: Untagged
@@ -2310,145 +2312,6 @@ MonoBehaviour:
   objects:
   - {fileID: 688399370}
   active: 1
---- !u!114 &78846906
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 78846903}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Make Coffee
---- !u!114 &78846907
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 78846903}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - I could really use a coffee before heading to work
-  lineAudio: []
-  secondsPerLine: 4
-  waitUntilDone: 1
-  lockPlayer: 1
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
---- !u!114 &78846908
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 78846903}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
-  taskName: Brush Teeth
---- !u!114 &78846909
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 78846903}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
-  target: {fileID: 3775149457416857925}
-  prompt: Brush Teeth
---- !u!114 &78846910
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 78846903}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Brush Teeth
---- !u!114 &78846911
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 78846903}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
-  taskName: Get dressed
---- !u!114 &78846912
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 78846903}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: TurnOffTV
---- !u!114 &78846913
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 78846903}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - ... I don't remember leaving the TV on?
-  lineAudio: []
-  secondsPerLine: 3
-  waitUntilDone: 1
-  lockPlayer: 0
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
---- !u!114 &78846914
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 78846903}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - Huh?
-  lineAudio: []
-  secondsPerLine: 1.5
-  waitUntilDone: 1
-  lockPlayer: 0
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
 --- !u!114 &78846915
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2481,6 +2344,156 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   morningCondition: 2
+--- !u!114 &78846916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 78846903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
+  taskName: Get Keys
+--- !u!114 &78846917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 78846903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fb1f89c689d94b7aa389e5d16cf74c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SetActiveStep
+  objects:
+  - {fileID: 1515778513}
+  active: 0
+--- !u!114 &78846918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 78846903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
+  target: {fileID: 1515778513}
+  prompt: Get Keys
+--- !u!114 &78846919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 78846903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
+  taskName: Get Keys
+--- !u!114 &78846920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 78846903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
+  taskName: Brush Teeth
+--- !u!114 &78846921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 78846903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
+  target: {fileID: 8537141932189258031}
+  prompt: Brush Teeth
+--- !u!114 &78846922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 78846903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
+  taskName: Brush Teeth
+--- !u!114 &78846923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 78846903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
+  taskName: Get Dressed
+--- !u!114 &78846924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 78846903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fb1f89c689d94b7aa389e5d16cf74c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SetActiveStep
+  objects:
+  - {fileID: 830978044}
+  active: 0
+--- !u!114 &78846925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 78846903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
+  target: {fileID: 830978044}
+  prompt: Get Dressed
+--- !u!114 &78846926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 78846903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
+  taskName: Get Dressed
 --- !u!1001 &79135017
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4798,7 +4811,7 @@ Light:
   m_CullingMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_RenderingLayerMask: 4294967295
+  m_RenderingLayerMask: 1
   m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
@@ -4834,7 +4847,7 @@ MonoBehaviour:
   m_SoftShadowQuality: 0
   m_RenderingLayersMask:
     serializedVersion: 0
-    m_Bits: 4294967295
+    m_Bits: 1
   m_ShadowRenderingLayersMask:
     serializedVersion: 0
     m_Bits: 1
@@ -4852,7 +4865,7 @@ Transform:
   m_GameObject: {fileID: 148814779}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.764, z: 0.007}
+  m_LocalPosition: {x: 0.017, y: -0.67, z: 0.007}
   m_LocalScale: {x: 1, y: -0.22822, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10105,13 +10118,15 @@ MonoBehaviour:
     - Send Client Email
   - day: 4
     taskNames:
-    - Grab keys
+    - Get Dressed
+    - Brush Teeth
+    - Grab Keys
     - Investigate car
-    - Go to bed
     manuallyRevealedTasks:
-    - Grab keys
+    - Get Dressed
+    - Brush Teeth
+    - Grab Keys
     - Investigate car
-    - Go to bed
   - day: 5
     taskNames:
     - Get dressed
@@ -12356,7 +12371,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 2
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.89411765, b: 0.76862746, a: 1}
   m_Intensity: 1
   m_Range: 0.84
   m_SpotAngle: 30
@@ -13165,10 +13180,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightSwitch
   switchSound: {fileID: 8300000, guid: 78ed517e009d67f4c984281675636a80, type: 3}
   lights:
-  - {fileID: 0}
   - {fileID: 517573161}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 879095220}
+  - {fileID: 1835345618}
+  - {fileID: 422932154}
   startOn: 0
 --- !u!65 &462145795
 BoxCollider:
@@ -14572,7 +14587,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e0025e6bf07f467b9999ba1f440580b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayManager
-  testStartDay: 3
+  testStartDay: 4
   hasAnomaly: 0
   endCreditScene: EndCredit
   winScreenDelay: 4
@@ -14957,10 +14972,10 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.89411765, b: 0.7529412, a: 1}
-  m_Intensity: 30.4
+  m_Intensity: 10
   m_Range: 7.052281
-  m_SpotAngle: 155.68034
-  m_InnerSpotAngle: 30
+  m_SpotAngle: 100
+  m_InnerSpotAngle: 90
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 2
@@ -25131,9 +25146,8 @@ GameObject:
   - component: {fileID: 670607561}
   - component: {fileID: 670607560}
   - component: {fileID: 670607562}
-  - component: {fileID: 670607563}
   m_Layer: 0
-  m_Name: ThursdayWreckedCarAnomaly
+  m_Name: ThursdayWreckedCar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25189,7 +25203,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bd12a052b9754d828464c22b5b6d07b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaitStep
-  seconds: 5
+  seconds: 7
 --- !u!114 &670607559
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25213,7 +25227,7 @@ MonoBehaviour:
   startAnomaly: 1
   once: 1
   order: 0
-  required: 0
+  required: 1
   freezePlayer: 0
   onStarted:
     m_PersistentCalls:
@@ -25262,21 +25276,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
   taskName: Investigate car
---- !u!114 &670607563
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 670607553}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fb1f89c689d94b7aa389e5d16cf74c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SetActiveStep
-  objects:
-  - {fileID: 1923707104}
-  active: 1
 --- !u!1 &671039073
 GameObject:
   m_ObjectHideFlags: 0
@@ -26353,6 +26352,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 235994366326041286, guid: 22e27d19edfb49d197fba0befbe5eec8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 725633047}
+    - targetCorrespondingSourceObject: {fileID: 235994366326041286, guid: 22e27d19edfb49d197fba0befbe5eec8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1431980616}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 580325590157701244, guid: 22e27d19edfb49d197fba0befbe5eec8, type: 3}
       insertIndex: -1
@@ -26379,7 +26381,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: c0bc0d12eb3899645a31f9807667f413, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -36881,10 +36883,10 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.89411765, b: 0.7529412, a: 1}
-  m_Intensity: 30.4
+  m_Intensity: 10
   m_Range: 7.052281
-  m_SpotAngle: 155.68034
-  m_InnerSpotAngle: 30
+  m_SpotAngle: 120
+  m_InnerSpotAngle: 90
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 2
@@ -47353,6 +47355,113 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1085239943}
   m_Mesh: {fileID: -7840320563928006911, guid: af68f6de6ee33a841b3b0572f41ddcad, type: 3}
+--- !u!1 &1086361004
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1086361005}
+  - component: {fileID: 1086361007}
+  - component: {fileID: 1086361006}
+  - component: {fileID: 1086361009}
+  - component: {fileID: 1086361008}
+  m_Layer: 0
+  m_Name: ThursdayLeaveForWork
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1086361005
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086361004}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1427451280}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1086361006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086361004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
+  taskName: Grab Keys
+--- !u!114 &1086361007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086361004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c530b828b3d3846e5a016b15449e1390, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryEvent
+  days: 04000000
+  trigger: 4
+  taskName: 
+  interactTarget: {fileID: 0}
+  area: {fileID: 0}
+  afterEvent: {fileID: 1946000132}
+  delay: 4
+  storyAnomaly: {fileID: 0}
+  startAnomaly: 0
+  once: 1
+  order: 2
+  required: 1
+  freezePlayer: 0
+  onStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  morningCondition: 1
+--- !u!114 &1086361008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086361004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
+  taskName: Keys
+--- !u!114 &1086361009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086361004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
+  target: {fileID: 1515778513}
+  prompt: Grab Keys
 --- !u!4 &1087454477 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
@@ -48553,11 +48662,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 445846418345141863, guid: d160f028ec297c9408991e6513bc6c6b, type: 3}
       propertyPath: m_LightProbeUsage
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 445846418345141863, guid: d160f028ec297c9408991e6513bc6c6b, type: 3}
       propertyPath: m_RenderingLayerMask
-      value: 128
+      value: 512
       objectReference: {fileID: 0}
     - target: {fileID: 445846418345141863, guid: d160f028ec297c9408991e6513bc6c6b, type: 3}
       propertyPath: m_StaticShadowCaster
@@ -49109,7 +49218,7 @@ Transform:
   m_GameObject: {fileID: 1178371981}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.091, y: -0.634, z: 0.013}
+  m_LocalPosition: {x: -0.091, y: -0.891, z: 0.013}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -49156,7 +49265,7 @@ Light:
   m_Type: 2
   m_Color: {r: 1, g: 0.89411765, b: 0.76862746, a: 1}
   m_Intensity: 7.27
-  m_Range: 2.9
+  m_Range: 1
   m_SpotAngle: 154.59663
   m_InnerSpotAngle: 90
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -60876,7 +60985,7 @@ Transform:
   - {fileID: 1972216519}
   - {fileID: 670607554}
   - {fileID: 1446659363}
-  - {fileID: 1452524672}
+  - {fileID: 1086361005}
   m_Father: {fileID: 1666688524}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1428284589
@@ -61106,6 +61215,135 @@ Transform:
   m_Children: []
   m_Father: {fileID: 649366849}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1431980615
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1431980616}
+  - component: {fileID: 1431980617}
+  m_Layer: 0
+  m_Name: ShowerSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1431980616
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1431980615}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 688399369}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1431980617
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1431980615}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 76af1feea979ddd409ebdb9b919b5f84, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.2
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 1
+  MaxDistance: 4
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1432210622
 GameObject:
   m_ObjectHideFlags: 0
@@ -61581,8 +61819,7 @@ GameObject:
   - component: {fileID: 1446659375}
   - component: {fileID: 1446659369}
   - component: {fileID: 1446659372}
-  - component: {fileID: 1446659374}
-  - component: {fileID: 1446659373}
+  - component: {fileID: 1446659376}
   m_Layer: 0
   m_Name: ThursdayWreckedCarAnomaly (Investigate
   m_TagString: Untagged
@@ -61639,17 +61876,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryEvent
   days: 04000000
-  trigger: 3
+  trigger: 4
   taskName: 
   interactTarget: {fileID: 0}
-  area: {fileID: 1923707105}
-  afterEvent: {fileID: 0}
+  area: {fileID: 0}
+  afterEvent: {fileID: 1446659371}
   delay: 0
   storyAnomaly: {fileID: 78324700}
   startAnomaly: 1
   once: 1
-  order: 0
-  required: 0
+  order: 1
+  required: 1
   freezePlayer: 0
   onStarted:
     m_PersistentCalls:
@@ -61673,39 +61910,6 @@ MonoBehaviour:
   objects:
   - {fileID: 724766569}
   active: 0
---- !u!114 &1446659373
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1446659362}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Go to bed
---- !u!114 &1446659374
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1446659362}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - I should go back to bed
-  lineAudio: []
-  secondsPerLine: 4
-  waitUntilDone: 1
-  lockPlayer: 0
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
 --- !u!114 &1446659375
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61719,6 +61923,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
   taskName: Investigate car
+--- !u!114 &1446659376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1446659362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
+  lines:
+  - I must be dreaming...
+  lineAudio: []
+  secondsPerLine: 4
+  waitUntilDone: 1
+  lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!4 &1451506802 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
@@ -61746,597 +61970,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1128709143991794955, guid: 84c7f3d75348a074e80ca761df3ab82e, type: 3}
---- !u!1 &1452524671
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1452524672}
-  - component: {fileID: 1452524706}
-  - component: {fileID: 1452524705}
-  - component: {fileID: 1452524704}
-  - component: {fileID: 1452524703}
-  - component: {fileID: 1452524702}
-  - component: {fileID: 1452524701}
-  - component: {fileID: 1452524700}
-  - component: {fileID: 1452524699}
-  - component: {fileID: 1452524698}
-  - component: {fileID: 1452524697}
-  - component: {fileID: 1452524696}
-  - component: {fileID: 1452524695}
-  - component: {fileID: 1452524694}
-  - component: {fileID: 1452524693}
-  - component: {fileID: 1452524692}
-  - component: {fileID: 1452524691}
-  - component: {fileID: 1452524690}
-  - component: {fileID: 1452524689}
-  - component: {fileID: 1452524688}
-  - component: {fileID: 1452524687}
-  - component: {fileID: 1452524686}
-  - component: {fileID: 1452524685}
-  - component: {fileID: 1452524684}
-  - component: {fileID: 1452524683}
-  - component: {fileID: 1452524682}
-  - component: {fileID: 1452524681}
-  - component: {fileID: 1452524680}
-  - component: {fileID: 1452524679}
-  - component: {fileID: 1452524678}
-  - component: {fileID: 1452524677}
-  - component: {fileID: 1452524676}
-  - component: {fileID: 1452524675}
-  - component: {fileID: 1452524674}
-  - component: {fileID: 1452524673}
-  m_Layer: 0
-  m_Name: ThursdayNormalDay
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1452524672
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1427451280}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1452524673
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
-  taskName: Grab Keys
---- !u!114 &1452524674
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fb1f89c689d94b7aa389e5d16cf74c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SetActiveStep
-  objects:
-  - {fileID: 1515778513}
-  active: 0
---- !u!114 &1452524675
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
-  target: {fileID: 1515778513}
-  prompt: Grab Keys
---- !u!114 &1452524676
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Grab Keys
---- !u!114 &1452524677
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - I should leave for work..
-  lineAudio: []
-  secondsPerLine: 4
-  waitUntilDone: 1
-  lockPlayer: 0
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
---- !u!114 &1452524678
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
-  taskName: Put Away Ring
---- !u!114 &1452524679
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - ...
-  lineAudio: []
-  secondsPerLine: 4
-  waitUntilDone: 1
-  lockPlayer: 0
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
---- !u!114 &1452524680
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fb1f89c689d94b7aa389e5d16cf74c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SetActiveStep
-  objects:
-  - {fileID: 31088579}
-  active: 0
---- !u!114 &1452524681
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
-  target: {fileID: 31088579}
-  prompt: Put Away Ring
---- !u!114 &1452524682
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Put Away Ring
---- !u!114 &1452524683
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
-  taskName: Put Away Her Toothbrush
---- !u!114 &1452524684
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - "I don't know why I still have this...it's been so long...\t\t"
-  - I guess I just was not ready...
-  lineAudio: []
-  secondsPerLine: 4
-  waitUntilDone: 1
-  lockPlayer: 0
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
---- !u!114 &1452524685
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fb1f89c689d94b7aa389e5d16cf74c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SetActiveStep
-  objects:
-  - {fileID: 1078241800}
-  active: 0
---- !u!114 &1452524686
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
-  target: {fileID: 1078241800}
-  prompt: Put Away Her Toothbrush
---- !u!114 &1452524687
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Put Away Her Toothbrush
---- !u!114 &1452524688
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
-  taskName: Put Away Photo
---- !u!114 &1452524689
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - I remember when we took this....
-  - It feels like only yesterday....
-  lineAudio: []
-  secondsPerLine: 3
-  waitUntilDone: 1
-  lockPlayer: 0
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
---- !u!114 &1452524690
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fb1f89c689d94b7aa389e5d16cf74c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SetActiveStep
-  objects:
-  - {fileID: 704588742}
-  active: 0
---- !u!114 &1452524691
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
-  target: {fileID: 704588742}
-  prompt: Put Away Photo
---- !u!114 &1452524692
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Put Away Photo
---- !u!114 &1452524693
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - I still have some time before work.
-  - Maybe I should start tidying up the bedroom.
-  - ...I've been putting it off for awhile...
-  lineAudio: []
-  secondsPerLine: 3
-  waitUntilDone: 1
-  lockPlayer: 0
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
---- !u!114 &1452524694
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
-  taskName: Make Coffee
---- !u!114 &1452524695
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
-  target: {fileID: 1059828145}
-  prompt: Make Coffee
---- !u!114 &1452524696
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Make Coffee
---- !u!114 &1452524697
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
-  taskName: Brush Teeth
---- !u!114 &1452524698
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
-  target: {fileID: 3775149457416857925}
-  prompt: Brush Teeth
---- !u!114 &1452524699
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Brush Teeth
---- !u!114 &1452524700
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
-  taskName: Get Dressed
---- !u!114 &1452524701
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
-  target: {fileID: 830978044}
-  prompt: Get Dressed
---- !u!114 &1452524702
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Get Dressed
---- !u!114 &1452524703
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - Thank God it was just a dream.
-  - I'll have to be careful that what i see isn't just in my head.
-  - I should get ready for work.
-  lineAudio: []
-  secondsPerLine: 4
-  waitUntilDone: 1
-  lockPlayer: 0
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
---- !u!114 &1452524704
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3bd12a052b9754d828464c22b5b6d07b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaitStep
-  seconds: 7
---- !u!114 &1452524705
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fb1f89c689d94b7aa389e5d16cf74c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SetActiveStep
-  objects:
-  - {fileID: 657263059}
-  active: 0
---- !u!114 &1452524706
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452524671}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c530b828b3d3846e5a016b15449e1390, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StoryEvent
-  days: 04000000
-  trigger: 0
-  taskName: 
-  interactTarget: {fileID: 0}
-  area: {fileID: 0}
-  afterEvent: {fileID: 0}
-  delay: 0
-  storyAnomaly: {fileID: 0}
-  startAnomaly: 1
-  once: 1
-  order: 0
-  required: 0
-  freezePlayer: 0
-  onStarted:
-    m_PersistentCalls:
-      m_Calls: []
-  onFinished:
-    m_PersistentCalls:
-      m_Calls: []
-  morningCondition: 1
 --- !u!1 &1454923115
 GameObject:
   m_ObjectHideFlags: 0
@@ -63598,7 +63231,7 @@ MonoBehaviour:
   m_SoftShadowQuality: 0
   m_RenderingLayersMask:
     serializedVersion: 0
-    m_Bits: 4294967295
+    m_Bits: 1
   m_ShadowRenderingLayersMask:
     serializedVersion: 0
     m_Bits: 1
@@ -63656,7 +63289,7 @@ Light:
   m_CullingMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_RenderingLayerMask: 4294967295
+  m_RenderingLayerMask: 1
   m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
@@ -65311,6 +64944,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1551832825}
+  - component: {fileID: 1551832826}
   m_Layer: 0
   m_Name: writing on walls
   m_TagString: Untagged
@@ -65337,6 +64971,103 @@ Transform:
   - {fileID: 658392512}
   m_Father: {fileID: 1408023403}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1551832826
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1551832824}
+  m_Enabled: 0
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 76af1feea979ddd409ebdb9b919b5f84, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.5
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 10
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1557291523
 GameObject:
   m_ObjectHideFlags: 0
@@ -71786,7 +71517,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 2
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.89411765, b: 0.76862746, a: 1}
   m_Intensity: 1
   m_Range: 0.84
   m_SpotAngle: 30
@@ -79943,16 +79674,16 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: f957c9ab056eb034b9762234d055b798, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.13
+  m_Volume: 0.02
   m_Pitch: 1
   Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
   Priority: 128
-  DopplerLevel: 1
+  DopplerLevel: 0
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 6
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -81520,7 +81251,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1946000131}
   - component: {fileID: 1946000132}
-  - component: {fileID: 1946000133}
   - component: {fileID: 1946000134}
   - component: {fileID: 1946000135}
   - component: {fileID: 1946000136}
@@ -81562,16 +81292,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryEvent
   days: 04000000
-  trigger: 0
+  trigger: 4
   taskName: 
   interactTarget: {fileID: 0}
   area: {fileID: 0}
-  afterEvent: {fileID: 0}
-  delay: 7
+  afterEvent: {fileID: 1946000152}
+  delay: 2
   storyAnomaly: {fileID: 0}
-  startAnomaly: 1
+  startAnomaly: 0
   once: 1
-  order: -1
+  order: 1
   required: 1
   freezePlayer: 0
   onStarted:
@@ -81581,19 +81311,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   morningCondition: 1
---- !u!114 &1946000133
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1946000130}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3bd12a052b9754d828464c22b5b6d07b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaitStep
-  seconds: 3
 --- !u!114 &1946000134
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81712,9 +81429,12 @@ GameObject:
   - component: {fileID: 1946000153}
   - component: {fileID: 1946000154}
   - component: {fileID: 1946000155}
-  - component: {fileID: 1946000156}
-  - component: {fileID: 1946000157}
+  - component: {fileID: 1946000159}
+  - component: {fileID: 1946000162}
   - component: {fileID: 1946000158}
+  - component: {fileID: 1946000156}
+  - component: {fileID: 1946000161}
+  - component: {fileID: 1946000160}
   m_Layer: 0
   m_Name: ThursdayRoutine
   m_TagString: Untagged
@@ -81744,7 +81464,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1946000150}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c530b828b3d3846e5a016b15449e1390, type: 3}
   m_Name: 
@@ -81757,7 +81477,7 @@ MonoBehaviour:
   afterEvent: {fileID: 0}
   delay: 7
   storyAnomaly: {fileID: 0}
-  startAnomaly: 1
+  startAnomaly: 0
   once: 1
   order: 0
   required: 0
@@ -81768,7 +81488,7 @@ MonoBehaviour:
   onFinished:
     m_PersistentCalls:
       m_Calls: []
-  morningCondition: 0
+  morningCondition: 1
 --- !u!114 &1946000153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81814,7 +81534,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Get dressed
+  taskName: Get Dressed
 --- !u!114 &1946000156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81827,20 +81547,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Brush teeth
---- !u!114 &1946000157
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1946000150}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Make coffee
+  taskName: Brush Teeth
 --- !u!114 &1946000158
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81850,10 +81557,66 @@ MonoBehaviour:
   m_GameObject: {fileID: 1946000150}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
+  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Grab keys
+  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
+  taskName: Get Dressed
+--- !u!114 &1946000159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946000150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
+  target: {fileID: 830978044}
+  prompt: Get Dressed
+--- !u!114 &1946000160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946000150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
+  taskName: Brush Teeth
+--- !u!114 &1946000161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946000150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
+  target: {fileID: 8537141932189258031}
+  prompt: Brush Teeth
+--- !u!114 &1946000162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946000150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fb1f89c689d94b7aa389e5d16cf74c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SetActiveStep
+  objects:
+  - {fileID: 830978044}
+  active: 0
 --- !u!4 &1951350324 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5316609513351239561, guid: 4db940c31d61ac149801c850fc645d68, type: 3}
@@ -82609,6 +82372,7 @@ GameObject:
   - component: {fileID: 1972216519}
   - component: {fileID: 1972216529}
   - component: {fileID: 1972216530}
+  - component: {fileID: 1972216532}
   - component: {fileID: 1972216528}
   - component: {fileID: 1972216531}
   m_Layer: 0
@@ -82722,6 +82486,19 @@ MonoBehaviour:
   lockPlayer: 0
   replayOn: {fileID: 0}
   replayPrompt: Read again
+--- !u!114 &1972216532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1972216518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd12a052b9754d828464c22b5b6d07b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaitStep
+  seconds: 7
 --- !u!1 &1978500652
 GameObject:
   m_ObjectHideFlags: 0
@@ -102737,6 +102514,8 @@ GameObject:
   - component: {fileID: 3613559459152445099}
   - component: {fileID: 2232699028996651020}
   - component: {fileID: 1686409272259267880}
+  - component: {fileID: 3613559459152445101}
+  - component: {fileID: 3613559459152445100}
   m_Layer: 0
   m_Name: window02_glass.003
   m_TagString: Untagged
@@ -106254,6 +106033,42 @@ Transform:
   m_Children: []
   m_Father: {fileID: 489568928}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &3613559459152445100
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1148003613125670385}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.016633, y: 0.0005500017, z: 0.014299995}
+  m_Center: {x: -0.008999998, y: 0.00027500102, z: 0.007499998}
+--- !u!114 &3613559459152445101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1148003613125670385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a48dbebec727f43a58a89fc3d5bcad94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EventInteractable
+  prompt: Investigate car
+  once: 1
+  interactable: 0
 --- !u!1 &3616506418871350407
 GameObject:
   m_ObjectHideFlags: 0
@@ -108788,7 +108603,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -3887185075125053422, guid: b3cbb809ef495304e988b04efa30a64b, type: 3}
       propertyPath: m_CastShadows
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -3887185075125053422, guid: b3cbb809ef495304e988b04efa30a64b, type: 3}
       propertyPath: m_RayTracingMode
@@ -108824,11 +108639,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -3887185075125053422, guid: b3cbb809ef495304e988b04efa30a64b, type: 3}
       propertyPath: m_LightProbeUsage
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -3887185075125053422, guid: b3cbb809ef495304e988b04efa30a64b, type: 3}
       propertyPath: m_RenderingLayerMask
-      value: 128
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: -3887185075125053422, guid: b3cbb809ef495304e988b04efa30a64b, type: 3}
       propertyPath: m_StaticShadowCaster
