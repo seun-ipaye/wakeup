@@ -10913,6 +10913,7 @@ GameObject:
   - component: {fileID: 404732437}
   - component: {fileID: 404732436}
   - component: {fileID: 404732435}
+  - component: {fileID: 1946000111}
   - component: {fileID: 1946000074}
   - component: {fileID: 404732434}
   m_Layer: 0
@@ -14125,6 +14126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e0025e6bf07f467b9999ba1f440580b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayManager
+
   testStartDay: 0
   hasAnomaly: 0
   endCreditScene: EndCredit
@@ -36175,6 +36177,7 @@ GameObject:
   - component: {fileID: 864257328}
   - component: {fileID: 864257333}
   - component: {fileID: 864257332}
+  - component: {fileID: 864257336}
   - component: {fileID: 864257331}
   - component: {fileID: 864257330}
   - component: {fileID: 864257334}
@@ -36244,7 +36247,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 864257327}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bd12a052b9754d828464c22b5b6d07b, type: 3}
   m_Name: 
@@ -36310,6 +36313,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
   taskName: Go to bed
+--- !u!114 &864257336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864257327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 054817a5096a9407caaef3e5cd02b283, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LookAtStep
+  target: {fileID: 1303635750}
+  lookHeight: 1.5
+  turnTime: 0.8
 --- !u!4 &864394027 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6987928883966674464, guid: 3f8eda438d8aeab4d9223c5b53f5ef62, type: 3}
@@ -80190,6 +80208,21 @@ MonoBehaviour:
   lockPlayer: 0
   replayOn: {fileID: 0}
   replayPrompt: Read again
+--- !u!114 &1946000111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 404732425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 054817a5096a9407caaef3e5cd02b283, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LookAtStep
+  target: {fileID: 1856950735}
+  lookHeight: 1.5
+  turnTime: 0.8
 --- !u!1 &1946000120
 GameObject:
   m_ObjectHideFlags: 0
@@ -80821,7 +80854,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - What was that?
+
+  - Huh?
+  lineAudio:
+  - {fileID: 8300000, guid: 61e2488f17d75d44a8793d1b506bfafe, type: 3}
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
