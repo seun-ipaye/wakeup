@@ -38,6 +38,12 @@ public class HUDManager : MonoBehaviour
     [Tooltip("Seconds a finished objective stays crossed out before hiding")]
     [SerializeField] private float objectiveHideDelay = 2f;
 
+    [Tooltip("Shown when there's nothing left to do, so the player has to choose. Leave blank to show nothing")]
+    [SerializeField] private string endOfDayObjective = "Go to work or bed";
+
+    [Tooltip("Seconds with nothing to do before that message shows, so it doesn't flash between tasks")]
+    [SerializeField] private float endOfDayDelay = 3f;
+
     private void Awake() {
         Instance = this;
 
@@ -171,11 +177,13 @@ public class HUDManager : MonoBehaviour
     IEnumerator ShowObjectives(TextMeshProUGUI row)
     {
         MorningTask shown = null;
+        float idleTime = 0f;
 
         while (true)
         {
             if (ShowOverride(row))
             {
+                idleTime = 0f;
                 yield return null;
                 continue;
             }
@@ -197,16 +205,32 @@ public class HUDManager : MonoBehaviour
             if (active == null || !active.isRevealed)
             {
                 shown = null;
-                ShowPlain(row, TaskManager.Instance.FinalObjective);
+                idleTime = NothingLeftToDo() ? idleTime + Time.deltaTime : 0f;
+                ShowPlain(row, idleTime >= endOfDayDelay ? endOfDayObjective : TaskManager.Instance.FinalObjective);
             }
             else
             {
+                idleTime = 0f;
                 shown = active;
                 ShowPlain(row, ObjectiveText(active));
             }
 
             yield return null;
         }
+    }
+
+    /// true when the player has run out of things to do and has to choose between work and bed.
+    /// on a normal morning with unfinished tasks it stays false, because leaving then fails the day
+    static bool NothingLeftToDo()
+    {
+        if (DayManager.IsPrologue || DayManager.Instance == null) return false;
+        if (TaskManager.Instance.CompletedCount == 0) return false;
+
+        ///a story event is still playing, or a required one hasn't happened yet (door and bed are locked)
+        if (EventManager.Instance != null && EventManager.Instance.Running != null) return false;
+        if (!EventManager.CanLeaveRoom) return false;
+
+        return DayManager.Instance.hasAnomaly || TaskManager.Instance.RequiredTasksDone;
     }
 
     /// shows the override objective (e.g. "Go to bed") if there is one. Returns true if it did
