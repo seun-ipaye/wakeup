@@ -14139,7 +14139,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e0025e6bf07f467b9999ba1f440580b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayManager
-  testStartDay: 5
+  testStartDay: 0
   hasAnomaly: 0
   endCreditScene: EndCredit
   winScreenDelay: 4
@@ -46678,6 +46678,8 @@ MonoBehaviour:
   - dayName: Friday
     anomalies:
     - {fileID: 1978500654}
+    - {fileID: 1503904356}
+    - {fileID: 910228604}
     requiredAnomaly: {fileID: 1503904356}
     useFixedOrder: 0
     optionalAnomaly: {fileID: 0}
