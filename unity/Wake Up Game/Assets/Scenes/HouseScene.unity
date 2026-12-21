@@ -9887,6 +9887,10 @@ MonoBehaviour:
     hudOrder: 1
     steps: 1
     onlyOnListedDays: 1
+  - taskName: Collect Alanna's box
+    hudOrder: 3
+    steps: 1
+    onlyOnListedDays: 1
   dayOverrides:
   - day: 0
     taskNames:
@@ -14337,7 +14341,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e0025e6bf07f467b9999ba1f440580b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayManager
-  testStartDay: 2
+  testStartDay: 0
   hasAnomaly: 0
   endCreditScene: EndCredit
   winScreenDelay: 4
@@ -24106,11 +24110,18 @@ GameObject:
   - component: {fileID: 658026186}
   - component: {fileID: 658026185}
   - component: {fileID: 658026184}
+  - component: {fileID: 658026202}
+  - component: {fileID: 658026201}
+  - component: {fileID: 658026200}
+  - component: {fileID: 658026199}
+  - component: {fileID: 658026198}
+  - component: {fileID: 658026197}
   - component: {fileID: 658026167}
   - component: {fileID: 658026166}
   - component: {fileID: 658026165}
   - component: {fileID: 658026164}
   - component: {fileID: 658026163}
+  - component: {fileID: 658026203}
   m_Layer: 0
   m_Name: FridayNormalDay
   m_TagString: Untagged
@@ -24205,6 +24216,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &658026184
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24310,7 +24323,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
-  target: {fileID: 348170843}
+  target: {fileID: 830978044}
   prompt: Get Dressed
 --- !u!114 &658026192
 MonoBehaviour:
@@ -24405,6 +24418,115 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   morningCondition: 1
+--- !u!114 &658026197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658026161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
+  taskName: Collect Alanna's box
+--- !u!114 &658026198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658026161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
+  lines:
+  - It's lighter than I thought it would be.
+  - I'm ready, Alanna.
+  secondsPerLine: 4
+  waitUntilDone: 1
+  lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
+--- !u!114 &658026199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658026161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fb1f89c689d94b7aa389e5d16cf74c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SetActiveStep
+  objects:
+  - {fileID: 584133160}
+  active: 0
+--- !u!114 &658026200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658026161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
+  target: {fileID: 584133160}
+  prompt: Pick up Alanna's box
+--- !u!114 &658026201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658026161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
+  taskName: Collect Alanna's box
+--- !u!114 &658026202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658026161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
+  lines:
+  - There's one thing left.
+  - Her box. I've walked past it all week.
+  secondsPerLine: 4
+  waitUntilDone: 1
+  lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
+--- !u!114 &658026203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658026161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed2fb0921baa4ba5a70ad0297205d5c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SetObjectiveStep
+  objective: Go to work
+  delay: 2
 --- !u!1 &658392511
 GameObject:
   m_ObjectHideFlags: 0
@@ -41520,8 +41642,8 @@ MonoBehaviour:
   - dayName: Friday
     anomalies:
     - {fileID: 1503904356}
-    - {fileID: 910228604}
     - {fileID: 1978500654}
+    - {fileID: 910228604}
     requiredAnomaly: {fileID: 1503904356}
     useFixedOrder: 0
     optionalAnomaly: {fileID: 0}
