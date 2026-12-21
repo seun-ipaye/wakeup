@@ -2464,7 +2464,7 @@ MonoBehaviour:
   interactTarget: {fileID: 0}
   area: {fileID: 0}
   afterEvent: {fileID: 0}
-  delay: 0
+  delay: 7
   storyAnomaly: {fileID: 1698352663}
   startAnomaly: 1
   once: 1
@@ -4511,6 +4511,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7746927824541037661, guid: 1f9036ec905b920479091aca9ba81305, type: 3}
   m_PrefabInstance: {fileID: 827937011}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &130737146 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7118035566716258894, guid: 5de8d48dd9da4e54b81b1593782a32ff, type: 3}
+  m_PrefabInstance: {fileID: 1960261823}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &136663455
 GameObject:
   m_ObjectHideFlags: 0
@@ -4542,11 +4547,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1356131638}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &130737146 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -7118035566716258894, guid: 5de8d48dd9da4e54b81b1593782a32ff, type: 3}
-  m_PrefabInstance: {fileID: 1960261823}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &139679376 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1911377244283058, guid: 42b4aeb41b0d51c4b8ee872cf9776209, type: 3}
@@ -9295,6 +9295,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6373024375619505452, guid: 081f2939bbd06824caa8ec688bf739c5, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6373024375619505452, guid: 081f2939bbd06824caa8ec688bf739c5, type: 3}
+      propertyPath: m_RayTracingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6373024375619505452, guid: 081f2939bbd06824caa8ec688bf739c5, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11188,7 +11200,7 @@ MonoBehaviour:
   startAnomaly: 1
   once: 1
   order: 0
-  required: 0
+  required: 1
   freezePlayer: 0
   onStarted:
     m_PersistentCalls:
@@ -13607,6 +13619,7 @@ MonoBehaviour:
   afterEvent: {fileID: 0}
   delay: 0
   storyAnomaly: {fileID: 2005885923}
+  startAnomaly: 1
   once: 1
   order: 1
   required: 1
@@ -14326,7 +14339,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e0025e6bf07f467b9999ba1f440580b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayManager
-  testStartDay: 3
+  testStartDay: 2
   hasAnomaly: 0
   endCreditScene: EndCredit
   winScreenDelay: 4
@@ -25316,8 +25329,9 @@ MonoBehaviour:
   interactTarget: {fileID: 0}
   area: {fileID: 0}
   afterEvent: {fileID: 1491475227}
-  delay: 5
+  delay: 7
   storyAnomaly: {fileID: 0}
+  startAnomaly: 1
   once: 1
   order: 2
   required: 1
@@ -25370,6 +25384,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 0
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &671039089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25400,6 +25416,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 0
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!1 &674347872 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7151347217383751885, guid: 115bda826cb014b46a41c8b3f9feabd3, type: 3}
@@ -26423,6 +26441,62 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2031138203}
     m_Modifications:
+    - target: {fileID: 726400085483645731, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.11952763
+      objectReference: {fileID: 0}
+    - target: {fileID: 726400085483645731, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.17513724
+      objectReference: {fileID: 0}
+    - target: {fileID: 726400085483645731, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.16338953
+      objectReference: {fileID: 0}
+    - target: {fileID: 726400085483645731, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.001
+      objectReference: {fileID: 0}
+    - target: {fileID: 726400085483645731, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.108
+      objectReference: {fileID: 0}
+    - target: {fileID: 726400085483645731, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.025
+      objectReference: {fileID: 0}
+    - target: {fileID: 726400085483645731, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00007599516
+      objectReference: {fileID: 0}
+    - target: {fileID: 726400085483645731, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.000060594644
+      objectReference: {fileID: 0}
+    - target: {fileID: 726400085483645731, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.9989498
+      objectReference: {fileID: 0}
+    - target: {fileID: 726400085483645731, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.045818847
+      objectReference: {fileID: 0}
+    - target: {fileID: 726400085483645731, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 5.252
+      objectReference: {fileID: 0}
+    - target: {fileID: 726400085483645731, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -180.009
+      objectReference: {fileID: 0}
+    - target: {fileID: 726400085483645731, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -0.007
+      objectReference: {fileID: 0}
+    - target: {fileID: 3970117087088741447, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fa116cec5239b3f41bd69a95293a7f4a, type: 2}
     - target: {fileID: 8619810336792446185, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.4861002
@@ -26437,7 +26511,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8619810336792446185, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.16676998
+      value: -0.152
       objectReference: {fileID: 0}
     - target: {fileID: 8619810336792446185, guid: d2fdb08bf4ada3a468116aa81d86bba8, type: 3}
       propertyPath: m_LocalPosition.y
@@ -32019,6 +32093,7 @@ MonoBehaviour:
   afterEvent: {fileID: 1454923116}
   delay: 1
   storyAnomaly: {fileID: 0}
+  startAnomaly: 1
   once: 1
   order: 6
   required: 1
@@ -38102,6 +38177,7 @@ MonoBehaviour:
   afterEvent: {fileID: 671039087}
   delay: 2
   storyAnomaly: {fileID: 0}
+  startAnomaly: 1
   once: 1
   order: 3
   required: 1
@@ -56637,6 +56713,7 @@ MonoBehaviour:
   afterEvent: {fileID: 932933762}
   delay: 0
   storyAnomaly: {fileID: 0}
+  startAnomaly: 1
   once: 1
   order: 5
   required: 1
@@ -56665,6 +56742,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1454923118
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56724,6 +56803,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!4 &1454923122
 Transform:
   m_ObjectHideFlags: 0
@@ -57577,6 +57658,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 0
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1491475227
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57595,8 +57678,9 @@ MonoBehaviour:
   interactTarget: {fileID: 0}
   area: {fileID: 0}
   afterEvent: {fileID: 0}
-  delay: 5
+  delay: 7
   storyAnomaly: {fileID: 0}
+  startAnomaly: 1
   once: 1
   order: 0
   required: 1
@@ -57639,6 +57723,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 0
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1491475246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58242,6 +58328,7 @@ MonoBehaviour:
   afterEvent: {fileID: 932933762}
   delay: 0
   storyAnomaly: {fileID: 471936053}
+  startAnomaly: 1
   once: 1
   order: 4
   required: 1
@@ -58312,6 +58399,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1509957254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58342,6 +58431,8 @@ MonoBehaviour:
   secondsPerLine: 2
   waitUntilDone: 0
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!1 &1510441911
 GameObject:
   m_ObjectHideFlags: 0
@@ -59158,8 +59249,6 @@ GameObject:
   - component: {fileID: 1534448729}
   - component: {fileID: 1534448740}
   - component: {fileID: 1534448748}
-  - component: {fileID: 1534448739}
-  - component: {fileID: 1534448738}
   - component: {fileID: 1534448741}
   - component: {fileID: 1534448744}
   - component: {fileID: 1534448742}
@@ -59189,44 +59278,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1613007837}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1534448738
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1534448728}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - I dont think I can do this another three days...
-  secondsPerLine: 3
-  waitUntilDone: 1
-  lockPlayer: 0
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
---- !u!114 &1534448739
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1534448728}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - Ugh, its only Tuesday?
-  secondsPerLine: 4
-  waitUntilDone: 1
-  lockPlayer: 0
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
 --- !u!114 &1534448740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59245,7 +59296,7 @@ MonoBehaviour:
   interactTarget: {fileID: 0}
   area: {fileID: 0}
   afterEvent: {fileID: 0}
-  delay: 7
+  delay: 6
   storyAnomaly: {fileID: 60756541}
   startAnomaly: 1
   once: 1
@@ -60097,7 +60148,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 02187bcf362fa7e458a67db4aaa00ab1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.3466
+      value: -1.484
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 02187bcf362fa7e458a67db4aaa00ab1, type: 3}
       propertyPath: m_LocalPosition.z
@@ -74235,7 +74286,7 @@ MonoBehaviour:
   interactTarget: {fileID: 0}
   area: {fileID: 0}
   afterEvent: {fileID: 0}
-  delay: 0
+  delay: 7
   storyAnomaly: {fileID: 0}
   startAnomaly: 1
   once: 1
@@ -74531,7 +74582,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupItem
   prompt: Take mug
-  days: 02000000
+  days: 0100000002000000
   storyModeOnly: 1
 --- !u!1 &1946000030
 GameObject:
@@ -75035,7 +75086,7 @@ MonoBehaviour:
   interactTarget: {fileID: 0}
   area: {fileID: 0}
   afterEvent: {fileID: 0}
-  delay: 0
+  delay: 7
   storyAnomaly: {fileID: 0}
   startAnomaly: 1
   once: 1
@@ -75326,7 +75377,7 @@ MonoBehaviour:
   interactTarget: {fileID: 0}
   area: {fileID: 0}
   afterEvent: {fileID: 0}
-  delay: 0
+  delay: 7
   storyAnomaly: {fileID: 0}
   startAnomaly: 1
   once: 1
@@ -75506,7 +75557,7 @@ MonoBehaviour:
   interactTarget: {fileID: 0}
   area: {fileID: 0}
   afterEvent: {fileID: 0}
-  delay: 0
+  delay: 7
   storyAnomaly: {fileID: 0}
   startAnomaly: 1
   once: 1
@@ -81719,7 +81770,7 @@ MonoBehaviour:
   - speaker: Chris
     text: Alanna? Is that you?
   - speaker: Alanna
-    text: "Why didn\u2019t you drive me Chris.\r\n"
+    text: "Why didn\u2019t you drive me Chris?\r\n"
   - speaker: Chris
     text: "I\u2019m sorry, I didn\u2019t mean to sleep in again.\r\n"
   - speaker: Chris
@@ -81732,7 +81783,7 @@ MonoBehaviour:
     text: ...
   dialogueDuration: 4
   fadeStartLine: 1
-  fadeDuration: 16
+  fadeDuration: 10
 --- !u!1001 &2006331762
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -109380,6 +109431,5 @@ SceneRoots:
   - {fileID: 940784315}
   - {fileID: 1666688524}
   - {fileID: 2046921491}
- - {fileID: 2132325774}
-  - {fileID: 1603613703}
   - {fileID: 896442863}
+  - {fileID: 1603613703}
