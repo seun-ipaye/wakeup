@@ -221,6 +221,13 @@ public class AnomalyManager : MonoBehaviour
             day.anomalies[storySelectedAnomalyIndex] != null)
         {
             selectedAnomaly = day.anomalies[storySelectedAnomalyIndex];
+            selectedRequiredAnomaly = selectedAnomaly == day.requiredAnomaly;
+            hasAnomaly = true;
+            tier = selectedAnomaly.tier;
+            selectedAnomaly.Activate();
+
+            Debug.Log("(Story Mode) Retrying anomaly: " + selectedAnomaly.anomalyName);
+            return;
         }
 
         //no anomalies left

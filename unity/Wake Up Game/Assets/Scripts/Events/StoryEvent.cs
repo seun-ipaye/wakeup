@@ -46,6 +46,9 @@ public class StoryEvent : MonoBehaviour
     [Tooltip("The anomaly this event belongs to (leave empty if regular story events)")]
     public Anomaly storyAnomaly;
 
+    [Tooltip("Start the anomaly when this event runs. Untick to only use it as a condition, e.g. a morning event for the chase day")]
+    public bool startAnomaly = true;
+
     [Header("Rules")]
     [Tooltip("Only happen once per morning. Untick for events that can repeat")]
     public bool once = true;
@@ -139,7 +142,7 @@ public class StoryEvent : MonoBehaviour
     /// then runs each step on this object top to bottom
     public virtual IEnumerator Run()
     {
-        if (storyAnomaly != null)
+        if (storyAnomaly != null && startAnomaly)
             storyAnomaly.TriggerSequence();
 
         onStarted.Invoke();
