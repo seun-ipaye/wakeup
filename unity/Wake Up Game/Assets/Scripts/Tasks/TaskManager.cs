@@ -283,6 +283,15 @@ public class TaskManager : MonoBehaviour
         else today.Insert(index, task);
     }
 
+    public void RemoveTask(string taskName)
+    {
+        MorningTask task = Get(taskName);
+        if (task == null || task.IsComplete) return;
+
+        today.Remove(task);
+        AdvanceQueue();
+    }
+
     ///Reveals a task when called by a story event
     public void RevealedTask(string taskName)
     {
