@@ -93,7 +93,7 @@ public class PlayerController : MonoBehaviour
         if (Cursor.lockState == CursorLockMode.Locked && !SleepFader.Busy)
             Look(mouse.delta.ReadValue());
  
-        Move(keyboard);
+        Move(keyboard, !SleepFader.Busy);
     }
     
     /// smoothly turns the player and camera to face a point, e.g. an anomaly appearing behind him
@@ -151,14 +151,17 @@ public class PlayerController : MonoBehaviour
     }
     
     ///Moves the player using WASD and applies gravity through CharacterController
-    void Move(Keyboard keyboard)
+    void Move(Keyboard keyboard, bool canWalk)
     {
         Vector2 input = Vector2.zero;
-        if (keyboard.wKey.isPressed) input.y += 1f;
-        if (keyboard.sKey.isPressed) input.y -= 1f;
-        if (keyboard.dKey.isPressed) input.x += 1f;
-        if (keyboard.aKey.isPressed) input.x -= 1f;
-        input = Vector2.ClampMagnitude(input, 1f); 
+        if (canWalk)
+        {
+            if (keyboard.wKey.isPressed) input.y += 1f;
+            if (keyboard.sKey.isPressed) input.y -= 1f;
+            if (keyboard.dKey.isPressed) input.x += 1f;
+            if (keyboard.aKey.isPressed) input.x -= 1f;
+            input = Vector2.ClampMagnitude(input, 1f);
+        }
  
         Vector3 move = (transform.right * input.x + transform.forward * input.y) * walkSpeed;
  
