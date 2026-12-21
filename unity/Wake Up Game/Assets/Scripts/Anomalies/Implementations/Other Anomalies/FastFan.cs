@@ -12,6 +12,17 @@ public class FastFan : Anomaly
     ///how many times faster the fans spin while the anomaly is active
     public float speedMultiplier = 9f;
 
+    [Header("Fan Audio")]
+
+    [Tooltip("Audio scources belonging to the ceiling fans")]
+    public AudioSource[] fanSounds;
+
+    [Tooltip("Sound played when the fast fan anomaly is active")]
+    public AudioClip anomalySound;
+
+    private AudioClip[] normalSounds;
+    
+
     [Header("Shake")]
     ///parts that wobble while the fan spins fast (e.g. the rod). Leave empty for no shake
     public Transform[] shakeParts;
@@ -28,7 +39,7 @@ public class FastFan : Anomaly
 
     ///remember each fan's normal speed and each part's rotation so they can be restored
     void Awake()
-    {
+    {   
         normalSpeeds = new float[fans.Length];
         for (int i = 0; i < fans.Length; i++)
         {
@@ -42,6 +53,14 @@ public class FastFan : Anomaly
             if (shakeParts[i] != null)
                 normalRotations[i] = shakeParts[i].localRotation;
         }
+
+        normalSounds = new AudioClip[fanSounds.Length];
+
+        for (int i=0; i < fanSounds.Length; i++)
+        {
+            if (fanSounds[i] != null)
+                normalSounds[i] = fanSounds[i].clip;
+        }
     }
 
     ///if selected, spin the fans faster and start shaking
@@ -52,6 +71,17 @@ public class FastFan : Anomaly
         {
             if (fans[i] != null)
                 fans[i].rotationspeed = normalSpeeds[i] * speedMultiplier;
+        }
+
+        //changes the fan sounds to anomaly sound
+        for (int i =0; i < fanSounds.Length; i++)
+        {
+            if (fanSounds[i] != null && anomalySound != null)
+            {
+                fanSounds[i].Stop();
+                fanSounds[i].clip = anomalySound;
+                fanSounds[i].Play();
+            }
         }
     }
 
@@ -68,6 +98,18 @@ public class FastFan : Anomaly
         {
             if (shakeParts[i] != null)
                 shakeParts[i].localRotation = normalRotations[i];
+        }
+
+        for (int i = 0; i < fanSounds.Length; i++)
+        {
+            if (fanSounds[i] != null)
+            {
+                fanSounds[i].Stop();
+                fanSounds[i].clip = normalSounds[i];
+
+                if (normalSounds[i] != null)
+                    fanSounds[i].Play();
+            }
         }
     }
 
