@@ -9709,12 +9709,10 @@ MonoBehaviour:
     - Make coffee
     - Grab lunch
     - Grab keys
-    - Brush teeth
     manuallyRevealedTasks:
     - Make coffee
     - Grab lunch
     - Grab keys
-    - Brush teeth
   - day: 3
     taskNames:
     - Collect Laundry
@@ -10977,11 +10975,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StoryEvent
   days: 02000000
   trigger: 1
-  taskName: Brush teeth
+  taskName: Grab lunch
   interactTarget: {fileID: 0}
   area: {fileID: 0}
   afterEvent: {fileID: 0}
-  delay: 2
+  delay: 1
   storyAnomaly: {fileID: 226613716}
   startAnomaly: 1
   once: 1
@@ -14139,7 +14137,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e0025e6bf07f467b9999ba1f440580b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayManager
-  testStartDay: 0
+  testStartDay: 2
   hasAnomaly: 0
   endCreditScene: EndCredit
   winScreenDelay: 4
@@ -64428,7 +64426,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1534448728}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
   m_Name: 
@@ -79800,8 +79798,8 @@ MonoBehaviour:
   area: {fileID: 0}
   afterEvent: {fileID: 0}
   delay: 0.5
-  storyAnomaly: {fileID: 0}
-  startAnomaly: 1
+  storyAnomaly: {fileID: 60756541}
+  startAnomaly: 0
   once: 1
   order: 0
   required: 0
@@ -79841,10 +79839,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1946000050}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
+  m_Script: {fileID: 11500000, guid: bfa65a3729964707b2be7fe037aec370, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
+  m_EditorClassIdentifier: Assembly-CSharp::AddTaskStep
   taskName: Brush teeth
+  addFirst: 0
 --- !u!82 &1946000060
 AudioSource:
   m_ObjectHideFlags: 0
@@ -79955,7 +79954,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AddTaskStep
   taskName: Turn off TV
-  addFirst: 0
+  addFirst: 1
 --- !u!114 &1946000071
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79982,7 +79981,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AddTaskStep
   taskName: Unplug TV
-  addFirst: 0
+  addFirst: 1
 --- !u!114 &1946000073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -80163,7 +80162,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1946000100}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
   m_Name: 
