@@ -10411,7 +10411,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1087526823592395523, guid: cb011d3e851dd79499d8fbe7490394f0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.11577988
+      value: -0.182
       objectReference: {fileID: 0}
     - target: {fileID: 1087526823592395523, guid: cb011d3e851dd79499d8fbe7490394f0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -14372,6 +14372,10 @@ Transform:
   - {fileID: 2197219694285830233}
   - {fileID: 6999240984958600697}
   - {fileID: 7269970220715824123}
+  - {fileID: 1209394192}
+  - {fileID: 550689967}
+  - {fileID: 1666791836}
+  - {fileID: 1288003623}
   - {fileID: 1186934159}
   - {fileID: 4374407957832549739}
   - {fileID: 924065344139975045}
@@ -14573,62 +14577,71 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e0025e6bf07f467b9999ba1f440580b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayManager
-
   testStartDay: 3
-
   hasAnomaly: 0
   prologueBedAudio: {fileID: 0}
   wonAudio: {fileID: 8300000, guid: c7076ed632d48724bb49a2ae7e5b6372, type: 3}
   endCreditScene: EndCredit
-  winScreenDelay: 6
-  clockFrom: 9:00 PM
-  clockTo: 6:00 AM
+  winScreenDelay: 4
+  clockFrom: 6:00 AM
+  clockTo: 7:00 AM
   sundayClockFrom: 7:00 PM
   sundayClockTo: 8:00 PM
-  prologueBedMessage: "I better get some rest, I gotta be on time for work.\n "
-  wentToWorkMessage: 'I was able to make it to work on time and had a long, stressful
-    day.
+  prologueBedMessage: 'You crawl back into bed.
 
 
-    When my head hit the pillow I feel asleep instantly...
+    Tomorrow is Monday. You can''t
+    be late again.'
+  wentToWorkMessage: 'You went to work and had a long, stressful day.
 
 
-    The alarm
-    woke me up for the next day....'
-  missedAnomalyMessage: 'Ugh, I slept through the alarm again.
+    That
+    night you fell asleep the moment your head hit the pillow...
 
 
-    I do not think
-    I will get another chance...'
-  unfinishedTasksMessage: 'I rushed out the door unprepared for work,
+    ...and woke
+    up to your alarm again.'
+  missedAnomalyMessage: 'You slept through your alarm and missed work.
 
 
-    I do
-    not think I will get another chance...'
-  wonMessage: 'I made it, finally the weekend.
+    What
+    a dream...
 
 
-    (Alanna: It wasn''t your fault,
-    Chris.)'
-  escapedDreamMessage: 'Oh it was only a dream.
+    Back to Monday.'
+  unfinishedTasksMessage: 'You rushed out the door without finishing your morning
+    routine.
 
 
-    I drift off again...'
-  sleptOnNormalMorningMessage: 'I went back to sleep, but I wasn''t dreaming this
-    time.
+    The whole day fell apart from there.
 
 
-    I do not think I will get another chance...'
-  outOfRepeatsMessage: 'No matter how many times I close my eyes, I can''t seem to
-    wake up.
+    Back to Monday.'
+  wonMessage: 'You made it through the whole week.
 
 
-    I do not think I will get another chance...'
-  lateMessage: 'Shoot, I was late for work.
+    Finally, the weekend.'
+  escapedDreamMessage: 'It was only a dream.
 
 
-    I do not think I will get another
-    chance...'
+    You drift off again...'
+  sleptOnNormalMorningMessage: 'You went back to sleep... but you weren''t dreaming.
+
+
+    You
+    overslept and missed work.
+
+
+    Back to Monday.'
+  outOfRepeatsMessage: 'No matter how many times you close your eyes, you can''t
+    seem to wake up.
+
+
+    Back to Monday.'
+  lateMessage: 'You lost track of time and were late for work.
+
+
+    Back to Monday.'
 --- !u!4 &509730311
 Transform:
   m_ObjectHideFlags: 0
@@ -20798,6 +20811,76 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1001 &550689966
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 489568928}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8988405
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.1801
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.3900003
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -4.35
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.7250004
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.70708853
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071251
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90.003
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_Name
+      value: storage-box01 (2)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+--- !u!4 &550689967 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+  m_PrefabInstance: {fileID: 550689966}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &556698296
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24787,7 +24870,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 658026161}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
   m_Name: 
@@ -24795,7 +24878,7 @@ MonoBehaviour:
   lines:
   - Goodbye, Alanna.
   lineAudio:
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 28399f7918378574e89722a1ae7fb1bb, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -32410,9 +32493,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Maybe a coffee would help.
+  - A little bit of coffee should do the trick.
   lineAudio:
-  - {fileID: 8300000, guid: 2b4d367176fd4d54597364c1c693d800, type: 3}
+  - {fileID: 8300000, guid: 25ec533fd7842354e9d491733fbec975, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -47255,15 +47338,15 @@ MonoBehaviour:
     anomalies:
     - {fileID: 2005885923}
     - {fileID: 471936053}
-    requiredAnomaly: {fileID: 0}
+    requiredAnomaly: {fileID: 2005885923}
     useFixedOrder: 1
     optionalAnomaly: {fileID: 0}
     optionalAnomalyChance: 0.5
   - dayName: Thursday
     anomalies:
-    - {fileID: 78324700}
-    - {fileID: 1698352663}
     - {fileID: 1408023402}
+    - {fileID: 1698352663}
+    - {fileID: 78324700}
     requiredAnomaly: {fileID: 78324700}
     useFixedOrder: 0
     optionalAnomaly: {fileID: 0}
@@ -47271,8 +47354,8 @@ MonoBehaviour:
   - dayName: Friday
     anomalies:
     - {fileID: 1978500654}
-    - {fileID: 1503904356}
     - {fileID: 910228604}
+    - {fileID: 1503904356}
     requiredAnomaly: {fileID: 1503904356}
     useFixedOrder: 0
     optionalAnomaly: {fileID: 0}
@@ -49966,6 +50049,76 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1001 &1209394191
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 489568928}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8988405
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.1801
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.3900003
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -4.009
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.0429993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.70708853
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071251
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90.003
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_Name
+      value: storage-box01 (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+--- !u!4 &1209394192 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+  m_PrefabInstance: {fileID: 1209394191}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1210889845
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -51701,6 +51854,68 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3f8eda438d8aeab4d9223c5b53f5ef62, type: 3}
+--- !u!1001 &1288003622
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 489568928}
+    m_Modifications:
+    - target: {fileID: 8394904338518040909, guid: 76cf7700687e39f428287d6a9faf2c6a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.159
+      objectReference: {fileID: 0}
+    - target: {fileID: 8394904338518040909, guid: 76cf7700687e39f428287d6a9faf2c6a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.121
+      objectReference: {fileID: 0}
+    - target: {fileID: 8394904338518040909, guid: 76cf7700687e39f428287d6a9faf2c6a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.274
+      objectReference: {fileID: 0}
+    - target: {fileID: 8394904338518040909, guid: 76cf7700687e39f428287d6a9faf2c6a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7072323
+      objectReference: {fileID: 0}
+    - target: {fileID: 8394904338518040909, guid: 76cf7700687e39f428287d6a9faf2c6a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8394904338518040909, guid: 76cf7700687e39f428287d6a9faf2c6a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7069813
+      objectReference: {fileID: 0}
+    - target: {fileID: 8394904338518040909, guid: 76cf7700687e39f428287d6a9faf2c6a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8394904338518040909, guid: 76cf7700687e39f428287d6a9faf2c6a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8394904338518040909, guid: 76cf7700687e39f428287d6a9faf2c6a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -89.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 8394904338518040909, guid: 76cf7700687e39f428287d6a9faf2c6a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9208561237647997943, guid: 76cf7700687e39f428287d6a9faf2c6a, type: 3}
+      propertyPath: m_Name
+      value: books03 (2)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 76cf7700687e39f428287d6a9faf2c6a, type: 3}
+--- !u!4 &1288003623 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8394904338518040909, guid: 76cf7700687e39f428287d6a9faf2c6a, type: 3}
+  m_PrefabInstance: {fileID: 1288003622}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1288515535
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -68283,6 +68498,76 @@ Transform:
   - {fileID: 876394864}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1666791835
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 489568928}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8988405
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.1801
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.3900003
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -4.355
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.695999
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.70708853
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071251
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90.003
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+      propertyPath: m_Name
+      value: storage-box01 (3)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+--- !u!4 &1666791836 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0311a68f8d5387a44a257aec45dc1723, type: 3}
+  m_PrefabInstance: {fileID: 1666791835}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1669440024
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -70061,9 +70346,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Maybe a coffee would help.
+  - I could really use a coffee before heading to work.
   lineAudio:
-  - {fileID: 8300000, guid: 2b4d367176fd4d54597364c1c693d800, type: 3}
+  - {fileID: 8300000, guid: 18298eb04af996d4f9338d84610ce2b0, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -82066,14 +82351,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-
-
-  - Huh?
-  lineAudio:
-  - {fileID: 8300000, guid: 61e2488f17d75d44a8793d1b506bfafe, type: 3}
-
-  secondsPerLine: 3
+  lines: []
+  lineAudio: []
+  secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
   replayOn: {fileID: 0}
@@ -88784,6 +89064,7 @@ Transform:
   - {fileID: 415751535}
   - {fileID: 2039604670}
   - {fileID: 1795676013}
+  - {fileID: 2117256121}
   - {fileID: 737764011}
   - {fileID: 328588743}
   - {fileID: 2144805854}
@@ -95767,6 +96048,68 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1001 &2117256120
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2031138203}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 2b6e5649d2240344fa76c1c850a8ca99, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.335
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2b6e5649d2240344fa76c1c850a8ca99, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.666
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2b6e5649d2240344fa76c1c850a8ca99, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.974
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2b6e5649d2240344fa76c1c850a8ca99, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2b6e5649d2240344fa76c1c850a8ca99, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2b6e5649d2240344fa76c1c850a8ca99, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2b6e5649d2240344fa76c1c850a8ca99, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2b6e5649d2240344fa76c1c850a8ca99, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2b6e5649d2240344fa76c1c850a8ca99, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2b6e5649d2240344fa76c1c850a8ca99, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2b6e5649d2240344fa76c1c850a8ca99, type: 3}
+      propertyPath: m_Name
+      value: vase03 (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2b6e5649d2240344fa76c1c850a8ca99, type: 3}
+--- !u!4 &2117256121 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2b6e5649d2240344fa76c1c850a8ca99, type: 3}
+  m_PrefabInstance: {fileID: 2117256120}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2118186775
 GameObject:
   m_ObjectHideFlags: 0
@@ -103937,7 +104280,7 @@ Transform:
   m_GameObject: {fileID: 1491901851093350185}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.052, y: -0, z: -0}
+  m_LocalPosition: {x: -0.019, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
