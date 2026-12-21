@@ -12786,7 +12786,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e0025e6bf07f467b9999ba1f440580b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayManager
-  testStartDay: 4
+  testStartDay: 1
   hasAnomaly: 0
   endCreditScene: EndCredit
   winScreenDelay: 4
@@ -35718,20 +35718,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1001946099
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1001946033}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed2fb0921baa4ba5a70ad0297205d5c6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SetObjectiveStep
-  objective: Go to work
-  delay: 2
 --- !u!4 &1001946034
 Transform:
   m_ObjectHideFlags: 0
@@ -36267,6 +36253,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
   taskName: Put Away Her Toothbrush
+--- !u!114 &1001946099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001946033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed2fb0921baa4ba5a70ad0297205d5c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SetObjectiveStep
+  objective: Go to work
+  delay: 2
 --- !u!1001 &1004834066
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37669,6 +37669,8 @@ MonoBehaviour:
   - dayName: Thursday
     anomalies:
     - {fileID: 78324700}
+    - {fileID: 1698352663}
+    - {fileID: 1408023402}
     requiredAnomaly: {fileID: 78324700}
   - dayName: Friday
     anomalies:
@@ -51102,6 +51104,8 @@ MonoBehaviour:
   secondsPerLine: 2
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1446659371
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51122,6 +51126,7 @@ MonoBehaviour:
   afterEvent: {fileID: 0}
   delay: 0
   storyAnomaly: {fileID: 78324700}
+  startAnomaly: 1
   once: 1
   order: 0
   required: 0
@@ -51178,6 +51183,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1446659375
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57322,7 +57329,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3019568617730713240, guid: 5dd5a1ab6047d4848b7668734815016f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3667994811550271309, guid: 5dd5a1ab6047d4848b7668734815016f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -58181,6 +58188,8 @@ MonoBehaviour:
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!114 &1753389753
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58943,6 +58952,10 @@ PrefabInstance:
     - target: {fileID: 3019568617730713240, guid: 5dd5a1ab6047d4848b7668734815016f, type: 3}
       propertyPath: m_Name
       value: alannaKeys
+      objectReference: {fileID: 0}
+    - target: {fileID: 3019568617730713240, guid: 5dd5a1ab6047d4848b7668734815016f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3667994811550271309, guid: 5dd5a1ab6047d4848b7668734815016f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
