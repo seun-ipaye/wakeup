@@ -57,6 +57,10 @@ public class DayManager : MonoBehaviour
     /// set each morning by AnomalyManager
     [HideInInspector] public bool hasAnomaly;
 
+    [Header("Message Audio")]
+    public AudioClip prologueBedAudio;
+    public AudioClip wonAudio;
+
     [Header("Win")]
     public string endCreditScene = "EndCredit";
     public float winScreenDelay = 4f; 
@@ -211,7 +215,7 @@ public class DayManager : MonoBehaviour
 
         if (CurrentDay >= MaxDays)
         {
-            SleepFader.ShowMessage(wonMessage, stayBlack: true);
+            SleepFader.ShowMessage(wonMessage, true, wonAudio);
             Win();
             return;
         }
@@ -250,7 +254,7 @@ public class DayManager : MonoBehaviour
         ///Sunday: going to bed ends the prologue and starts Monday
         if (IsPrologue)
         {
-            SleepFader.ShowMessage(prologueBedMessage);
+            SleepFader.ShowMessage(prologueBedMessage, false, prologueBedAudio);
             NextDay();
             StartMorning();
             return;
