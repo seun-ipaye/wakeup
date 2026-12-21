@@ -8,11 +8,16 @@ using UnityEngine.InputSystem;
 /// </summary>
 
 public class ThoughtUI : MonoBehaviour
-{   
+{
     /// <summary>
     /// allows other scripts to access the ThoughtUI
     /// </summary>
     public static ThoughtUI Instance { get; private set; }
+
+    /// <summary>
+    /// Tracks the dialogue line current bring displayed
+    /// </summary>
+    public int CurrentDialogueLine { get; private set; }
 
     [Header("UI References")]
 
@@ -96,6 +101,7 @@ public class ThoughtUI : MonoBehaviour
     IEnumerator DisplayThought(string message, float duration)
     {
         IsShowing = true;
+        CurrentDialogueLine = 0;
 
         thoughtText.text = message;
         thoughtCanvas.gameObject.SetActive(true);
@@ -199,6 +205,7 @@ public class ThoughtUI : MonoBehaviour
         //display each dialogue line
         foreach (string message in messages)
         {
+            CurrentDialogueLine++;
             thoughtText.text = message;
             timer = 0f;
 

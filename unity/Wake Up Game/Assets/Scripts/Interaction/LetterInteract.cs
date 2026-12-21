@@ -66,7 +66,7 @@ public class LetterInteract : MonoBehaviour, InteractableInterface
             return;
 
         isReading = true;
-        isReading = true;
+        IsReading = true;
 
         //Selects the regualr of anomaly letter
         letterImage.sprite = isAnomaly ? anomalyLetter : normalLetter;
@@ -125,7 +125,7 @@ public class LetterInteract : MonoBehaviour, InteractableInterface
     void CloseLetter(bool notifyEvent = true)
     {
         isReading = false;
-        isReading = false;
+        IsReading = false;
 
         letterPanel.SetActive(false);
 
@@ -169,7 +169,7 @@ public class LetterInteract : MonoBehaviour, InteractableInterface
     void OnDisable()
     {
         if (isReading)
-            CloseLetter();
+            CloseLetter(false);
     }
 }
 
