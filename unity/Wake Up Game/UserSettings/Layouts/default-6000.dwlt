@@ -1370,9 +1370,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 0, y: 0, z: 0}
+    m_Target: {x: 8.123798, y: 0.48716432, z: -12.110597}
     speed: 2
-    m_Value: {x: -0.2765621, y: -0.30547798, z: -11.013671}
+    m_Value: {x: 7.8290033, y: 1.0870843, z: -11.392115}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1418,13 +1418,13 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-    m_Target: {x: -0.08717229, y: 0.89959055, z: -0.21045254, w: -0.3726226}
+    m_Target: {x: -0.14586626, y: -0.6343057, z: 0.12351145, w: -0.749129}
     speed: 2
-    m_Value: {x: 0.006351625, y: 0.97659177, z: -0.21625514, w: 0.0413435}
+    m_Value: {x: 0.12168961, y: 0.54064256, z: -0.07939293, w: 0.828648}
   m_Size:
-    m_Target: 10
+    m_Target: 2.3698816
     speed: 2
-    m_Value: 2.0372105
+    m_Value: 2.3698816
   m_Ortho:
     m_Target: 0
     speed: 2
@@ -1532,38 +1532,38 @@ MonoBehaviour:
       m_Data: 56790
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 57726
-    - m_Data: 57728
-    - m_Data: 57730
-    - m_Data: 57732
-    - m_Data: 57734
-    - m_Data: 57736
-    - m_Data: 57738
-    - m_Data: 57740
-    - m_Data: 57742
-    - m_Data: 57744
-    - m_Data: 57746
-    - m_Data: 57748
-    - m_Data: 57750
-    - m_Data: 57752
-    - m_Data: 57754
-    - m_Data: 57756
-    - m_Data: 57758
-    - m_Data: 57760
-    - m_Data: 57762
-    - m_Data: 57764
-    - m_Data: 57766
-    - m_Data: 57768
-    - m_Data: 57770
-    - m_Data: 57772
-    - m_Data: 57774
-    - m_Data: 57776
-    - m_Data: 57778
-    - m_Data: 57780
-    - m_Data: 57782
-    - m_Data: 57784
-    - m_Data: 57786
-    - m_Data: 57788
+    - m_Data: 57944
+    - m_Data: 57946
+    - m_Data: 57948
+    - m_Data: 57950
+    - m_Data: 57952
+    - m_Data: 57954
+    - m_Data: 57956
+    - m_Data: 57958
+    - m_Data: 57960
+    - m_Data: 57962
+    - m_Data: 57964
+    - m_Data: 57966
+    - m_Data: 57968
+    - m_Data: 57970
+    - m_Data: 57972
+    - m_Data: 57974
+    - m_Data: 57976
+    - m_Data: 57978
+    - m_Data: 57980
+    - m_Data: 57982
+    - m_Data: 57984
+    - m_Data: 57986
+    - m_Data: 57988
+    - m_Data: 57990
+    - m_Data: 57992
+    - m_Data: 57994
+    - m_Data: 57996
+    - m_Data: 57998
+    - m_Data: 58000
+    - m_Data: 58002
+    - m_Data: 58004
+    - m_Data: 58006
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1596,38 +1596,38 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 57726
-    - m_Data: 57728
-    - m_Data: 57730
-    - m_Data: 57732
-    - m_Data: 57734
-    - m_Data: 57736
-    - m_Data: 57738
-    - m_Data: 57740
-    - m_Data: 57742
-    - m_Data: 57744
-    - m_Data: 57746
-    - m_Data: 57748
-    - m_Data: 57750
-    - m_Data: 57752
-    - m_Data: 57754
-    - m_Data: 57756
-    - m_Data: 57758
-    - m_Data: 57760
-    - m_Data: 57762
-    - m_Data: 57764
-    - m_Data: 57766
-    - m_Data: 57768
-    - m_Data: 57770
-    - m_Data: 57772
-    - m_Data: 57774
-    - m_Data: 57776
-    - m_Data: 57778
-    - m_Data: 57780
-    - m_Data: 57782
-    - m_Data: 57784
-    - m_Data: 57786
-    - m_Data: 57788
+    - m_Data: 57944
+    - m_Data: 57946
+    - m_Data: 57948
+    - m_Data: 57950
+    - m_Data: 57952
+    - m_Data: 57954
+    - m_Data: 57956
+    - m_Data: 57958
+    - m_Data: 57960
+    - m_Data: 57962
+    - m_Data: 57964
+    - m_Data: 57966
+    - m_Data: 57968
+    - m_Data: 57970
+    - m_Data: 57972
+    - m_Data: 57974
+    - m_Data: 57976
+    - m_Data: 57978
+    - m_Data: 57980
+    - m_Data: 57982
+    - m_Data: 57984
+    - m_Data: 57986
+    - m_Data: 57988
+    - m_Data: 57990
+    - m_Data: 57992
+    - m_Data: 57994
+    - m_Data: 57996
+    - m_Data: 57998
+    - m_Data: 58000
+    - m_Data: 58002
+    - m_Data: 58004
+    - m_Data: 58006
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
