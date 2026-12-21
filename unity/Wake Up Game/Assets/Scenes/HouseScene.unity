@@ -1515,12 +1515,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - What the hell...?
-  - Who's that!!!
-  - No...no...this is not real. I must be dreaming....
-  - 'My therapist warned me about this. '
-  - 'She said I should just go back to bed... '
-  lineAudio: []
+  - Alanna, please! Just stop this!
+  - It's just a dream, Chris. Just a dream...
+  lineAudio:
+  - {fileID: 8300000, guid: f844e69b47d56f445bcf31952607efa1, type: 3}
+  - {fileID: 8300000, guid: 8678bba1b08c6414c9b2d6e26e9088ae, type: 3}
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 1
@@ -11150,8 +11149,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Huh?
-  - ... I don't remember leaving the TV on?
-  lineAudio: []
+  - ...I don't remember leaving the TV on.
+  lineAudio:
+  - {fileID: 8300000, guid: 61e2488f17d75d44a8793d1b506bfafe, type: 3}
+  - {fileID: 8300000, guid: 2c39cfafaa64caf4dab3c65b3b93f4f0, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -12332,8 +12333,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - I should leave for work..
-  lineAudio: []
+  - Time to get to work.
+  lineAudio:
+  - {fileID: 8300000, guid: 005c01fd31a73614095115537174f526, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -14270,7 +14272,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e0025e6bf07f467b9999ba1f440580b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayManager
-  testStartDay: 0
+  testStartDay: 3
   hasAnomaly: 0
   endCreditScene: EndCredit
   winScreenDelay: 4
@@ -24147,8 +24149,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - I should leave for work..
-  lineAudio: []
+  - Time to get to work.
+  lineAudio:
+  - {fileID: 8300000, guid: 005c01fd31a73614095115537174f526, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -24287,8 +24290,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - "Friday\u2026 last day of the week."
-  - Just get through today.
+  - Finally...Friday. I made it somehow.
   lineAudio: []
   secondsPerLine: 4
   waitUntilDone: 1
@@ -24381,8 +24383,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - It's lighter than I thought it would be.
-  - I'm ready, Alanna.
+  - Moving on doesn't mean I didn't care. I promise.
+  - I love you, Alanna.
   lineAudio: []
   secondsPerLine: 3
   waitUntilDone: 1
@@ -24438,7 +24440,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 658026161}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
   m_Name: 
@@ -24867,7 +24869,9 @@ MonoBehaviour:
   lines:
   - My car alarm?
   - Is someone breaking into my car?
-  lineAudio: []
+  lineAudio:
+  - {fileID: 8300000, guid: 355a372cccb405b49889df18c8091a1f, type: 3}
+  - {fileID: 8300000, guid: ed7d668f241e0264db70b45f9b0651bd, type: 3}
   secondsPerLine: 2
   waitUntilDone: 1
   lockPlayer: 1
@@ -24987,16 +24991,16 @@ GameObject:
   - component: {fileID: 671039090}
   - component: {fileID: 671039089}
   - component: {fileID: 671039086}
-  - component: {fileID: 671039085}
   - component: {fileID: 671039084}
   - component: {fileID: 671039083}
   - component: {fileID: 671039082}
   - component: {fileID: 671039081}
   - component: {fileID: 671039080}
-  - component: {fileID: 671039079}
   - component: {fileID: 671039078}
   - component: {fileID: 671039077}
   - component: {fileID: 671039076}
+  - component: {fileID: 671039085}
+  - component: {fileID: 671039079}
   - component: {fileID: 671039075}
   m_Layer: 0
   m_Name: WednesdayLaundryMorning
@@ -25263,8 +25267,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Halfway there, it's Wednesday.
-  lineAudio: []
+  - Halfway there, it's... Wednesday.
+  lineAudio:
+  - {fileID: 8300000, guid: 4d8e1a6a21d84de478efe3a9bea810c5, type: 3}
   secondsPerLine: 4
   waitUntilDone: 0
   lockPlayer: 0
@@ -25296,8 +25301,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - I really need to get laundry done...it's been a while since...
-  lineAudio: []
+  - I really need to get laundry done. It's been a while since...
+  lineAudio:
+  - {fileID: 8300000, guid: 6e646cc80dca5ce41a5842766a3eb42a, type: 3}
   secondsPerLine: 4
   waitUntilDone: 0
   lockPlayer: 0
@@ -32004,10 +32010,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Someone's at the window.
-  - ...Alanna?
-  - No. I'm still dreaming. Back to bed.
-  lineAudio: []
+  - Who's there?!
+  lineAudio:
+  - {fileID: 8300000, guid: 64a75f2dde55990468b9a502ccd30bd9, type: 3}
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 1
@@ -32403,8 +32408,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - I could really use a coffee before heading to work
-  lineAudio: []
+  - Maybe a coffee would help.
+  lineAudio:
+  - {fileID: 8300000, guid: 2b4d367176fd4d54597364c1c693d800, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -32503,8 +32509,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Okay...I need to be on time this week...
-  lineAudio: []
+  - Okay...I need to be there on time.
+  lineAudio:
+  - {fileID: 8300000, guid: b8525e6e54675ad49a56ea7dfe793f5c, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -36386,12 +36393,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - What the hell...?
-  - Who's that!!!
-  - No...no...this is not real. I must be dreaming....
-  - 'My therapist warned me about this. '
-  - 'She said I should just go back to bed... '
-  lineAudio: []
+  - What is that?!
+  - Maybe this is what my therapist was talking about!
+  - Maybe I'm still dreaming?
+  lineAudio:
+  - {fileID: 8300000, guid: 731b0bbe099304749a6d921dbedd60d3, type: 3}
+  - {fileID: 8300000, guid: 154948786bf1c6d4c9e9e80d29335625, type: 3}
+  - {fileID: 8300000, guid: da7b30ce4bdaa3b4c848549f7b4e3109, type: 3}
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 1
@@ -36994,7 +37002,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Another day gone. It ust feels like all I do is sleep nowadays.
+  - Another day gone. It just feels like all I do is sleep nowadays.
   - ...and all those dreams...
   lineAudio:
   - {fileID: 8300000, guid: 2c3fbb57f87d0dc4ca9da82bd9783edf, type: 3}
@@ -44915,8 +44923,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - I should leave for work..
-  lineAudio: []
+  - I better head out.
+  lineAudio:
+  - {fileID: 8300000, guid: b35a9eac08400de47a9be63439e0a3b2, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -44949,7 +44958,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - ...
-  lineAudio: []
+  lineAudio:
+  - {fileID: 8300000, guid: c9ea431cf7f91d54788d2149252d0ecd, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -45023,9 +45033,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - "I don't know why I still have this...it's been so long...\t\t"
-  - I guess I just was not ready...
-  lineAudio: []
+  - "I don't know why I still have this.\t"
+  - ...I guess I just wasn't ready.
+  lineAudio:
+  - {fileID: 8300000, guid: 3a74da0befe0ea74b936139d3bdd670a, type: 3}
+  - {fileID: 8300000, guid: ef8722b12789ef54299c64d7d7ac2301, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -45086,9 +45098,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - I remember when we took this....
-  - It feels like only yesterday....
-  lineAudio: []
+  - I remember when we took this...It still feels like yesterday.
+  lineAudio:
+  - {fileID: 8300000, guid: 24bad280b2bac1040abaab4f34a8693d, type: 3}
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -45149,10 +45161,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - I still have some time before work.
-  - Maybe I should start tidying up the bedroom.
-  - ...I've been putting it off for awhile...
-  lineAudio: []
+  - Looks like I still have some time before work.
+  - Maybe I should start tidying up the room.
+  - ...I have been putting it off for quite some time now...
+  lineAudio:
+  - {fileID: 8300000, guid: dea512d2bfc8db6419b8ecff0b14d21b, type: 3}
+  - {fileID: 8300000, guid: dbe0b950d151bfb4889a4288ab5b432e, type: 3}
+  - {fileID: 8300000, guid: 57e63cc0e6f046e4f8ff22e2a3cc3886, type: 3}
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -45292,9 +45307,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Thank God it was just a dream.
-  - I'll have to be careful that what i see isn't just in my head.
-  - I should get ready for work.
-  lineAudio: []
+  - I'll have to be more careful. Some things really are just in my head.
+  - I should probably get ready for work.
+  lineAudio:
+  - {fileID: 8300000, guid: 637ba87ef174e584cb4cfb1e3b0a729c, type: 3}
+  - {fileID: 8300000, guid: c0a689eb9243dac4298f13e2cca78eb6, type: 3}
+  - {fileID: 8300000, guid: c4cb08f39347d444d983459d17a14850, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -51619,6 +51637,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 580325590157701244, guid: 22e27d19edfb49d197fba0befbe5eec8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1303635752}
+    - targetCorrespondingSourceObject: {fileID: 580325590157701244, guid: 22e27d19edfb49d197fba0befbe5eec8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1303635754}
   m_SourcePrefab: {fileID: 100100000, guid: 22e27d19edfb49d197fba0befbe5eec8, type: 3}
 --- !u!4 &1303635750 stripped
 Transform:
@@ -51638,7 +51659,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: c0bc0d12eb3899645a31f9807667f413, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.15
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -51683,6 +51704,103 @@ AudioSource:
     - serializedVersion: 3
       time: 0
       value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!82 &1303635754
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 79859407}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: d8c1224512f19fa4e8c91e802c9a66f4, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.7
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -62021,8 +62139,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - "I\u2019ll have to find time to write back\u2026"
-  lineAudio: []
+  - "I\u2019ll have to find time to write back."
+  lineAudio:
+  - {fileID: 8300000, guid: c06ed4186eed2d84b99b7e948cc53db6, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -62083,8 +62202,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - "Another letter? Wait. I must\u2019ve imagined the last one\u2026"
-  lineAudio: []
+  - "Another letter? Wait, I must\u2019ve imagined the last one\u2026"
+  lineAudio:
+  - {fileID: 8300000, guid: e318459e46d9c71469cb1d62b619fcae, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -62940,7 +63060,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Halfway there, it's Wednesday.
-  lineAudio: []
+  lineAudio:
+  - {fileID: 8300000, guid: 4d8e1a6a21d84de478efe3a9bea810c5, type: 3}
   secondsPerLine: 4
   waitUntilDone: 0
   lockPlayer: 0
@@ -63006,7 +63127,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - I really need to get laundry done...it's been a while since...
-  lineAudio: []
+  lineAudio:
+  - {fileID: 8300000, guid: 6e646cc80dca5ce41a5842766a3eb42a, type: 3}
   secondsPerLine: 4
   waitUntilDone: 0
   lockPlayer: 0
@@ -63683,7 +63805,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - A letter? From who?
-  lineAudio: []
+  lineAudio:
+  - {fileID: 8300000, guid: 39201ba463c169542ae2e2f3a94a4704, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -63709,7 +63832,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1509957247}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
   m_Name: 
@@ -79513,14 +79636,15 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1946000001}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - The phone's blinking again... someone left a message.
-  lineAudio: []
+  - Is that my phone going off downstairs? I should probably go check it out.
+  lineAudio:
+  - {fileID: 8300000, guid: 7798982ae6aaeeb40adb814a50a54291, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -79578,9 +79702,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - "I\u2019ll call you back when I have time, after work maybe?"
-  - Maybe..
-  lineAudio: []
+  - "I\u2019ll call you back...when I have time. After work maybe?"
+  - Maybe...
+  lineAudio:
+  - {fileID: 8300000, guid: 6016fcb40b964234bb53659961e9c483, type: 3}
+  - {fileID: 8300000, guid: 141ccce3f1b6fd246bde7e6477fde9dc, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -80025,8 +80151,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Annnd I forgot to brush my teeth..
-  lineAudio: []
+  - Annnd I forgot to brush my teeth.
+  lineAudio:
+  - {fileID: 8300000, guid: 0c6c44b3c9b6a804d971e9896cea04aa, type: 3}
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -80209,8 +80336,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - "What\u2026?"
-  lineAudio: []
+  - Oh...
+  lineAudio:
+  - {fileID: 8300000, guid: 10cbbe1fc34760242b9411f5ad6bb393, type: 3}
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -80324,9 +80452,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Ugh, its only Tuesday?
-  - "I don't think I can do this another three days\u2026not without coffee at least"
-  lineAudio: []
+  - Its only Tuesday?
+  - "I don't think I can do another three days\u2026not without a coffee at least."
+  lineAudio:
+  - {fileID: 8300000, guid: cd100f73c85ec204e9e27186e1926ba4, type: 3}
+  - {fileID: 8300000, guid: e7d5bf1c4dbea3740bf08524e89bf675, type: 3}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 0
@@ -80384,8 +80514,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Wait what?
-  lineAudio: []
+  - Wait, what?
+  lineAudio:
+  - {fileID: 8300000, guid: 5d29cd31a86f4cb48885a197113a566e, type: 3}
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 0
@@ -80676,14 +80807,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - 'Towing Guy: Hey there, is this.. Chris?'
-  - 'Chris: Yes thats me'
+  - 'Chris: Yeah, that''s thats me.'
   - 'Towing Guy: Hey man, I was just calling to tell you the insurance company is
     deeming the car a total loss,'
   - "so you\u2019ll have to come clean out that car this Saturday."
   - "If there's anything you want you\u2019ll have to get it then."
-  - 'Chris: Of course, Uhm. Thanks for letting me know.'
+  - 'Chris: Yeah, of course. Thanks for letting me know.'
   - 'Towing Guy: No problem Chris, see you Saturday.'
-  lineAudio: []
+  lineAudio:
+  - {fileID: 0}
+  - {fileID: 8300000, guid: acedc3e135e9b994e9fa8bb647d3cfa1, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 8300000, guid: e444a3a82984a1b47b7569c8cb299af5, type: 3}
+  - {fileID: 0}
   secondsPerLine: 4
   waitUntilDone: 1
   lockPlayer: 1
@@ -80960,10 +81098,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
-  - Toy cars? I don't own any.
-  - It's the accident. It's her accident.
-  - This isn't real. I need to go back to bed.
-  lineAudio: []
+  - What kind of sick joke for a dream?!
+  lineAudio:
+  - {fileID: 8300000, guid: 037ca26cd99881741830b04f50a08946, type: 3}
   secondsPerLine: 3
   waitUntilDone: 1
   lockPlayer: 1
@@ -81614,14 +81751,7 @@ GameObject:
   - component: {fileID: 1972216529}
   - component: {fileID: 1972216530}
   - component: {fileID: 1972216528}
-  - component: {fileID: 1972216527}
-  - component: {fileID: 1972216526}
-  - component: {fileID: 1972216525}
-  - component: {fileID: 1972216524}
-  - component: {fileID: 1972216523}
-  - component: {fileID: 1972216522}
-  - component: {fileID: 1972216521}
-  - component: {fileID: 1972216520}
+  - component: {fileID: 1972216531}
   m_Layer: 0
   m_Name: ThursdayAnomalyMorning (walls)
   m_TagString: Untagged
@@ -81644,125 +81774,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1427451280}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1972216520
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1972216518}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Make Coffee
---- !u!114 &1972216521
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1972216518}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - I could really use a coffee before heading to work
-  lineAudio: []
-  secondsPerLine: 4
-  waitUntilDone: 1
-  lockPlayer: 1
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
---- !u!114 &1972216522
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1972216518}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
-  taskName: Brush Teeth
---- !u!114 &1972216523
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1972216518}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1834207a9bf784256a1ef4f7d39cc0aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaitForInteractStep
-  target: {fileID: 3775149457416857925}
-  prompt: Brush Teeth
---- !u!114 &1972216524
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1972216518}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: Brush Teeth
---- !u!114 &1972216525
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1972216518}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f2f40fd91a86484cb7c0e5f03aa8839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompleteTaskStep
-  taskName: Get dressed
---- !u!114 &1972216526
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1972216518}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93beaa281da3aa94395f1d9523761c9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShowTaskStep
-  taskName: TurnOffTV
---- !u!114 &1972216527
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1972216518}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
-  lines:
-  - ... I don't remember leaving the TV on?
-  lineAudio: []
-  secondsPerLine: 3
-  waitUntilDone: 1
-  lockPlayer: 0
-  replayOn: {fileID: 0}
-  replayPrompt: Read again
 --- !u!114 &1972216528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81770,14 +81781,15 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1972216518}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
   lines:
   - Huh?
-  lineAudio: []
+  lineAudio:
+  - {fileID: 8300000, guid: 61e2488f17d75d44a8793d1b506bfafe, type: 3}
   secondsPerLine: 1.5
   waitUntilDone: 1
   lockPlayer: 0
@@ -81828,8 +81840,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SetActiveStep
   objects:
-  - {fileID: 0}
+  - {fileID: 1551832824}
   active: 1
+--- !u!114 &1972216531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1972216518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b8077e0afb6a41bfa29aa385cf848bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThoughtStep
+  lines:
+  - Woah... This can't be real.
+  lineAudio:
+  - {fileID: 8300000, guid: cb9fe74314f31de4a9af478d83e68736, type: 3}
+  secondsPerLine: 4
+  waitUntilDone: 1
+  lockPlayer: 0
+  replayOn: {fileID: 0}
+  replayPrompt: Read again
 --- !u!1 &1978500652
 GameObject:
   m_ObjectHideFlags: 0
@@ -87356,18 +87389,24 @@ MonoBehaviour:
   dialogueLines:
   - speaker: Chris
     text: Alanna? Is that you?
+    audio: {fileID: 8300000, guid: 43fb86d68ed2d094183479da81574e60, type: 3}
   - speaker: Alanna
     text: "Why didn\u2019t you drive me Chris?\r\n"
+    audio: {fileID: 0}
   - speaker: Chris
     text: "I\u2019m sorry, I didn\u2019t mean to sleep in again.\r\n"
+    audio: {fileID: 8300000, guid: 8d07c33ca1f2b7c43878e7770507a189, type: 3}
   - speaker: Chris
     text: 'Are you here to haunt me or something?
 
 '
+    audio: {fileID: 8300000, guid: be66e12c6eeb81a4f9cc2c5b930405be, type: 3}
   - speaker: Chris
-    text: "Please I can\u2019t do this Alanna\u2026\r\n"
+    text: "Please, Alanna. I can\u2019t do this\u2026\r\n"
+    audio: {fileID: 8300000, guid: f64dff4c139df7e4aa03f05544ee6c02, type: 3}
   - speaker: Chris
     text: ...
+    audio: {fileID: 8300000, guid: b35a9eac08400de47a9be63439e0a3b2, type: 3}
   dialogueDuration: 4
   fadeStartLine: 1
   fadeDuration: 10

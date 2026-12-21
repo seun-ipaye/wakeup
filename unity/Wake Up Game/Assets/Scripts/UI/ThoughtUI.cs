@@ -109,7 +109,7 @@ public class ThoughtUI : MonoBehaviour
 
         // Play audio
         if (audioClip != null && dialogueAudioSource != null)
-            dialogueAudioSource.PlayOneShot(audioClip);
+            dialogueAudioSource.PlayOneShot(audioClip, 2f);
 
         // Display thought until duration or audio finishes, unless E is pressed
         timer = 0f;
