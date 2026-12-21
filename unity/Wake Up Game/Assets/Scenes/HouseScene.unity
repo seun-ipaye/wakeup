@@ -14125,7 +14125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e0025e6bf07f467b9999ba1f440580b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayManager
-  testStartDay: 0
+  testStartDay: 5
   hasAnomaly: 0
   endCreditScene: EndCredit
   winScreenDelay: 4
@@ -31782,7 +31782,6 @@ GameObject:
   - component: {fileID: 740324560}
   - component: {fileID: 740324559}
   - component: {fileID: 740324558}
-  - component: {fileID: 740324557}
   - component: {fileID: 740324556}
   m_Layer: 0
   m_Name: FridayAnomalyMorning (Window)
@@ -31821,21 +31820,6 @@ MonoBehaviour:
   objects:
   - {fileID: 657263059}
   active: 1
---- !u!114 &740324557
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 740324554}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fb1f89c689d94b7aa389e5d16cf74c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SetActiveStep
-  objects:
-  - {fileID: 843901562}
-  active: 0
 --- !u!114 &740324558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35210,7 +35194,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -46680,8 +46664,6 @@ MonoBehaviour:
   - dayName: Friday
     anomalies:
     - {fileID: 1978500654}
-    - {fileID: 1503904356}
-    - {fileID: 910228604}
     requiredAnomaly: {fileID: 1503904356}
     useFixedOrder: 0
     optionalAnomaly: {fileID: 0}
