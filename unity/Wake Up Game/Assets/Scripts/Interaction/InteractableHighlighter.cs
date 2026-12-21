@@ -44,33 +44,41 @@ public class InteractableHighlighter : MonoBehaviour
             FindObjectsInactive.Exclude,
             FindObjectsSortMode.None);
 
+        // check task targets
         foreach (MonoBehaviour obj in objects)
         {
             if (obj.isActiveAndEnabled &&
                 obj is InteractableInterface interactable &&
-                interactable.CanInteract)
-
+                obj is TaskInteractable taskObject &&
+                interactable.CanInteract &&
+                TaskManager.Instance != null &&
+                TaskManager.Instance.IsActive(taskObject.taskName))
             {
-                Renderer[] renderers =
-                    obj.GetComponentsInChildren<Renderer>();
-
-                foreach (Renderer renderer in renderers)
-                {
-                    //Ignore Objest outside the highlight distance
-                    if (renderer.bounds.SqrDistance(player.position)
-                        > highlightDistance * highlightDistance)
-                        continue;
-                    availableObjects.Add(renderer);
-
-                    if (!highlightedObjects.Contains(renderer))
-                    {
-                        ApplyHighlight(renderer);
-                    }
-                }
+                AddTargetRenderers(obj.gameObject, availableObjects);
+            }
+            else if (obj.isActiveAndEnabled &&
+                     obj is PickupItem pickupItem &&
+                     pickupItem.CanInteract)
+            {
+                AddTargetRenderers(obj.gameObject, availableObjects);
             }
         }
 
-        ///Find objects that are no longer interactable
+        // check event targets currently waiting for interaction
+        WaitForInteractStep[] eventSteps =
+            FindObjectsByType<WaitForInteractStep>(
+                FindObjectsInactive.Exclude,
+                FindObjectsSortMode.None);
+
+        foreach (WaitForInteractStep step in eventSteps)
+        {
+            if (step.IsWaiting && step.target != null)
+            {
+                AddTargetRenderers(step.target, availableObjects);
+            }
+        }
+
+        // get objects that are no longer available
         List<Renderer> removeList = new();
 
         foreach (Renderer renderer in highlightedObjects)
@@ -83,28 +91,48 @@ public class InteractableHighlighter : MonoBehaviour
             }
         }
 
-        ///Remove unavailable objects from the dictionary
+        // remove unavailable objects from list
         foreach (Renderer renderer in removeList)
         {
             highlightedObjects.Remove(renderer);
         }
     }
 
-        ///Adds the interactable outline rendering layer
-        void ApplyHighlight(Renderer renderer)
+    ///Adds renderers of a target if within highlighting distance
+    void AddTargetRenderers(GameObject target, HashSet<Renderer> availableObjects)
+    {
+        Renderer[] renderers = target.GetComponentsInChildren<Renderer>();
+
+        foreach (Renderer renderer in renderers)
         {
+            // ignore objects outside highlight distance
+            if (renderer.bounds.SqrDistance(player.position) > highlightDistance * highlightDistance)
+                continue;
+
+            availableObjects.Add(renderer);
+
+            if (!highlightedObjects.Contains(renderer))
+            {
+                ApplyHighlight(renderer);
+            }
+        }
+    }
+
+    ///Adds the interactable outline rendering layer
+    void ApplyHighlight(Renderer renderer)
+    {
         renderer.renderingLayerMask |= outlineLayer;
 
         highlightedObjects.Add(renderer);
-        }
+    }
 
-        //Removes the interactable outline rendering layer
-        void RestoreHighlight(Renderer renderer)
-        {
-            if (renderer == null)
-                return;
+    //Removes the interactable outline rendering layer
+    void RestoreHighlight(Renderer renderer)
+    {
+        if (renderer == null)
+            return;
         renderer.renderingLayerMask &= ~outlineLayer;
-        }
+    }
 
     ///stope scanning and removes highlights
     void OnDisable()

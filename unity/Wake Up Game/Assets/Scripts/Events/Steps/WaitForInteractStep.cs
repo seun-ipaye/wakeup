@@ -15,11 +15,21 @@ public class WaitForInteractStep : EventStep
 
     private bool done;
 
+    public bool IsWaiting { get; private set; }
+
     public override IEnumerator Run(StoryEvent owner)
     {
         if (target == null || EventManager.Instance == null) yield break;
 
         EventInteractable interactable = target.GetComponentInParent<EventInteractable>();
+
+        ///a target with nothing to press (e.g. just a mesh) would wait forever, so give it a prompt
+        if (interactable == null && target.GetComponentInParent<InteractableInterface>() == null)
+        {
+            interactable = target.AddComponent<EventInteractable>();
+            interactable.prompt = string.IsNullOrWhiteSpace(prompt) ? "Inspect" : prompt;
+        }
+
         if (interactable != null)
         {
             if (!string.IsNullOrWhiteSpace(prompt)) interactable.prompt = prompt;
@@ -27,10 +37,14 @@ public class WaitForInteractStep : EventStep
         }
 
         done = false;
+        IsWaiting = true;
+
         EventManager.Instance.Interacted += OnInteracted;
 
         while (!done)
             yield return null;
+
+        IsWaiting = false;
 
         if (EventManager.Instance != null)
             EventManager.Instance.Interacted -= OnInteracted;

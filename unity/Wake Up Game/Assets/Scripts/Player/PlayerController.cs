@@ -93,6 +93,42 @@ public class PlayerController : MonoBehaviour
         Move(keyboard);
     }
     
+    /// smoothly turns the player and camera to face a point, e.g. an anomaly appearing behind him
+    public void LookAt(Vector3 point, float duration = 0.6f)
+    {
+        if (turning != null) StopCoroutine(turning);
+        turning = StartCoroutine(TurnTowards(point, duration));
+    }
+
+    private Coroutine turning;
+
+    System.Collections.IEnumerator TurnTowards(Vector3 point, float duration)
+    {
+        Vector3 flat = point - transform.position;
+        flat.y = 0f;
+        if (flat.sqrMagnitude < 0.001f) yield break;
+
+        Quaternion startYaw = transform.rotation;
+        Quaternion endYaw = Quaternion.LookRotation(flat);
+
+        Vector3 fromCamera = point - playerCamera.transform.position;
+        float startPitch = pitch;
+        float endPitch = Mathf.Clamp(-Mathf.Atan2(fromCamera.y, flat.magnitude) * Mathf.Rad2Deg, -maxPitch, maxPitch);
+
+        for (float t = 0f; t < 1f; t += Time.deltaTime / Mathf.Max(duration, 0.01f))
+        {
+            float s = Mathf.SmoothStep(0f, 1f, t);
+            transform.rotation = Quaternion.Slerp(startYaw, endYaw, s);
+            pitch = Mathf.Lerp(startPitch, endPitch, s);
+            playerCamera.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+            yield return null;
+        }
+
+        transform.rotation = endYaw;
+        pitch = endPitch;
+        playerCamera.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+    }
+
     ///Rotates the player horizontally and camera vertically based on mouse movement
     void Look(Vector2 delta)
     {
