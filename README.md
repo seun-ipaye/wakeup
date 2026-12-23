@@ -5,10 +5,15 @@ A COMP3770 Game Development Project from University of Windsor
 
 [Game Website GitHub Repo](https://github.com/EmilyLynne77/wakeup_game-card)
 
-## Game Design Document, Technical Design Document, & SharePoint
-[GDD File](https://uwin365.sharepoint.com/:b:/r/sites/COMP3770-1-R-2026F-Game07/Shared%20Documents/GDD_WakeUp_M3.pdf?d=wa50cc061307548509b58fe50138acb1c&csf=1&web=1&e=y0C78Z)
+## Download the Game
 
-[TDD File](https://uwin365.sharepoint.com/:b:/r/sites/COMP3770-1-R-2026F-Game07/Shared%20Documents/TDD_WakeUp_M3.pdf?d=w009acef50d6447aaa76ea8472bf1c3b2&csf=1&web=1&e=8Wkp5j)
+Download the latest build here:
+[Wake Up!](https://github.com/seun-ipaye/wakeup/releases/tag/v1.0.0)
+
+## Game Design Document, Technical Design Document, & SharePoint
+[GDD File](https://uwin365.sharepoint.com/:b:/r/sites/COMP3770-1-R-2026F-Game07/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FCOMP3770%2D1%2DR%2D2026F%2DGame07%2FShared%20Documents%2FGame07%20%2D%20Final%20Submission%2FCOMP%203770%20%2D%20Milestone%205%20%2D%20GDD%2Epdf&parent=%2Fsites%2FCOMP3770%2D1%2DR%2D2026F%2DGame07%2FShared%20Documents%2FGame07%20%2D%20Final%20Submission&p=true&share=cQqD7c%2D2qRpxQp0YkavwNT32EgUB74Kmq65%5F%2DdhHo6XSF1KOSw)
+
+[TDD File](https://uwin365.sharepoint.com/:b:/r/sites/COMP3770-1-R-2026F-Game07/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FCOMP3770%2D1%2DR%2D2026F%2DGame07%2FShared%20Documents%2FGame07%20%2D%20Final%20Submission%2FCOMP3770%20%2D%20M5%20%2D%20TDD%2Epdf&parent=%2Fsites%2FCOMP3770%2D1%2DR%2D2026F%2DGame07%2FShared%20Documents%2FGame07%20%2D%20Final%20Submission&p=true&share=cQp%5Fha5llEbvRrdftKBRS6JFEgUBLoS%2DMzhk5ZcH2ceNQBMb5w)
 
 [SharePoint](https://uwin365.sharepoint.com/sites/COMP3770-1-R-2026F-Game07/Shared%20Documents/)
 
