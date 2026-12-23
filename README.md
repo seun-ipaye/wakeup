@@ -10,6 +10,12 @@ A COMP3770 Game Development Project from University of Windsor
 Download the latest build here:
 [Wake Up!](https://github.com/seun-ipaye/wakeup/releases/tag/v1.0.0)
 
+**Installation and Running:**
+- Download the Wake Up.zip file attached in the above link.
+- Extract the ZIP file.
+- Open the extracted folder.
+- Run the Wake Up Game.exe executable to start the game.
+
 ## Game Design Document, Technical Design Document, & SharePoint
 [GDD File](https://uwin365.sharepoint.com/:b:/r/sites/COMP3770-1-R-2026F-Game07/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FCOMP3770%2D1%2DR%2D2026F%2DGame07%2FShared%20Documents%2FGame07%20%2D%20Final%20Submission%2FCOMP%203770%20%2D%20Milestone%205%20%2D%20GDD%2Epdf&parent=%2Fsites%2FCOMP3770%2D1%2DR%2D2026F%2DGame07%2FShared%20Documents%2FGame07%20%2D%20Final%20Submission&p=true&share=cQqD7c%2D2qRpxQp0YkavwNT32EgUB74Kmq65%5F%2DdhHo6XSF1KOSw)
 
